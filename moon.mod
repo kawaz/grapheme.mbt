@@ -1,6 +1,6 @@
 name = "kawaz/grapheme"
 
-version = "0.10.4"
+version = "0.11.0"
 
 readme = "README.md"
 
