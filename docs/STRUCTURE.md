@@ -6,6 +6,7 @@ grapheme.mbt/
   LICENSE                       MIT (Yoshiaki Kawazu)
   CHANGELOG.md                  リリース履歴 (Keep a Changelog)
   moon.mod                      MoonBit module 設定 (TOML-like 新形式)
+  .moonignore                   publish 除外リスト
   justfile                      task runner (canonical, docs-structure 参照)
   .unicode-version              生成元 Unicode のバージョン (gen-tables の入力)
   src/                          実装本体 (publish 対象)
@@ -38,7 +39,7 @@ grapheme.mbt/
 
 ## publish 対象の境界
 
-`moon.mod` の `options(exclude: [...])` で以下を publish 除外:
+`.moonignore` で以下を publish 除外 (同じディレクトリの `.gitignore` より優先されるため、`_build/` `_coverage/` も列挙する):
 
 - `docs/` `tools/` `.unicode-version` `justfile` `CHANGELOG.md`
 - `**/*_test.mbt` `**/*_wbtest.mbt` `**/*_wbbench.mbt`

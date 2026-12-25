@@ -20,16 +20,4 @@ keywords = [
 
 description = "Unicode grapheme cluster segmentation library for MoonBit (UAX #29)"
 
-options(
-  source: "src",
-  exclude: [
-    "docs",
-    "tools",
-    ".unicode-version",
-    "justfile",
-    "CHANGELOG.md",
-    "**/*_test.mbt",
-    "**/*_wbtest.mbt",
-    "**/*_wbbench.mbt",
-  ],
-)
+source = "src"

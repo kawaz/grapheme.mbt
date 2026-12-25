@@ -2,8 +2,8 @@
 // Test scope for this file (lib_wbtest.mbt)
 // ----------------------------------------------------------------------------
 // In scope — behaviours exercised here:
-//   - GraphemeView public API surface: length, op_get, get, is_empty,
-//     to_string, op_as_view, iter, iter2, rev_iter, grapheme_indices.
+//   - GraphemeView public API surface: length, at, get, is_empty,
+//     to_string, clamped_view, iter, iter2, rev_iter, grapheme_indices.
 //   - Trait behaviours implemented on GraphemeView: Eq, Hash, Show.
 //   - grapheme_iter() API — the lazy iterator path, including its boundary
 //     and termination behaviour without materialising the full view.
@@ -328,7 +328,7 @@ test "graphemes: lone ZWJ" {
 ///|
 // Very long ASCII string
 test "graphemes: long ASCII string" {
-  let buf = StringBuilder::new()
+  let buf = StringBuilder()
   for _i = 0; _i < 1000; _i = _i + 1 {
     buf.write_char('A')
   }
@@ -339,7 +339,7 @@ test "graphemes: long ASCII string" {
 ///|
 // Chain of combining marks: 'a' + 10 combining acute accents (U+0301) = 1 cluster
 test "graphemes: many combining marks" {
-  let buf = StringBuilder::new()
+  let buf = StringBuilder()
   buf.write_char('a')
   for _i = 0; _i < 10; _i = _i + 1 {
     buf.write_char('\u{0301}')
@@ -395,7 +395,7 @@ test "graphemes: emoji modifier sequence" {
 test "graphemes: concatenation invariant ASCII" {
   let input = "Hello World"
   let g = graphemes(input)
-  let buf = StringBuilder::new()
+  let buf = StringBuilder()
   for cluster in g.iter() {
     buf.write_string(cluster.to_owned())
   }
@@ -406,7 +406,7 @@ test "graphemes: concatenation invariant ASCII" {
 test "graphemes: concatenation invariant mixed" {
   let input = "Hello\u{1F1EF}\u{1F1F5}World\u{1F468}\u{200D}\u{1F469}\u{200D}\u{1F467}\u{200D}\u{1F466}!"
   let g = graphemes(input)
-  let buf = StringBuilder::new()
+  let buf = StringBuilder()
   for cluster in g.iter() {
     buf.write_string(cluster.to_owned())
   }
@@ -417,7 +417,7 @@ test "graphemes: concatenation invariant mixed" {
 test "graphemes: concatenation invariant empty" {
   let input = ""
   let g = graphemes(input)
-  let buf = StringBuilder::new()
+  let buf = StringBuilder()
   for cluster in g.iter() {
     buf.write_string(cluster.to_owned())
   }
@@ -429,7 +429,7 @@ test "graphemes: concatenation invariant combining marks" {
   // 'a' + combining acute accent + combining grave accent
   let input = "a\u{0301}\u{0300}"
   let g = graphemes(input)
-  let buf = StringBuilder::new()
+  let buf = StringBuilder()
   for cluster in g.iter() {
     buf.write_string(cluster.to_owned())
   }
@@ -624,7 +624,7 @@ test "GraphemeView: nested slice" {
 ///|
 test "GraphemeView: iter2 indexed iteration" {
   let g = graphemes("A\u{1F600}B")
-  let indices : Array[Int] = []
+  let indices : Array[Int32] = []
   let values : Array[String] = []
   for i, cluster in g.iter2() {
     indices.push(i)
@@ -751,7 +751,7 @@ test "GraphemeView: Hash consistency with Eq" {
 // views considered equal by Eq must land in the same Map slot.
 // DR-0004 — segmenter state parity (Eq + Hash composed for Map dispatch).
 test "GraphemeView: Hash in HashMap" {
-  let map : Map[GraphemeView, Int] = {}
+  let map : Map[GraphemeView, Int32] = Map([])
   let key = graphemes("Hello🌍")
   map[key] = key.length()
   let lookup_key = graphemes("Hello🌍")
@@ -785,7 +785,7 @@ test "GraphemeView: slice then iter" {
 test "GraphemeView: slice then iter2" {
   let g = graphemes("ABCDE")
   let sliced = g[1:4]
-  let indices : Array[Int] = []
+  let indices : Array[Int32] = []
   for i, _cluster in sliced.iter2() {
     indices.push(i)
   }
@@ -870,7 +870,7 @@ test "GraphemeView: slice end less than start clamped" {
 ///|
 test "GraphemeView: grapheme_indices ASCII" {
   let g = graphemes("ABC")
-  let offsets : Array[(Int, Int)] = []
+  let offsets : Array[(Int32, Int32)] = []
   for entry in g.grapheme_indices() {
     offsets.push((entry.0, entry.1))
   }
@@ -881,7 +881,7 @@ test "GraphemeView: grapheme_indices ASCII" {
 ///|
 test "GraphemeView: grapheme_indices emoji" {
   let g = graphemes("A\u{1F600}B")
-  let offsets : Array[(Int, Int)] = []
+  let offsets : Array[(Int32, Int32)] = []
   for entry in g.grapheme_indices() {
     offsets.push((entry.0, entry.1))
   }
@@ -892,7 +892,7 @@ test "GraphemeView: grapheme_indices emoji" {
 ///|
 test "GraphemeView: grapheme_indices empty" {
   let g = graphemes("")
-  let offsets : Array[(Int, Int)] = []
+  let offsets : Array[(Int32, Int32)] = []
   for entry in g.grapheme_indices() {
     offsets.push((entry.0, entry.1))
   }
@@ -903,7 +903,7 @@ test "GraphemeView: grapheme_indices empty" {
 test "GraphemeView: grapheme_indices sliced" {
   let g = graphemes("ABCDE")
   let sliced = g[1:3]
-  let offsets : Array[(Int, Int)] = []
+  let offsets : Array[(Int32, Int32)] = []
   for entry in sliced.grapheme_indices() {
     offsets.push((entry.0, entry.1))
   }
@@ -1010,7 +1010,7 @@ test "graphemes: mixed special codepoints" {
 ///|
 test "grapheme_indices: single character" {
   let g = graphemes("X")
-  let offsets : Array[(Int, Int)] = []
+  let offsets : Array[(Int32, Int32)] = []
   for entry in g.grapheme_indices() {
     offsets.push((entry.0, entry.1))
   }
@@ -1021,7 +1021,7 @@ test "grapheme_indices: single character" {
 test "grapheme_indices: combining character cluster" {
   // 'a' + combining acute = 1 cluster spanning 2 code units
   let g = graphemes("a\u{0301}")
-  let offsets : Array[(Int, Int)] = []
+  let offsets : Array[(Int32, Int32)] = []
   for entry in g.grapheme_indices() {
     offsets.push((entry.0, entry.1))
   }
@@ -1031,7 +1031,7 @@ test "grapheme_indices: combining character cluster" {
 ///|
 test "grapheme_indices: CRLF cluster" {
   let g = graphemes("\r\n")
-  let offsets : Array[(Int, Int)] = []
+  let offsets : Array[(Int32, Int32)] = []
   for entry in g.grapheme_indices() {
     offsets.push((entry.0, entry.1))
   }
@@ -1041,7 +1041,7 @@ test "grapheme_indices: CRLF cluster" {
 ///|
 test "grapheme_indices: sliced single element" {
   let g = graphemes("ABCDE")[2:3]
-  let offsets : Array[(Int, Int)] = []
+  let offsets : Array[(Int32, Int32)] = []
   for entry in g.grapheme_indices() {
     offsets.push((entry.0, entry.1))
   }
@@ -1056,7 +1056,7 @@ test "grapheme_indices: sliced single element" {
 ///|
 test "iter2: empty" {
   let g = graphemes("")
-  let indices : Array[Int] = []
+  let indices : Array[Int32] = []
   for i, _cluster in g.iter2() {
     indices.push(i)
   }
@@ -1066,7 +1066,7 @@ test "iter2: empty" {
 ///|
 test "iter2: single element" {
   let g = graphemes("Z")
-  let indices : Array[Int] = []
+  let indices : Array[Int32] = []
   let values : Array[String] = []
   for i, cluster in g.iter2() {
     indices.push(i)
@@ -1079,7 +1079,7 @@ test "iter2: single element" {
 ///|
 test "iter2: on sliced view indices are 0-based" {
   let g = graphemes("ABCDE")[2:5]
-  let indices : Array[Int] = []
+  let indices : Array[Int32] = []
   let values : Array[String] = []
   for i, cluster in g.iter2() {
     indices.push(i)
@@ -1250,7 +1250,7 @@ test "to_string: full slice equals original" {
 // length.
 // DR-0004 — segmenter state parity (GB9 long Extend run).
 test "graphemes: very long combining mark sequence (100 marks)" {
-  let buf = StringBuilder::new()
+  let buf = StringBuilder()
   buf.write_char('a')
   for i = 0; i < 100; i = i + 1 {
     buf.write_char('\u{0301}')
@@ -1597,7 +1597,7 @@ test "is_empty: non-empty slice" {
 test "graphemes: concatenation invariant for CRLF" {
   let input = "\r\n\r\nA\r\n"
   let g = graphemes(input)
-  let buf = StringBuilder::new()
+  let buf = StringBuilder()
   for cluster in g.iter() {
     buf.write_string(cluster.to_owned())
   }
@@ -1608,7 +1608,7 @@ test "graphemes: concatenation invariant for CRLF" {
 test "graphemes: concatenation invariant for control characters" {
   let input = "\u{0000}\u{0001}\u{001F}A"
   let g = graphemes(input)
-  let buf = StringBuilder::new()
+  let buf = StringBuilder()
   for cluster in g.iter() {
     buf.write_string(cluster.to_owned())
   }
@@ -1619,7 +1619,7 @@ test "graphemes: concatenation invariant for control characters" {
 test "graphemes: concatenation invariant for BOM" {
   let input = "\u{FEFF}Hello"
   let g = graphemes(input)
-  let buf = StringBuilder::new()
+  let buf = StringBuilder()
   for cluster in g.iter() {
     buf.write_string(cluster.to_owned())
   }
@@ -1630,7 +1630,7 @@ test "graphemes: concatenation invariant for BOM" {
 test "graphemes: concatenation invariant for special codepoints" {
   let input = "\u{FFFD}\u{E000}\u{FFFF}\u{FDD0}"
   let g = graphemes(input)
-  let buf = StringBuilder::new()
+  let buf = StringBuilder()
   for cluster in g.iter() {
     buf.write_string(cluster.to_owned())
   }
@@ -1647,7 +1647,7 @@ test "graphemes: concatenation invariant for special codepoints" {
 // invariant holds) is also caught.
 // DR-0004 — segmenter state parity (concat invariant + single-cluster Extend run).
 test "graphemes: concatenation invariant for long combining marks" {
-  let buf = StringBuilder::new()
+  let buf = StringBuilder()
   buf.write_char('a')
   for i = 0; i < 50; i = i + 1 {
     buf.write_char('\u{0301}')
@@ -1656,7 +1656,7 @@ test "graphemes: concatenation invariant for long combining marks" {
   let g = graphemes(input)
   inspect(g.length(), content="1")
   inspect(g[0].to_owned() == input, content="true")
-  let buf2 = StringBuilder::new()
+  let buf2 = StringBuilder()
   for cluster in g.iter() {
     buf2.write_string(cluster.to_owned())
   }
@@ -1670,7 +1670,7 @@ test "graphemes: concatenation invariant for long combining marks" {
 ///|
 test "grapheme_indices: on empty slice" {
   let g = graphemes("ABCDE")[2:2]
-  let offsets : Array[(Int, Int)] = []
+  let offsets : Array[(Int32, Int32)] = []
   for entry in g.grapheme_indices() {
     offsets.push((entry.0, entry.1))
   }
@@ -1680,7 +1680,7 @@ test "grapheme_indices: on empty slice" {
 ///|
 test "grapheme_indices: on full emoji string" {
   let g = graphemes("\u{1F1EF}\u{1F1F5}A")
-  let offsets : Array[(Int, Int)] = []
+  let offsets : Array[(Int32, Int32)] = []
   for entry in g.grapheme_indices() {
     offsets.push((entry.0, entry.1))
   }
@@ -1886,7 +1886,7 @@ test "graphemes: Myanmar conjunct" {
 test "graphemes: concatenation invariant Thai" {
   let input = "สวัสดี"
   let g = graphemes(input)
-  let buf = StringBuilder::new()
+  let buf = StringBuilder()
   for cluster in g {
     buf.write_string(cluster.to_owned())
   }
@@ -1898,7 +1898,7 @@ test "graphemes: concatenation invariant Thai" {
 test "graphemes: concatenation invariant Arabic" {
   let input = "\u{0628}\u{0650}\u{0633}\u{0652}\u{0645}\u{0650}"
   let g = graphemes(input)
-  let buf = StringBuilder::new()
+  let buf = StringBuilder()
   for cluster in g {
     buf.write_string(cluster.to_owned())
   }
@@ -2107,7 +2107,7 @@ test "grapheme_indices: sliced view offsets refer to original source" {
   // "ABCDE" → slice [2:4] → "CD"
   let g = graphemes("ABCDE")
   let sliced = g[2:4]
-  let offsets : Array[(Int, Int)] = []
+  let offsets : Array[(Int32, Int32)] = []
   for entry in sliced.grapheme_indices() {
     offsets.push((entry.0, entry.1))
   }
@@ -2121,7 +2121,7 @@ test "grapheme_indices: double-sliced view offsets" {
   let g = graphemes("ABCDEFGH")
   let s1 = g[1:7]
   let s2 = s1[2:5]
-  let offsets : Array[(Int, Int)] = []
+  let offsets : Array[(Int32, Int32)] = []
   for entry in s2.grapheme_indices() {
     offsets.push((entry.0, entry.1))
   }
@@ -2134,7 +2134,7 @@ test "grapheme_indices: sliced emoji view offsets" {
   // "A🇯🇵B" → graphemes: A(0-1), 🇯🇵(1-5), B(5-6)
   let g = graphemes("A\u{1F1EF}\u{1F1F5}B")
   let sliced = g[1:2] // just the flag
-  let offsets : Array[(Int, Int)] = []
+  let offsets : Array[(Int32, Int32)] = []
   for entry in sliced.grapheme_indices() {
     offsets.push((entry.0, entry.1))
   }
@@ -2244,7 +2244,7 @@ test "GB2 sentinel: boundaries[last] == source.length() for ASCII" {
   // to_string slice) is computed from the same boundaries array.
   // (DR-0003 — UAX #29 corpus coverage strategy)
   let g = graphemes("abc")
-  let pairs : Array[(Int, Int)] = []
+  let pairs : Array[(Int32, Int32)] = []
   for entry in g.grapheme_indices() {
     pairs.push((entry.0, entry.1))
   }
@@ -2264,7 +2264,7 @@ test "GB2 sentinel: surrogate pair advances +2" {
   // collapses, breaking slice indexing and to_string roundtripping.
   // (DR-0003 — UAX #29 corpus coverage strategy)
   let g = graphemes("\u{1F600}")
-  let pairs : Array[(Int, Int)] = []
+  let pairs : Array[(Int32, Int32)] = []
   for entry in g.grapheme_indices() {
     pairs.push((entry.0, entry.1))
   }
@@ -2285,7 +2285,7 @@ test "op_as_view zero-copy: sliced view grapheme_indices refer to original sourc
   // (DR-0003 — UAX #29 corpus coverage strategy)
   let g = graphemes("Hello\u{1F1EF}\u{1F1F5}World")
   let sliced = g[5:7] // 🇯🇵 and W (or 🇯🇵 and "W"? cluster 5=flag, cluster 6=W)
-  let pairs : Array[(Int, Int)] = []
+  let pairs : Array[(Int32, Int32)] = []
   for entry in sliced.grapheme_indices() {
     pairs.push((entry.0, entry.1))
   }
@@ -2361,7 +2361,7 @@ test "lone high surrogate at end of string: one extra cluster" {
   assert_eq(last.length(), 1)
   assert_eq(last.at(0).to_int(), 55296)
   // The GB2 end-sentinel is the source length (= 2).
-  let pairs : Array[(Int, Int)] = []
+  let pairs : Array[(Int32, Int32)] = []
   for entry in g.grapheme_indices() {
     pairs.push((entry.0, entry.1))
   }

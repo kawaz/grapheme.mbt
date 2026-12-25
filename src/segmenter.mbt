@@ -1,18 +1,20 @@
 ///|
 /// State tracking for emoji ZWJ sequences (GB11).
+#derive(Eq)
 priv enum EmojiState {
   ES_None
   ES_EP_Seen // Seen Extended_Pictographic
   ES_EP_Extend_ZWJ // Seen Extend* ZWJ after EP
-} derive(Eq)
+}
 
 ///|
 /// State tracking for InCB Conjunct (GB9c).
+#derive(Eq)
 priv enum InCBState {
   IC_None
   IC_Consonant_Seen // Seen InCB_Consonant
   IC_Consonant_Linker_Seen // Seen [Extend|Linker]* Linker after Consonant
-} derive(Eq)
+}
 
 ///|
 /// Determines grapheme cluster boundary from prev and cur pair.
@@ -20,7 +22,7 @@ priv enum InCBState {
 fn check_boundary(
   prev : GCBCategory,
   cur : GCBCategory,
-  ri_count : Int,
+  ri_count : Int32,
   emoji_state : EmojiState,
   incb_state : InCBState,
 ) -> Bool {
@@ -98,7 +100,7 @@ fn next_emoji_state(state : EmojiState, cur_gcb : GCBCategory) -> EmojiState {
 fn next_incb_state(
   state : InCBState,
   cur_gcb : GCBCategory,
-  cp : Int,
+  cp : Int32,
 ) -> InCBState {
   if cur_gcb == InCB_Consonant {
     IC_Consonant_Seen
@@ -117,20 +119,20 @@ fn next_incb_state(
 /// to avoid state machine logic duplication.
 priv struct SegmenterState {
   mut prev_gcb : GCBCategory?
-  mut ri_count : Int
+  mut ri_count : Int32
   mut emoji_state : EmojiState
   mut incb_state : InCBState
 }
 
 ///|
 fn SegmenterState::new() -> SegmenterState {
-  { prev_gcb: None, ri_count: 0, emoji_state: ES_None, incb_state: IC_None }
+  { prev_gcb: None, ri_count: 0, emoji_state: ES_None, incb_state: IC_None, }
 }
 
 ///|
 /// Feed a code point to the state machine.
 /// Returns true if this code point starts a new grapheme cluster boundary.
-fn SegmenterState::next(self : SegmenterState, cp : Int) -> Bool {
+fn SegmenterState::next(self : SegmenterState, cp : Int32) -> Bool {
   let cur_gcb = gcb_category(cp)
   let is_boundary = match self.prev_gcb {
     None => true

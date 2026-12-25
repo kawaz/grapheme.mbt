@@ -16,16 +16,16 @@ MoonBit で Unicode grapheme cluster 単位の文字列操作を提供する。
 ```
 GraphemeView {
   source: String              // 元の文字列（所有）
-  boundaries: Array[Int]      // grapheme cluster 境界の UTF-16 オフセット
-  cluster_start: Int          // boundaries 内の最初のクラスタインデックス（inclusive）
-  cluster_end: Int            // boundaries 内の末尾クラスタインデックス（exclusive）
+  boundaries: Array[Int32]      // grapheme cluster 境界の UTF-16 オフセット
+  cluster_start: Int32          // boundaries 内の最初のクラスタインデックス（inclusive）
+  cluster_end: Int32            // boundaries 内の末尾クラスタインデックス（exclusive）
 }
 // 不変条件:
 //   空文字列: boundaries == [], cluster_start == 0, cluster_end == 0
 //   非空文字列: boundaries[0] == 0, boundaries[last] == source.length()
 //   length() == cluster_end - cluster_start
-//   op_get(i) は boundaries[cluster_start + i]..boundaries[cluster_start + i + 1] でスライス
-//   op_as_view によるスライスは cluster_start/cluster_end を調整するだけで boundaries はコピーしない
+//   at(i) は boundaries[cluster_start + i]..boundaries[cluster_start + i + 1] でスライス
+//   clamped_view によるスライスは cluster_start/cluster_end を調整するだけで boundaries はコピーしない
 ```
 
 ### UAX #29 実装方針
@@ -47,7 +47,7 @@ GraphemeView {
 
 - **UAX #29 全GBルール実装済み** -- テーブル生成、ステートマシン、公式テスト全766件パス。
 - **パフォーマンス最適化** -- 二段ルックアップテーブル実装済み（O(1) 定数時間）。ASCII fast path は O(1) テーブルルックアップにより不要となり削除。
-- **API** -- `graphemes()`、`grapheme_iter()`（遅延評価）、スライス（`op_as_view`）、逆イテレーション（`rev_iter`）、`iter2`、`grapheme_indices`、`Show`/`Eq`/`Hash` trait、`get`/`is_empty`/`to_string`。
+- **API** -- `graphemes()`、`grapheme_iter()`（遅延評価）、スライス（`clamped_view`）、逆イテレーション（`rev_iter`）、`iter2`、`grapheme_indices`、`Show`/`Eq`/`Hash` trait、`get`/`is_empty`/`to_string`。
 
 ---
 
@@ -171,7 +171,7 @@ Design rationale: InCB_Consonant は出現頻度が高くメインテーブル�
   空文字列 → boundaries == []、length() == 0
   非空文字列 → boundaries[0] == 0、boundaries[last] == source.length()
   length() == max(0, boundaries.length() - 1)
-  op_get(i) は boundaries[i]..boundaries[i+1] で安全にスライスできる
+  at(i) は boundaries[i]..boundaries[i+1] で安全にスライスできる
 ```
 
 ### 2. テーブル生成
@@ -216,7 +216,7 @@ Design rationale: InCB_Consonant は出現頻度が高くメインテーブル�
 ```moonbit
 /// コードポイントの GCB カテゴリを返す。
 /// テーブルに存在しないコードポイントは Other を返す。
-fn gcb_category(cp : Int) -> GCBCategory {
+fn gcb_category(cp : Int32) -> GCBCategory {
   // 二段テーブルルックアップ（O(1) 定数時間）
   // stage1[cp >> 8] → ブロックインデックス
   // stage2[block_idx * 128 + (cp & 0xFF) >> 1] → 4bit ニブル抽出
@@ -224,12 +224,12 @@ fn gcb_category(cp : Int) -> GCBCategory {
 }
 
 /// コードポイントが InCB=Linker かどうかを返す。
-fn is_incb_linker(cp : Int) -> Bool {
+fn is_incb_linker(cp : Int32) -> Bool {
   // incb_linker_packed に対するバイナリサーチ（3バイトパック）
 }
 
 /// コードポイントが InCB=Extend かどうかを返す。
-fn is_incb_extend(cp : Int) -> Bool {
+fn is_incb_extend(cp : Int32) -> Bool {
   // incb_extend_packed に対するバイナリサーチ（6バイトパック）
 }
 ```
@@ -260,7 +260,7 @@ enum InCBState {
 fn check_boundary(
   prev : GCBCategory,
   cur : GCBCategory,
-  ri_count : Int,
+  ri_count : Int32,
   emoji_state : EmojiState,
   incb_state : InCBState,
 ) -> Bool {
@@ -324,7 +324,7 @@ Extend/ZWJ を跨いで維持される。これはルールの評価順（GB9 �
 #### graphemes() の実装
 
 `graphemes()` は上記のステートマシンで境界を決定する。
-公開 API（GraphemeView, length, op_get, iter）は変更なし。
+公開 API（GraphemeView, length, at, iter）は変更なし。
 
 ### 5. テスト戦略
 

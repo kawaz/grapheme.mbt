@@ -181,7 +181,7 @@ def generate_test(test_num: int, clusters: list, comment: str, raw_line: str) ->
 
     input_str = "".join(cp_to_moonbit_escape(cp) for cp in all_cps)
     lines.append(f'  let input = "{input_str}"')
-    lines.append(f"  let g = graphemes(input)")
+    lines.append(f"  let g = @grapheme.graphemes(input)")
     lines.append(f"  assert_eq(g.length(), {len(clusters)})")
 
     # 各クラスタの検証 (インデックス経由)
@@ -202,7 +202,7 @@ def generate_test(test_num: int, clusters: list, comment: str, raw_line: str) ->
     # 保ったまま `assert_true(... == [...])` 形で書くことで lint を通している。
     expected_array = "[" + ", ".join(cluster_literals) + "]"
     lines.append(
-        f"  assert_true(graphemes(input).iter().map(fn(v) {{ v.to_owned() }}).collect() == {expected_array})"
+        f"  assert_true(@grapheme.graphemes(input).iter().map(fn(v) {{ v.to_owned() }}).collect() == {expected_array})"
     )
 
     # supplementary 面を含む場合: grapheme_indices() の (start, end) 差分が
@@ -213,7 +213,7 @@ def generate_test(test_num: int, clusters: list, comment: str, raw_line: str) ->
         widths = [cluster_utf16_units(c) for c in clusters]
         widths_array = "[" + ", ".join(str(w) for w in widths) + "]"
         lines.append(
-            f"  assert_true(graphemes(input).grapheme_indices().map(fn(t) {{ t.1 - t.0 }}).collect() == {widths_array})"
+            f"  assert_true(@grapheme.graphemes(input).grapheme_indices().map(fn(t) {{ t.1 - t.0 }}).collect() == {widths_array})"
         )
 
     lines.append("}")
@@ -240,10 +240,10 @@ def generate_iter_test(test_num: int, clusters: list, comment: str, raw_line: st
     input_str = "".join(cp_to_moonbit_escape(cp) for cp in all_cps)
     lines.append(f'  let input = "{input_str}"')
     lines.append(
-        "  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()"
+        "  let from_iter = @grapheme.grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()"
     )
     lines.append(
-        "  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()"
+        "  let from_view = @grapheme.graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()"
     )
     # lint policy 上 Array[String] への assert_eq は deprecated 警告 (Show vs Debug)
     # で deny されるため、等価判定の意図を保ったまま `assert_true(== )` で書く。

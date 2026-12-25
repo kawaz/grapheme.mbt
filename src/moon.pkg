@@ -1,5 +1,5 @@
 // Design rationale: moonbitlang/core/bench is only used in _wbbench.mbt files
-// which are excluded from publish via moon.mod options(exclude: ...).
+// which are excluded from publish via .moonignore.
 // MoonBit does not yet support a "wbbench" import category in moon.pkg,
 // so bench must remain in the regular import section.
 import {
@@ -9,7 +9,3 @@ import {
 import {
   "moonbitlang/core/debug",
 } for "wbtest"
-
-options(
-  "is-main": false,
-)

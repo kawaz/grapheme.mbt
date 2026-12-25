@@ -1,0 +1,10 @@
+_build/
+_coverage/
+/docs/
+/tools/
+/.unicode-version
+/justfile
+/CHANGELOG.md
+**/*_test.mbt
+**/*_wbtest.mbt
+**/*_wbbench.mbt

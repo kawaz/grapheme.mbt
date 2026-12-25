@@ -27,8 +27,8 @@
 ### `lib_wbtest.mbt`
 
 - **scope**:
-  - `GraphemeView` 公開 API (length, op_get, get, is_empty, to_string,
-    op_as_view, iter, iter2, rev_iter, grapheme_indices)
+  - `GraphemeView` 公開 API (length, at, get, is_empty, to_string,
+    clamped_view, iter, iter2, rev_iter, grapheme_indices)
   - Eq / Hash / Show trait の振る舞い
   - `grapheme_iter()` の API (lazy 経路の挙動)
   - GraphemeView の不変条件 (boundaries, cluster_start/end, slicing)

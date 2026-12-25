@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-25
+
+Requires MoonBit 0.1.20261218 or a compatible later toolchain. Use 0.10.4 on older toolchains.
+
+### Added
+- `GraphemeView::at` and `GraphemeView::clamped_view`, the named forms of `view[i]` and `view[start:end]`
+
+### Changed
+- `GraphemeView::op_get` and `GraphemeView::op_as_view` are replaced by the methods above. The old names still compile but produce a deprecation warning
+- `GraphemeView` is now an abstract type in the public interface (its fields were already private)
+- Explicitly export `hash` and `equal` as `GraphemeView` methods, since the compiler no longer does so for trait implementations
+- Migrate deprecated syntax and core APIs (`#derive`, `Iter(...)`, `Array(...)`, `exact_view`)
+
+### Fixed
+- Module failed to load on current Moon because `exclude` was removed from `moon.mod`; packaged files are now controlled by `.moonignore` ([#1](https://github.com/kawaz/grapheme.mbt/issues/1))
+
 ## [0.10.4] - 2026-06-26
 
 ### Changed
@@ -122,7 +138,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - `rev_iter`, `iter2`
 - 1,093 official UAX #29 test cases passing
 
-[Unreleased]: https://github.com/kawaz/grapheme.mbt/compare/v0.10.4...HEAD
+[Unreleased]: https://github.com/kawaz/grapheme.mbt/compare/v0.11.0...HEAD
+[0.11.0]: https://github.com/kawaz/grapheme.mbt/compare/v0.10.4...v0.11.0
 [0.10.4]: https://github.com/kawaz/grapheme.mbt/compare/v0.10.3...v0.10.4
 [0.10.3]: https://github.com/kawaz/grapheme.mbt/compare/v0.10.2...v0.10.3
 [0.10.2]: https://github.com/kawaz/grapheme.mbt/compare/v0.10.1...v0.10.2

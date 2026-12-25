@@ -16,16 +16,16 @@ Access to each cluster is returned as a StringView (zero-copy slice).
 ```
 GraphemeView {
   source: String              // original string (owned)
-  boundaries: Array[Int]      // UTF-16 offsets of grapheme cluster boundaries
-  cluster_start: Int          // index into boundaries for the first cluster (inclusive)
-  cluster_end: Int            // index into boundaries for the end cluster (exclusive)
+  boundaries: Array[Int32]      // UTF-16 offsets of grapheme cluster boundaries
+  cluster_start: Int32          // index into boundaries for the first cluster (inclusive)
+  cluster_end: Int32            // index into boundaries for the end cluster (exclusive)
 }
 // Invariants:
 //   Empty string: boundaries == [], cluster_start == 0, cluster_end == 0
 //   Non-empty string: boundaries[0] == 0, boundaries[last] == source.length()
 //   length() == cluster_end - cluster_start
-//   op_get(i) slices from boundaries[cluster_start + i]..boundaries[cluster_start + i + 1]
-//   Slicing via op_as_view adjusts cluster_start/cluster_end without copying boundaries
+//   at(i) slices from boundaries[cluster_start + i]..boundaries[cluster_start + i + 1]
+//   Slicing via clamped_view adjusts cluster_start/cluster_end without copying boundaries
 ```
 
 ### UAX #29 Implementation Strategy
@@ -47,7 +47,7 @@ GraphemeView {
 
 - **All UAX #29 GB rules implemented** -- table generation, state machine, all 766 official test cases passing.
 - **Performance optimization** -- Two-stage lookup table implemented (O(1) constant time). ASCII fast path removed as it became unnecessary with O(1) table lookup.
-- **API** -- `graphemes()`, `grapheme_iter()` (lazy), slice (`op_as_view`), reverse iteration (`rev_iter`), `iter2`, `grapheme_indices`, `Show`/`Eq`/`Hash` traits, `get`/`is_empty`/`to_string`.
+- **API** -- `graphemes()`, `grapheme_iter()` (lazy), slice (`clamped_view`), reverse iteration (`rev_iter`), `iter2`, `grapheme_indices`, `Show`/`Eq`/`Hash` traits, `get`/`is_empty`/`to_string`.
 
 ---
 
@@ -171,7 +171,7 @@ Invariants:
   Empty string -> boundaries == [], length() == 0
   Non-empty string -> boundaries[0] == 0, boundaries[last] == source.length()
   length() == max(0, boundaries.length() - 1)
-  op_get(i) can safely slice at boundaries[i]..boundaries[i+1]
+  at(i) can safely slice at boundaries[i]..boundaries[i+1]
 ```
 
 ### 2. Table Generation
@@ -216,7 +216,7 @@ outputting each line as a `test "UAX29/NNN: ..."` format.
 ```moonbit
 /// Returns the GCB category for a code point.
 /// Returns Other for code points not in the table.
-fn gcb_category(cp : Int) -> GCBCategory {
+fn gcb_category(cp : Int32) -> GCBCategory {
   // Two-stage table lookup (O(1) constant time)
   // stage1[cp >> 8] -> block index
   // stage2[block_idx * 128 + (cp & 0xFF) >> 1] -> 4-bit nibble extraction
@@ -224,12 +224,12 @@ fn gcb_category(cp : Int) -> GCBCategory {
 }
 
 /// Returns whether a code point is InCB=Linker.
-fn is_incb_linker(cp : Int) -> Bool {
+fn is_incb_linker(cp : Int32) -> Bool {
   // Binary search on incb_linker_packed (3-byte packed)
 }
 
 /// Returns whether a code point is InCB=Extend.
-fn is_incb_extend(cp : Int) -> Bool {
+fn is_incb_extend(cp : Int32) -> Bool {
   // Binary search on incb_extend_packed (6-byte packed)
 }
 ```
@@ -260,7 +260,7 @@ enum InCBState {
 fn check_boundary(
   prev : GCBCategory,
   cur : GCBCategory,
-  ri_count : Int,
+  ri_count : Int32,
   emoji_state : EmojiState,
   incb_state : InCBState,
 ) -> Bool {
@@ -324,7 +324,7 @@ rule evaluation order (GB9 precedes GB9c/GB11) and state updates.
 #### graphemes() Implementation
 
 `graphemes()` determines boundaries using the state machine described above.
-Public API (GraphemeView, length, op_get, iter) remains unchanged.
+Public API (GraphemeView, length, at, iter) remains unchanged.
 
 ### 5. Test Strategy
 

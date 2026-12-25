@@ -10,7 +10,7 @@ test "bench: graphemes ASCII short" (b : @bench.T) {
 ///|
 test "bench: graphemes ASCII long" (b : @bench.T) {
   // Pre-build a 1000-character ASCII string
-  let buf = StringBuilder::new()
+  let buf = StringBuilder()
   for i = 0; i < 100; i = i + 1 {
     buf.write_string("0123456789")
   }
@@ -24,7 +24,7 @@ test "bench: graphemes ASCII long" (b : @bench.T) {
 ///|
 test "bench: graphemes emoji ZWJ" (b : @bench.T) {
   // Family emoji x 10
-  let buf = StringBuilder::new()
+  let buf = StringBuilder()
   for i = 0; i < 10; i = i + 1 {
     buf.write_string(
       "\u{1F468}\u{200D}\u{1F469}\u{200D}\u{1F467}\u{200D}\u{1F466}",
@@ -40,7 +40,7 @@ test "bench: graphemes emoji ZWJ" (b : @bench.T) {
 ///|
 test "bench: graphemes flags" (b : @bench.T) {
   // Flags x 10
-  let buf = StringBuilder::new()
+  let buf = StringBuilder()
   for i = 0; i < 10; i = i + 1 {
     buf.write_string("\u{1F1EF}\u{1F1F5}")
   }
@@ -108,7 +108,7 @@ test "bench: gcb_category emoji" (b : @bench.T) {
 
 ///|
 test "bench: grapheme_iter ASCII long (first 10 only)" (b : @bench.T) {
-  let buf = StringBuilder::new()
+  let buf = StringBuilder()
   for i = 0; i < 100; i = i + 1 {
     buf.write_string("0123456789")
   }
@@ -127,7 +127,7 @@ test "bench: grapheme_iter ASCII long (first 10 only)" (b : @bench.T) {
 
 ///|
 test "bench: graphemes ASCII long (first 10 via slice)" (b : @bench.T) {
-  let buf = StringBuilder::new()
+  let buf = StringBuilder()
   for i = 0; i < 100; i = i + 1 {
     buf.write_string("0123456789")
   }
@@ -151,7 +151,7 @@ test "bench: graphemes CJK" (b : @bench.T) {
 
 ///|
 test "bench: grapheme_iter ASCII long (full scan)" (b : @bench.T) {
-  let buf = StringBuilder::new()
+  let buf = StringBuilder()
   for i = 0; i < 100; i = i + 1 {
     buf.write_string("0123456789")
   }

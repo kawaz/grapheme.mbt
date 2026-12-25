@@ -12,8 +12,13 @@
 test "UAX29/0001-iter: <CARRIAGE RETURN / <CARRIAGE RETURN" {
   // ÷ 000D ÷ 000D ÷
   let input = "\u{000D}\u{000D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -21,8 +26,13 @@ test "UAX29/0001-iter: <CARRIAGE RETURN / <CARRIAGE RETURN" {
 test "UAX29/0002-iter: <CARRIAGE RETURN / COMBINING DIAERESIS / <CARRIAGE RETURN" {
   // ÷ 000D ÷ 0308 ÷ 000D ÷
   let input = "\u{000D}\u{0308}\u{000D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -30,8 +40,13 @@ test "UAX29/0002-iter: <CARRIAGE RETURN / COMBINING DIAERESIS / <CARRIAGE RETURN
 test "UAX29/0003-iter: <CARRIAGE RETURN / <LINE FEED" {
   // ÷ 000D × 000A ÷
   let input = "\u{000D}\u{000A}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -39,8 +54,13 @@ test "UAX29/0003-iter: <CARRIAGE RETURN / <LINE FEED" {
 test "UAX29/0004-iter: <CARRIAGE RETURN / COMBINING DIAERESIS / <LINE FEED" {
   // ÷ 000D ÷ 0308 ÷ 000A ÷
   let input = "\u{000D}\u{0308}\u{000A}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -48,8 +68,13 @@ test "UAX29/0004-iter: <CARRIAGE RETURN / COMBINING DIAERESIS / <LINE FEED" {
 test "UAX29/0005-iter: <CARRIAGE RETURN / <NULL>" {
   // ÷ 000D ÷ 0000 ÷
   let input = "\u{000D}\u{0000}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -57,8 +82,13 @@ test "UAX29/0005-iter: <CARRIAGE RETURN / <NULL>" {
 test "UAX29/0006-iter: <CARRIAGE RETURN / COMBINING DIAERESIS / <NULL>" {
   // ÷ 000D ÷ 0308 ÷ 0000 ÷
   let input = "\u{000D}\u{0308}\u{0000}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -66,8 +96,13 @@ test "UAX29/0006-iter: <CARRIAGE RETURN / COMBINING DIAERESIS / <NULL>" {
 test "UAX29/0007-iter: <CARRIAGE RETURN / DEVANAGARI SIGN VIRAMA" {
   // ÷ 000D ÷ 094D ÷
   let input = "\u{000D}\u{094D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -75,8 +110,13 @@ test "UAX29/0007-iter: <CARRIAGE RETURN / DEVANAGARI SIGN VIRAMA" {
 test "UAX29/0008-iter: <CARRIAGE RETURN / COMBINING DIAERESIS / DEVANAGARI SIGN VIRAMA" {
   // ÷ 000D ÷ 0308 × 094D ÷
   let input = "\u{000D}\u{0308}\u{094D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -84,8 +124,13 @@ test "UAX29/0008-iter: <CARRIAGE RETURN / COMBINING DIAERESIS / DEVANAGARI SIGN 
 test "UAX29/0009-iter: <CARRIAGE RETURN / COMBINING GRAVE ACCENT" {
   // ÷ 000D ÷ 0300 ÷
   let input = "\u{000D}\u{0300}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -93,8 +138,13 @@ test "UAX29/0009-iter: <CARRIAGE RETURN / COMBINING GRAVE ACCENT" {
 test "UAX29/0010-iter: <CARRIAGE RETURN / COMBINING DIAERESIS / COMBINING GRAVE ACCENT" {
   // ÷ 000D ÷ 0308 × 0300 ÷
   let input = "\u{000D}\u{0308}\u{0300}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -102,8 +152,13 @@ test "UAX29/0010-iter: <CARRIAGE RETURN / COMBINING DIAERESIS / COMBINING GRAVE 
 test "UAX29/0011-iter: <CARRIAGE RETURN / ZERO WIDTH NON-JOINER" {
   // ÷ 000D ÷ 200C ÷
   let input = "\u{000D}\u{200C}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -111,8 +166,13 @@ test "UAX29/0011-iter: <CARRIAGE RETURN / ZERO WIDTH NON-JOINER" {
 test "UAX29/0012-iter: <CARRIAGE RETURN / COMBINING DIAERESIS / ZERO WIDTH NON-JOINER" {
   // ÷ 000D ÷ 0308 × 200C ÷
   let input = "\u{000D}\u{0308}\u{200C}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -120,8 +180,13 @@ test "UAX29/0012-iter: <CARRIAGE RETURN / COMBINING DIAERESIS / ZERO WIDTH NON-J
 test "UAX29/0013-iter: <CARRIAGE RETURN / ZERO WIDTH JOINER" {
   // ÷ 000D ÷ 200D ÷
   let input = "\u{000D}\u{200D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -129,8 +194,13 @@ test "UAX29/0013-iter: <CARRIAGE RETURN / ZERO WIDTH JOINER" {
 test "UAX29/0014-iter: <CARRIAGE RETURN / COMBINING DIAERESIS / ZERO WIDTH JOINER" {
   // ÷ 000D ÷ 0308 × 200D ÷
   let input = "\u{000D}\u{0308}\u{200D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -138,8 +208,13 @@ test "UAX29/0014-iter: <CARRIAGE RETURN / COMBINING DIAERESIS / ZERO WIDTH JOINE
 test "UAX29/0015-iter: <CARRIAGE RETURN / REGIONAL INDICATOR SYMBOL L..." {
   // ÷ 000D ÷ 1F1E6 ÷
   let input = "\u{000D}\u{1F1E6}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -147,8 +222,13 @@ test "UAX29/0015-iter: <CARRIAGE RETURN / REGIONAL INDICATOR SYMBOL L..." {
 test "UAX29/0016-iter: <CARRIAGE RETURN / COMBINING DIAERESIS / REGIONAL INDICATOR SYMBOL L..." {
   // ÷ 000D ÷ 0308 ÷ 1F1E6 ÷
   let input = "\u{000D}\u{0308}\u{1F1E6}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -156,8 +236,13 @@ test "UAX29/0016-iter: <CARRIAGE RETURN / COMBINING DIAERESIS / REGIONAL INDICAT
 test "UAX29/0017-iter: <CARRIAGE RETURN / ARABIC END OF AYAH" {
   // ÷ 000D ÷ 06DD ÷
   let input = "\u{000D}\u{06DD}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -165,8 +250,13 @@ test "UAX29/0017-iter: <CARRIAGE RETURN / ARABIC END OF AYAH" {
 test "UAX29/0018-iter: <CARRIAGE RETURN / COMBINING DIAERESIS / ARABIC END OF AYAH" {
   // ÷ 000D ÷ 0308 ÷ 06DD ÷
   let input = "\u{000D}\u{0308}\u{06DD}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -174,8 +264,13 @@ test "UAX29/0018-iter: <CARRIAGE RETURN / COMBINING DIAERESIS / ARABIC END OF AY
 test "UAX29/0019-iter: <CARRIAGE RETURN / DEVANAGARI SIGN VISARGA" {
   // ÷ 000D ÷ 0903 ÷
   let input = "\u{000D}\u{0903}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -183,8 +278,13 @@ test "UAX29/0019-iter: <CARRIAGE RETURN / DEVANAGARI SIGN VISARGA" {
 test "UAX29/0020-iter: <CARRIAGE RETURN / COMBINING DIAERESIS / DEVANAGARI SIGN VISARGA" {
   // ÷ 000D ÷ 0308 × 0903 ÷
   let input = "\u{000D}\u{0308}\u{0903}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -192,8 +292,13 @@ test "UAX29/0020-iter: <CARRIAGE RETURN / COMBINING DIAERESIS / DEVANAGARI SIGN 
 test "UAX29/0021-iter: <CARRIAGE RETURN / HANGUL CHOSEONG KIYEOK" {
   // ÷ 000D ÷ 1100 ÷
   let input = "\u{000D}\u{1100}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -201,8 +306,13 @@ test "UAX29/0021-iter: <CARRIAGE RETURN / HANGUL CHOSEONG KIYEOK" {
 test "UAX29/0022-iter: <CARRIAGE RETURN / COMBINING DIAERESIS / HANGUL CHOSEONG KIYEOK" {
   // ÷ 000D ÷ 0308 ÷ 1100 ÷
   let input = "\u{000D}\u{0308}\u{1100}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -210,8 +320,13 @@ test "UAX29/0022-iter: <CARRIAGE RETURN / COMBINING DIAERESIS / HANGUL CHOSEONG 
 test "UAX29/0023-iter: <CARRIAGE RETURN / HANGUL JUNGSEONG FILLER" {
   // ÷ 000D ÷ 1160 ÷
   let input = "\u{000D}\u{1160}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -219,8 +334,13 @@ test "UAX29/0023-iter: <CARRIAGE RETURN / HANGUL JUNGSEONG FILLER" {
 test "UAX29/0024-iter: <CARRIAGE RETURN / COMBINING DIAERESIS / HANGUL JUNGSEONG FILLER" {
   // ÷ 000D ÷ 0308 ÷ 1160 ÷
   let input = "\u{000D}\u{0308}\u{1160}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -228,8 +348,13 @@ test "UAX29/0024-iter: <CARRIAGE RETURN / COMBINING DIAERESIS / HANGUL JUNGSEONG
 test "UAX29/0025-iter: <CARRIAGE RETURN / HANGUL JONGSEONG KIYEOK" {
   // ÷ 000D ÷ 11A8 ÷
   let input = "\u{000D}\u{11A8}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -237,8 +362,13 @@ test "UAX29/0025-iter: <CARRIAGE RETURN / HANGUL JONGSEONG KIYEOK" {
 test "UAX29/0026-iter: <CARRIAGE RETURN / COMBINING DIAERESIS / HANGUL JONGSEONG KIYEOK" {
   // ÷ 000D ÷ 0308 ÷ 11A8 ÷
   let input = "\u{000D}\u{0308}\u{11A8}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -246,8 +376,13 @@ test "UAX29/0026-iter: <CARRIAGE RETURN / COMBINING DIAERESIS / HANGUL JONGSEONG
 test "UAX29/0027-iter: <CARRIAGE RETURN / HANGUL SYLLABLE GA" {
   // ÷ 000D ÷ AC00 ÷
   let input = "\u{000D}\u{AC00}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -255,8 +390,13 @@ test "UAX29/0027-iter: <CARRIAGE RETURN / HANGUL SYLLABLE GA" {
 test "UAX29/0028-iter: <CARRIAGE RETURN / COMBINING DIAERESIS / HANGUL SYLLABLE GA" {
   // ÷ 000D ÷ 0308 ÷ AC00 ÷
   let input = "\u{000D}\u{0308}\u{AC00}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -264,8 +404,13 @@ test "UAX29/0028-iter: <CARRIAGE RETURN / COMBINING DIAERESIS / HANGUL SYLLABLE 
 test "UAX29/0029-iter: <CARRIAGE RETURN / HANGUL SYLLABLE GAG" {
   // ÷ 000D ÷ AC01 ÷
   let input = "\u{000D}\u{AC01}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -273,8 +418,13 @@ test "UAX29/0029-iter: <CARRIAGE RETURN / HANGUL SYLLABLE GAG" {
 test "UAX29/0030-iter: <CARRIAGE RETURN / COMBINING DIAERESIS / HANGUL SYLLABLE GAG" {
   // ÷ 000D ÷ 0308 ÷ AC01 ÷
   let input = "\u{000D}\u{0308}\u{AC01}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -282,8 +432,13 @@ test "UAX29/0030-iter: <CARRIAGE RETURN / COMBINING DIAERESIS / HANGUL SYLLABLE 
 test "UAX29/0031-iter: <CARRIAGE RETURN / DEVANAGARI LETTER KA" {
   // ÷ 000D ÷ 0915 ÷
   let input = "\u{000D}\u{0915}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -291,8 +446,13 @@ test "UAX29/0031-iter: <CARRIAGE RETURN / DEVANAGARI LETTER KA" {
 test "UAX29/0032-iter: <CARRIAGE RETURN / COMBINING DIAERESIS / DEVANAGARI LETTER KA" {
   // ÷ 000D ÷ 0308 ÷ 0915 ÷
   let input = "\u{000D}\u{0308}\u{0915}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -300,8 +460,13 @@ test "UAX29/0032-iter: <CARRIAGE RETURN / COMBINING DIAERESIS / DEVANAGARI LETTE
 test "UAX29/0033-iter: <CARRIAGE RETURN / COPYRIGHT SIGN" {
   // ÷ 000D ÷ 00A9 ÷
   let input = "\u{000D}\u{00A9}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -309,8 +474,13 @@ test "UAX29/0033-iter: <CARRIAGE RETURN / COPYRIGHT SIGN" {
 test "UAX29/0034-iter: <CARRIAGE RETURN / COMBINING DIAERESIS / COPYRIGHT SIGN" {
   // ÷ 000D ÷ 0308 ÷ 00A9 ÷
   let input = "\u{000D}\u{0308}\u{00A9}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -318,8 +488,13 @@ test "UAX29/0034-iter: <CARRIAGE RETURN / COMBINING DIAERESIS / COPYRIGHT SIGN" 
 test "UAX29/0035-iter: <CARRIAGE RETURN / SPACE" {
   // ÷ 000D ÷ 0020 ÷
   let input = "\u{000D}\u{0020}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -327,8 +502,13 @@ test "UAX29/0035-iter: <CARRIAGE RETURN / SPACE" {
 test "UAX29/0036-iter: <CARRIAGE RETURN / COMBINING DIAERESIS / SPACE" {
   // ÷ 000D ÷ 0308 ÷ 0020 ÷
   let input = "\u{000D}\u{0308}\u{0020}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -336,8 +516,13 @@ test "UAX29/0036-iter: <CARRIAGE RETURN / COMBINING DIAERESIS / SPACE" {
 test "UAX29/0037-iter: <CARRIAGE RETURN / <reserved-0378>" {
   // ÷ 000D ÷ 0378 ÷
   let input = "\u{000D}\u{0378}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -345,8 +530,13 @@ test "UAX29/0037-iter: <CARRIAGE RETURN / <reserved-0378>" {
 test "UAX29/0038-iter: <CARRIAGE RETURN / COMBINING DIAERESIS / <reserved-0378>" {
   // ÷ 000D ÷ 0308 ÷ 0378 ÷
   let input = "\u{000D}\u{0308}\u{0378}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -354,8 +544,13 @@ test "UAX29/0038-iter: <CARRIAGE RETURN / COMBINING DIAERESIS / <reserved-0378>"
 test "UAX29/0039-iter: <LINE FEED / <CARRIAGE RETURN" {
   // ÷ 000A ÷ 000D ÷
   let input = "\u{000A}\u{000D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -363,8 +558,13 @@ test "UAX29/0039-iter: <LINE FEED / <CARRIAGE RETURN" {
 test "UAX29/0040-iter: <LINE FEED / COMBINING DIAERESIS / <CARRIAGE RETURN" {
   // ÷ 000A ÷ 0308 ÷ 000D ÷
   let input = "\u{000A}\u{0308}\u{000D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -372,8 +572,13 @@ test "UAX29/0040-iter: <LINE FEED / COMBINING DIAERESIS / <CARRIAGE RETURN" {
 test "UAX29/0041-iter: <LINE FEED / <LINE FEED" {
   // ÷ 000A ÷ 000A ÷
   let input = "\u{000A}\u{000A}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -381,8 +586,13 @@ test "UAX29/0041-iter: <LINE FEED / <LINE FEED" {
 test "UAX29/0042-iter: <LINE FEED / COMBINING DIAERESIS / <LINE FEED" {
   // ÷ 000A ÷ 0308 ÷ 000A ÷
   let input = "\u{000A}\u{0308}\u{000A}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -390,8 +600,13 @@ test "UAX29/0042-iter: <LINE FEED / COMBINING DIAERESIS / <LINE FEED" {
 test "UAX29/0043-iter: <LINE FEED / <NULL>" {
   // ÷ 000A ÷ 0000 ÷
   let input = "\u{000A}\u{0000}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -399,8 +614,13 @@ test "UAX29/0043-iter: <LINE FEED / <NULL>" {
 test "UAX29/0044-iter: <LINE FEED / COMBINING DIAERESIS / <NULL>" {
   // ÷ 000A ÷ 0308 ÷ 0000 ÷
   let input = "\u{000A}\u{0308}\u{0000}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -408,8 +628,13 @@ test "UAX29/0044-iter: <LINE FEED / COMBINING DIAERESIS / <NULL>" {
 test "UAX29/0045-iter: <LINE FEED / DEVANAGARI SIGN VIRAMA" {
   // ÷ 000A ÷ 094D ÷
   let input = "\u{000A}\u{094D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -417,8 +642,13 @@ test "UAX29/0045-iter: <LINE FEED / DEVANAGARI SIGN VIRAMA" {
 test "UAX29/0046-iter: <LINE FEED / COMBINING DIAERESIS / DEVANAGARI SIGN VIRAMA" {
   // ÷ 000A ÷ 0308 × 094D ÷
   let input = "\u{000A}\u{0308}\u{094D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -426,8 +656,13 @@ test "UAX29/0046-iter: <LINE FEED / COMBINING DIAERESIS / DEVANAGARI SIGN VIRAMA
 test "UAX29/0047-iter: <LINE FEED / COMBINING GRAVE ACCENT" {
   // ÷ 000A ÷ 0300 ÷
   let input = "\u{000A}\u{0300}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -435,8 +670,13 @@ test "UAX29/0047-iter: <LINE FEED / COMBINING GRAVE ACCENT" {
 test "UAX29/0048-iter: <LINE FEED / COMBINING DIAERESIS / COMBINING GRAVE ACCENT" {
   // ÷ 000A ÷ 0308 × 0300 ÷
   let input = "\u{000A}\u{0308}\u{0300}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -444,8 +684,13 @@ test "UAX29/0048-iter: <LINE FEED / COMBINING DIAERESIS / COMBINING GRAVE ACCENT
 test "UAX29/0049-iter: <LINE FEED / ZERO WIDTH NON-JOINER" {
   // ÷ 000A ÷ 200C ÷
   let input = "\u{000A}\u{200C}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -453,8 +698,13 @@ test "UAX29/0049-iter: <LINE FEED / ZERO WIDTH NON-JOINER" {
 test "UAX29/0050-iter: <LINE FEED / COMBINING DIAERESIS / ZERO WIDTH NON-JOINER" {
   // ÷ 000A ÷ 0308 × 200C ÷
   let input = "\u{000A}\u{0308}\u{200C}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -462,8 +712,13 @@ test "UAX29/0050-iter: <LINE FEED / COMBINING DIAERESIS / ZERO WIDTH NON-JOINER"
 test "UAX29/0051-iter: <LINE FEED / ZERO WIDTH JOINER" {
   // ÷ 000A ÷ 200D ÷
   let input = "\u{000A}\u{200D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -471,8 +726,13 @@ test "UAX29/0051-iter: <LINE FEED / ZERO WIDTH JOINER" {
 test "UAX29/0052-iter: <LINE FEED / COMBINING DIAERESIS / ZERO WIDTH JOINER" {
   // ÷ 000A ÷ 0308 × 200D ÷
   let input = "\u{000A}\u{0308}\u{200D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -480,8 +740,13 @@ test "UAX29/0052-iter: <LINE FEED / COMBINING DIAERESIS / ZERO WIDTH JOINER" {
 test "UAX29/0053-iter: <LINE FEED / REGIONAL INDICATOR SYMBOL L..." {
   // ÷ 000A ÷ 1F1E6 ÷
   let input = "\u{000A}\u{1F1E6}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -489,8 +754,13 @@ test "UAX29/0053-iter: <LINE FEED / REGIONAL INDICATOR SYMBOL L..." {
 test "UAX29/0054-iter: <LINE FEED / COMBINING DIAERESIS / REGIONAL INDICATOR SYMBOL L..." {
   // ÷ 000A ÷ 0308 ÷ 1F1E6 ÷
   let input = "\u{000A}\u{0308}\u{1F1E6}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -498,8 +768,13 @@ test "UAX29/0054-iter: <LINE FEED / COMBINING DIAERESIS / REGIONAL INDICATOR SYM
 test "UAX29/0055-iter: <LINE FEED / ARABIC END OF AYAH" {
   // ÷ 000A ÷ 06DD ÷
   let input = "\u{000A}\u{06DD}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -507,8 +782,13 @@ test "UAX29/0055-iter: <LINE FEED / ARABIC END OF AYAH" {
 test "UAX29/0056-iter: <LINE FEED / COMBINING DIAERESIS / ARABIC END OF AYAH" {
   // ÷ 000A ÷ 0308 ÷ 06DD ÷
   let input = "\u{000A}\u{0308}\u{06DD}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -516,8 +796,13 @@ test "UAX29/0056-iter: <LINE FEED / COMBINING DIAERESIS / ARABIC END OF AYAH" {
 test "UAX29/0057-iter: <LINE FEED / DEVANAGARI SIGN VISARGA" {
   // ÷ 000A ÷ 0903 ÷
   let input = "\u{000A}\u{0903}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -525,8 +810,13 @@ test "UAX29/0057-iter: <LINE FEED / DEVANAGARI SIGN VISARGA" {
 test "UAX29/0058-iter: <LINE FEED / COMBINING DIAERESIS / DEVANAGARI SIGN VISARGA" {
   // ÷ 000A ÷ 0308 × 0903 ÷
   let input = "\u{000A}\u{0308}\u{0903}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -534,8 +824,13 @@ test "UAX29/0058-iter: <LINE FEED / COMBINING DIAERESIS / DEVANAGARI SIGN VISARG
 test "UAX29/0059-iter: <LINE FEED / HANGUL CHOSEONG KIYEOK" {
   // ÷ 000A ÷ 1100 ÷
   let input = "\u{000A}\u{1100}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -543,8 +838,13 @@ test "UAX29/0059-iter: <LINE FEED / HANGUL CHOSEONG KIYEOK" {
 test "UAX29/0060-iter: <LINE FEED / COMBINING DIAERESIS / HANGUL CHOSEONG KIYEOK" {
   // ÷ 000A ÷ 0308 ÷ 1100 ÷
   let input = "\u{000A}\u{0308}\u{1100}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -552,8 +852,13 @@ test "UAX29/0060-iter: <LINE FEED / COMBINING DIAERESIS / HANGUL CHOSEONG KIYEOK
 test "UAX29/0061-iter: <LINE FEED / HANGUL JUNGSEONG FILLER" {
   // ÷ 000A ÷ 1160 ÷
   let input = "\u{000A}\u{1160}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -561,8 +866,13 @@ test "UAX29/0061-iter: <LINE FEED / HANGUL JUNGSEONG FILLER" {
 test "UAX29/0062-iter: <LINE FEED / COMBINING DIAERESIS / HANGUL JUNGSEONG FILLER" {
   // ÷ 000A ÷ 0308 ÷ 1160 ÷
   let input = "\u{000A}\u{0308}\u{1160}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -570,8 +880,13 @@ test "UAX29/0062-iter: <LINE FEED / COMBINING DIAERESIS / HANGUL JUNGSEONG FILLE
 test "UAX29/0063-iter: <LINE FEED / HANGUL JONGSEONG KIYEOK" {
   // ÷ 000A ÷ 11A8 ÷
   let input = "\u{000A}\u{11A8}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -579,8 +894,13 @@ test "UAX29/0063-iter: <LINE FEED / HANGUL JONGSEONG KIYEOK" {
 test "UAX29/0064-iter: <LINE FEED / COMBINING DIAERESIS / HANGUL JONGSEONG KIYEOK" {
   // ÷ 000A ÷ 0308 ÷ 11A8 ÷
   let input = "\u{000A}\u{0308}\u{11A8}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -588,8 +908,13 @@ test "UAX29/0064-iter: <LINE FEED / COMBINING DIAERESIS / HANGUL JONGSEONG KIYEO
 test "UAX29/0065-iter: <LINE FEED / HANGUL SYLLABLE GA" {
   // ÷ 000A ÷ AC00 ÷
   let input = "\u{000A}\u{AC00}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -597,8 +922,13 @@ test "UAX29/0065-iter: <LINE FEED / HANGUL SYLLABLE GA" {
 test "UAX29/0066-iter: <LINE FEED / COMBINING DIAERESIS / HANGUL SYLLABLE GA" {
   // ÷ 000A ÷ 0308 ÷ AC00 ÷
   let input = "\u{000A}\u{0308}\u{AC00}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -606,8 +936,13 @@ test "UAX29/0066-iter: <LINE FEED / COMBINING DIAERESIS / HANGUL SYLLABLE GA" {
 test "UAX29/0067-iter: <LINE FEED / HANGUL SYLLABLE GAG" {
   // ÷ 000A ÷ AC01 ÷
   let input = "\u{000A}\u{AC01}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -615,8 +950,13 @@ test "UAX29/0067-iter: <LINE FEED / HANGUL SYLLABLE GAG" {
 test "UAX29/0068-iter: <LINE FEED / COMBINING DIAERESIS / HANGUL SYLLABLE GAG" {
   // ÷ 000A ÷ 0308 ÷ AC01 ÷
   let input = "\u{000A}\u{0308}\u{AC01}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -624,8 +964,13 @@ test "UAX29/0068-iter: <LINE FEED / COMBINING DIAERESIS / HANGUL SYLLABLE GAG" {
 test "UAX29/0069-iter: <LINE FEED / DEVANAGARI LETTER KA" {
   // ÷ 000A ÷ 0915 ÷
   let input = "\u{000A}\u{0915}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -633,8 +978,13 @@ test "UAX29/0069-iter: <LINE FEED / DEVANAGARI LETTER KA" {
 test "UAX29/0070-iter: <LINE FEED / COMBINING DIAERESIS / DEVANAGARI LETTER KA" {
   // ÷ 000A ÷ 0308 ÷ 0915 ÷
   let input = "\u{000A}\u{0308}\u{0915}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -642,8 +992,13 @@ test "UAX29/0070-iter: <LINE FEED / COMBINING DIAERESIS / DEVANAGARI LETTER KA" 
 test "UAX29/0071-iter: <LINE FEED / COPYRIGHT SIGN" {
   // ÷ 000A ÷ 00A9 ÷
   let input = "\u{000A}\u{00A9}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -651,8 +1006,13 @@ test "UAX29/0071-iter: <LINE FEED / COPYRIGHT SIGN" {
 test "UAX29/0072-iter: <LINE FEED / COMBINING DIAERESIS / COPYRIGHT SIGN" {
   // ÷ 000A ÷ 0308 ÷ 00A9 ÷
   let input = "\u{000A}\u{0308}\u{00A9}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -660,8 +1020,13 @@ test "UAX29/0072-iter: <LINE FEED / COMBINING DIAERESIS / COPYRIGHT SIGN" {
 test "UAX29/0073-iter: <LINE FEED / SPACE" {
   // ÷ 000A ÷ 0020 ÷
   let input = "\u{000A}\u{0020}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -669,8 +1034,13 @@ test "UAX29/0073-iter: <LINE FEED / SPACE" {
 test "UAX29/0074-iter: <LINE FEED / COMBINING DIAERESIS / SPACE" {
   // ÷ 000A ÷ 0308 ÷ 0020 ÷
   let input = "\u{000A}\u{0308}\u{0020}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -678,8 +1048,13 @@ test "UAX29/0074-iter: <LINE FEED / COMBINING DIAERESIS / SPACE" {
 test "UAX29/0075-iter: <LINE FEED / <reserved-0378>" {
   // ÷ 000A ÷ 0378 ÷
   let input = "\u{000A}\u{0378}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -687,8 +1062,13 @@ test "UAX29/0075-iter: <LINE FEED / <reserved-0378>" {
 test "UAX29/0076-iter: <LINE FEED / COMBINING DIAERESIS / <reserved-0378>" {
   // ÷ 000A ÷ 0308 ÷ 0378 ÷
   let input = "\u{000A}\u{0308}\u{0378}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -696,8 +1076,13 @@ test "UAX29/0076-iter: <LINE FEED / COMBINING DIAERESIS / <reserved-0378>" {
 test "UAX29/0077-iter: <NULL> / <CARRIAGE RETURN" {
   // ÷ 0000 ÷ 000D ÷
   let input = "\u{0000}\u{000D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -705,8 +1090,13 @@ test "UAX29/0077-iter: <NULL> / <CARRIAGE RETURN" {
 test "UAX29/0078-iter: <NULL> / COMBINING DIAERESIS / <CARRIAGE RETURN" {
   // ÷ 0000 ÷ 0308 ÷ 000D ÷
   let input = "\u{0000}\u{0308}\u{000D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -714,8 +1104,13 @@ test "UAX29/0078-iter: <NULL> / COMBINING DIAERESIS / <CARRIAGE RETURN" {
 test "UAX29/0079-iter: <NULL> / <LINE FEED" {
   // ÷ 0000 ÷ 000A ÷
   let input = "\u{0000}\u{000A}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -723,8 +1118,13 @@ test "UAX29/0079-iter: <NULL> / <LINE FEED" {
 test "UAX29/0080-iter: <NULL> / COMBINING DIAERESIS / <LINE FEED" {
   // ÷ 0000 ÷ 0308 ÷ 000A ÷
   let input = "\u{0000}\u{0308}\u{000A}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -732,8 +1132,13 @@ test "UAX29/0080-iter: <NULL> / COMBINING DIAERESIS / <LINE FEED" {
 test "UAX29/0081-iter: <NULL> / <NULL>" {
   // ÷ 0000 ÷ 0000 ÷
   let input = "\u{0000}\u{0000}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -741,8 +1146,13 @@ test "UAX29/0081-iter: <NULL> / <NULL>" {
 test "UAX29/0082-iter: <NULL> / COMBINING DIAERESIS / <NULL>" {
   // ÷ 0000 ÷ 0308 ÷ 0000 ÷
   let input = "\u{0000}\u{0308}\u{0000}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -750,8 +1160,13 @@ test "UAX29/0082-iter: <NULL> / COMBINING DIAERESIS / <NULL>" {
 test "UAX29/0083-iter: <NULL> / DEVANAGARI SIGN VIRAMA" {
   // ÷ 0000 ÷ 094D ÷
   let input = "\u{0000}\u{094D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -759,8 +1174,13 @@ test "UAX29/0083-iter: <NULL> / DEVANAGARI SIGN VIRAMA" {
 test "UAX29/0084-iter: <NULL> / COMBINING DIAERESIS / DEVANAGARI SIGN VIRAMA" {
   // ÷ 0000 ÷ 0308 × 094D ÷
   let input = "\u{0000}\u{0308}\u{094D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -768,8 +1188,13 @@ test "UAX29/0084-iter: <NULL> / COMBINING DIAERESIS / DEVANAGARI SIGN VIRAMA" {
 test "UAX29/0085-iter: <NULL> / COMBINING GRAVE ACCENT" {
   // ÷ 0000 ÷ 0300 ÷
   let input = "\u{0000}\u{0300}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -777,8 +1202,13 @@ test "UAX29/0085-iter: <NULL> / COMBINING GRAVE ACCENT" {
 test "UAX29/0086-iter: <NULL> / COMBINING DIAERESIS / COMBINING GRAVE ACCENT" {
   // ÷ 0000 ÷ 0308 × 0300 ÷
   let input = "\u{0000}\u{0308}\u{0300}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -786,8 +1216,13 @@ test "UAX29/0086-iter: <NULL> / COMBINING DIAERESIS / COMBINING GRAVE ACCENT" {
 test "UAX29/0087-iter: <NULL> / ZERO WIDTH NON-JOINER" {
   // ÷ 0000 ÷ 200C ÷
   let input = "\u{0000}\u{200C}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -795,8 +1230,13 @@ test "UAX29/0087-iter: <NULL> / ZERO WIDTH NON-JOINER" {
 test "UAX29/0088-iter: <NULL> / COMBINING DIAERESIS / ZERO WIDTH NON-JOINER" {
   // ÷ 0000 ÷ 0308 × 200C ÷
   let input = "\u{0000}\u{0308}\u{200C}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -804,8 +1244,13 @@ test "UAX29/0088-iter: <NULL> / COMBINING DIAERESIS / ZERO WIDTH NON-JOINER" {
 test "UAX29/0089-iter: <NULL> / ZERO WIDTH JOINER" {
   // ÷ 0000 ÷ 200D ÷
   let input = "\u{0000}\u{200D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -813,8 +1258,13 @@ test "UAX29/0089-iter: <NULL> / ZERO WIDTH JOINER" {
 test "UAX29/0090-iter: <NULL> / COMBINING DIAERESIS / ZERO WIDTH JOINER" {
   // ÷ 0000 ÷ 0308 × 200D ÷
   let input = "\u{0000}\u{0308}\u{200D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -822,8 +1272,13 @@ test "UAX29/0090-iter: <NULL> / COMBINING DIAERESIS / ZERO WIDTH JOINER" {
 test "UAX29/0091-iter: <NULL> / REGIONAL INDICATOR SYMBOL L..." {
   // ÷ 0000 ÷ 1F1E6 ÷
   let input = "\u{0000}\u{1F1E6}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -831,8 +1286,13 @@ test "UAX29/0091-iter: <NULL> / REGIONAL INDICATOR SYMBOL L..." {
 test "UAX29/0092-iter: <NULL> / COMBINING DIAERESIS / REGIONAL INDICATOR SYMBOL L..." {
   // ÷ 0000 ÷ 0308 ÷ 1F1E6 ÷
   let input = "\u{0000}\u{0308}\u{1F1E6}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -840,8 +1300,13 @@ test "UAX29/0092-iter: <NULL> / COMBINING DIAERESIS / REGIONAL INDICATOR SYMBOL 
 test "UAX29/0093-iter: <NULL> / ARABIC END OF AYAH" {
   // ÷ 0000 ÷ 06DD ÷
   let input = "\u{0000}\u{06DD}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -849,8 +1314,13 @@ test "UAX29/0093-iter: <NULL> / ARABIC END OF AYAH" {
 test "UAX29/0094-iter: <NULL> / COMBINING DIAERESIS / ARABIC END OF AYAH" {
   // ÷ 0000 ÷ 0308 ÷ 06DD ÷
   let input = "\u{0000}\u{0308}\u{06DD}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -858,8 +1328,13 @@ test "UAX29/0094-iter: <NULL> / COMBINING DIAERESIS / ARABIC END OF AYAH" {
 test "UAX29/0095-iter: <NULL> / DEVANAGARI SIGN VISARGA" {
   // ÷ 0000 ÷ 0903 ÷
   let input = "\u{0000}\u{0903}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -867,8 +1342,13 @@ test "UAX29/0095-iter: <NULL> / DEVANAGARI SIGN VISARGA" {
 test "UAX29/0096-iter: <NULL> / COMBINING DIAERESIS / DEVANAGARI SIGN VISARGA" {
   // ÷ 0000 ÷ 0308 × 0903 ÷
   let input = "\u{0000}\u{0308}\u{0903}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -876,8 +1356,13 @@ test "UAX29/0096-iter: <NULL> / COMBINING DIAERESIS / DEVANAGARI SIGN VISARGA" {
 test "UAX29/0097-iter: <NULL> / HANGUL CHOSEONG KIYEOK" {
   // ÷ 0000 ÷ 1100 ÷
   let input = "\u{0000}\u{1100}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -885,8 +1370,13 @@ test "UAX29/0097-iter: <NULL> / HANGUL CHOSEONG KIYEOK" {
 test "UAX29/0098-iter: <NULL> / COMBINING DIAERESIS / HANGUL CHOSEONG KIYEOK" {
   // ÷ 0000 ÷ 0308 ÷ 1100 ÷
   let input = "\u{0000}\u{0308}\u{1100}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -894,8 +1384,13 @@ test "UAX29/0098-iter: <NULL> / COMBINING DIAERESIS / HANGUL CHOSEONG KIYEOK" {
 test "UAX29/0099-iter: <NULL> / HANGUL JUNGSEONG FILLER" {
   // ÷ 0000 ÷ 1160 ÷
   let input = "\u{0000}\u{1160}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -903,8 +1398,13 @@ test "UAX29/0099-iter: <NULL> / HANGUL JUNGSEONG FILLER" {
 test "UAX29/0100-iter: <NULL> / COMBINING DIAERESIS / HANGUL JUNGSEONG FILLER" {
   // ÷ 0000 ÷ 0308 ÷ 1160 ÷
   let input = "\u{0000}\u{0308}\u{1160}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -912,8 +1412,13 @@ test "UAX29/0100-iter: <NULL> / COMBINING DIAERESIS / HANGUL JUNGSEONG FILLER" {
 test "UAX29/0101-iter: <NULL> / HANGUL JONGSEONG KIYEOK" {
   // ÷ 0000 ÷ 11A8 ÷
   let input = "\u{0000}\u{11A8}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -921,8 +1426,13 @@ test "UAX29/0101-iter: <NULL> / HANGUL JONGSEONG KIYEOK" {
 test "UAX29/0102-iter: <NULL> / COMBINING DIAERESIS / HANGUL JONGSEONG KIYEOK" {
   // ÷ 0000 ÷ 0308 ÷ 11A8 ÷
   let input = "\u{0000}\u{0308}\u{11A8}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -930,8 +1440,13 @@ test "UAX29/0102-iter: <NULL> / COMBINING DIAERESIS / HANGUL JONGSEONG KIYEOK" {
 test "UAX29/0103-iter: <NULL> / HANGUL SYLLABLE GA" {
   // ÷ 0000 ÷ AC00 ÷
   let input = "\u{0000}\u{AC00}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -939,8 +1454,13 @@ test "UAX29/0103-iter: <NULL> / HANGUL SYLLABLE GA" {
 test "UAX29/0104-iter: <NULL> / COMBINING DIAERESIS / HANGUL SYLLABLE GA" {
   // ÷ 0000 ÷ 0308 ÷ AC00 ÷
   let input = "\u{0000}\u{0308}\u{AC00}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -948,8 +1468,13 @@ test "UAX29/0104-iter: <NULL> / COMBINING DIAERESIS / HANGUL SYLLABLE GA" {
 test "UAX29/0105-iter: <NULL> / HANGUL SYLLABLE GAG" {
   // ÷ 0000 ÷ AC01 ÷
   let input = "\u{0000}\u{AC01}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -957,8 +1482,13 @@ test "UAX29/0105-iter: <NULL> / HANGUL SYLLABLE GAG" {
 test "UAX29/0106-iter: <NULL> / COMBINING DIAERESIS / HANGUL SYLLABLE GAG" {
   // ÷ 0000 ÷ 0308 ÷ AC01 ÷
   let input = "\u{0000}\u{0308}\u{AC01}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -966,8 +1496,13 @@ test "UAX29/0106-iter: <NULL> / COMBINING DIAERESIS / HANGUL SYLLABLE GAG" {
 test "UAX29/0107-iter: <NULL> / DEVANAGARI LETTER KA" {
   // ÷ 0000 ÷ 0915 ÷
   let input = "\u{0000}\u{0915}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -975,8 +1510,13 @@ test "UAX29/0107-iter: <NULL> / DEVANAGARI LETTER KA" {
 test "UAX29/0108-iter: <NULL> / COMBINING DIAERESIS / DEVANAGARI LETTER KA" {
   // ÷ 0000 ÷ 0308 ÷ 0915 ÷
   let input = "\u{0000}\u{0308}\u{0915}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -984,8 +1524,13 @@ test "UAX29/0108-iter: <NULL> / COMBINING DIAERESIS / DEVANAGARI LETTER KA" {
 test "UAX29/0109-iter: <NULL> / COPYRIGHT SIGN" {
   // ÷ 0000 ÷ 00A9 ÷
   let input = "\u{0000}\u{00A9}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -993,8 +1538,13 @@ test "UAX29/0109-iter: <NULL> / COPYRIGHT SIGN" {
 test "UAX29/0110-iter: <NULL> / COMBINING DIAERESIS / COPYRIGHT SIGN" {
   // ÷ 0000 ÷ 0308 ÷ 00A9 ÷
   let input = "\u{0000}\u{0308}\u{00A9}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1002,8 +1552,13 @@ test "UAX29/0110-iter: <NULL> / COMBINING DIAERESIS / COPYRIGHT SIGN" {
 test "UAX29/0111-iter: <NULL> / SPACE" {
   // ÷ 0000 ÷ 0020 ÷
   let input = "\u{0000}\u{0020}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1011,8 +1566,13 @@ test "UAX29/0111-iter: <NULL> / SPACE" {
 test "UAX29/0112-iter: <NULL> / COMBINING DIAERESIS / SPACE" {
   // ÷ 0000 ÷ 0308 ÷ 0020 ÷
   let input = "\u{0000}\u{0308}\u{0020}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1020,8 +1580,13 @@ test "UAX29/0112-iter: <NULL> / COMBINING DIAERESIS / SPACE" {
 test "UAX29/0113-iter: <NULL> / <reserved-0378>" {
   // ÷ 0000 ÷ 0378 ÷
   let input = "\u{0000}\u{0378}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1029,8 +1594,13 @@ test "UAX29/0113-iter: <NULL> / <reserved-0378>" {
 test "UAX29/0114-iter: <NULL> / COMBINING DIAERESIS / <reserved-0378>" {
   // ÷ 0000 ÷ 0308 ÷ 0378 ÷
   let input = "\u{0000}\u{0308}\u{0378}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1038,8 +1608,13 @@ test "UAX29/0114-iter: <NULL> / COMBINING DIAERESIS / <reserved-0378>" {
 test "UAX29/0115-iter: DEVANAGARI SIGN VIRAMA / <CARRIAGE RETURN" {
   // ÷ 094D ÷ 000D ÷
   let input = "\u{094D}\u{000D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1047,8 +1622,13 @@ test "UAX29/0115-iter: DEVANAGARI SIGN VIRAMA / <CARRIAGE RETURN" {
 test "UAX29/0116-iter: DEVANAGARI SIGN VIRAMA / COMBINING DIAERESIS / <CARRIAGE RETURN" {
   // ÷ 094D × 0308 ÷ 000D ÷
   let input = "\u{094D}\u{0308}\u{000D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1056,8 +1636,13 @@ test "UAX29/0116-iter: DEVANAGARI SIGN VIRAMA / COMBINING DIAERESIS / <CARRIAGE 
 test "UAX29/0117-iter: DEVANAGARI SIGN VIRAMA / <LINE FEED" {
   // ÷ 094D ÷ 000A ÷
   let input = "\u{094D}\u{000A}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1065,8 +1650,13 @@ test "UAX29/0117-iter: DEVANAGARI SIGN VIRAMA / <LINE FEED" {
 test "UAX29/0118-iter: DEVANAGARI SIGN VIRAMA / COMBINING DIAERESIS / <LINE FEED" {
   // ÷ 094D × 0308 ÷ 000A ÷
   let input = "\u{094D}\u{0308}\u{000A}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1074,8 +1664,13 @@ test "UAX29/0118-iter: DEVANAGARI SIGN VIRAMA / COMBINING DIAERESIS / <LINE FEED
 test "UAX29/0119-iter: DEVANAGARI SIGN VIRAMA / <NULL>" {
   // ÷ 094D ÷ 0000 ÷
   let input = "\u{094D}\u{0000}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1083,8 +1678,13 @@ test "UAX29/0119-iter: DEVANAGARI SIGN VIRAMA / <NULL>" {
 test "UAX29/0120-iter: DEVANAGARI SIGN VIRAMA / COMBINING DIAERESIS / <NULL>" {
   // ÷ 094D × 0308 ÷ 0000 ÷
   let input = "\u{094D}\u{0308}\u{0000}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1092,8 +1692,13 @@ test "UAX29/0120-iter: DEVANAGARI SIGN VIRAMA / COMBINING DIAERESIS / <NULL>" {
 test "UAX29/0121-iter: DEVANAGARI SIGN VIRAMA / DEVANAGARI SIGN VIRAMA" {
   // ÷ 094D × 094D ÷
   let input = "\u{094D}\u{094D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1101,8 +1706,13 @@ test "UAX29/0121-iter: DEVANAGARI SIGN VIRAMA / DEVANAGARI SIGN VIRAMA" {
 test "UAX29/0122-iter: DEVANAGARI SIGN VIRAMA / COMBINING DIAERESIS / DEVANAGARI SIGN VIRAMA" {
   // ÷ 094D × 0308 × 094D ÷
   let input = "\u{094D}\u{0308}\u{094D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1110,8 +1720,13 @@ test "UAX29/0122-iter: DEVANAGARI SIGN VIRAMA / COMBINING DIAERESIS / DEVANAGARI
 test "UAX29/0123-iter: DEVANAGARI SIGN VIRAMA / COMBINING GRAVE ACCENT" {
   // ÷ 094D × 0300 ÷
   let input = "\u{094D}\u{0300}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1119,8 +1734,13 @@ test "UAX29/0123-iter: DEVANAGARI SIGN VIRAMA / COMBINING GRAVE ACCENT" {
 test "UAX29/0124-iter: DEVANAGARI SIGN VIRAMA / COMBINING DIAERESIS / COMBINING GRAVE ACCENT" {
   // ÷ 094D × 0308 × 0300 ÷
   let input = "\u{094D}\u{0308}\u{0300}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1128,8 +1748,13 @@ test "UAX29/0124-iter: DEVANAGARI SIGN VIRAMA / COMBINING DIAERESIS / COMBINING 
 test "UAX29/0125-iter: DEVANAGARI SIGN VIRAMA / ZERO WIDTH NON-JOINER" {
   // ÷ 094D × 200C ÷
   let input = "\u{094D}\u{200C}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1137,8 +1762,13 @@ test "UAX29/0125-iter: DEVANAGARI SIGN VIRAMA / ZERO WIDTH NON-JOINER" {
 test "UAX29/0126-iter: DEVANAGARI SIGN VIRAMA / COMBINING DIAERESIS / ZERO WIDTH NON-JOINER" {
   // ÷ 094D × 0308 × 200C ÷
   let input = "\u{094D}\u{0308}\u{200C}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1146,8 +1776,13 @@ test "UAX29/0126-iter: DEVANAGARI SIGN VIRAMA / COMBINING DIAERESIS / ZERO WIDTH
 test "UAX29/0127-iter: DEVANAGARI SIGN VIRAMA / ZERO WIDTH JOINER" {
   // ÷ 094D × 200D ÷
   let input = "\u{094D}\u{200D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1155,8 +1790,13 @@ test "UAX29/0127-iter: DEVANAGARI SIGN VIRAMA / ZERO WIDTH JOINER" {
 test "UAX29/0128-iter: DEVANAGARI SIGN VIRAMA / COMBINING DIAERESIS / ZERO WIDTH JOINER" {
   // ÷ 094D × 0308 × 200D ÷
   let input = "\u{094D}\u{0308}\u{200D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1164,8 +1804,13 @@ test "UAX29/0128-iter: DEVANAGARI SIGN VIRAMA / COMBINING DIAERESIS / ZERO WIDTH
 test "UAX29/0129-iter: DEVANAGARI SIGN VIRAMA / REGIONAL INDICATOR SYMBOL L..." {
   // ÷ 094D ÷ 1F1E6 ÷
   let input = "\u{094D}\u{1F1E6}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1173,8 +1818,13 @@ test "UAX29/0129-iter: DEVANAGARI SIGN VIRAMA / REGIONAL INDICATOR SYMBOL L..." 
 test "UAX29/0130-iter: DEVANAGARI SIGN VIRAMA / COMBINING DIAERESIS / REGIONAL INDICATOR SYMBOL L..." {
   // ÷ 094D × 0308 ÷ 1F1E6 ÷
   let input = "\u{094D}\u{0308}\u{1F1E6}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1182,8 +1832,13 @@ test "UAX29/0130-iter: DEVANAGARI SIGN VIRAMA / COMBINING DIAERESIS / REGIONAL I
 test "UAX29/0131-iter: DEVANAGARI SIGN VIRAMA / ARABIC END OF AYAH" {
   // ÷ 094D ÷ 06DD ÷
   let input = "\u{094D}\u{06DD}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1191,8 +1846,13 @@ test "UAX29/0131-iter: DEVANAGARI SIGN VIRAMA / ARABIC END OF AYAH" {
 test "UAX29/0132-iter: DEVANAGARI SIGN VIRAMA / COMBINING DIAERESIS / ARABIC END OF AYAH" {
   // ÷ 094D × 0308 ÷ 06DD ÷
   let input = "\u{094D}\u{0308}\u{06DD}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1200,8 +1860,13 @@ test "UAX29/0132-iter: DEVANAGARI SIGN VIRAMA / COMBINING DIAERESIS / ARABIC END
 test "UAX29/0133-iter: DEVANAGARI SIGN VIRAMA / DEVANAGARI SIGN VISARGA" {
   // ÷ 094D × 0903 ÷
   let input = "\u{094D}\u{0903}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1209,8 +1874,13 @@ test "UAX29/0133-iter: DEVANAGARI SIGN VIRAMA / DEVANAGARI SIGN VISARGA" {
 test "UAX29/0134-iter: DEVANAGARI SIGN VIRAMA / COMBINING DIAERESIS / DEVANAGARI SIGN VISARGA" {
   // ÷ 094D × 0308 × 0903 ÷
   let input = "\u{094D}\u{0308}\u{0903}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1218,8 +1888,13 @@ test "UAX29/0134-iter: DEVANAGARI SIGN VIRAMA / COMBINING DIAERESIS / DEVANAGARI
 test "UAX29/0135-iter: DEVANAGARI SIGN VIRAMA / HANGUL CHOSEONG KIYEOK" {
   // ÷ 094D ÷ 1100 ÷
   let input = "\u{094D}\u{1100}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1227,8 +1902,13 @@ test "UAX29/0135-iter: DEVANAGARI SIGN VIRAMA / HANGUL CHOSEONG KIYEOK" {
 test "UAX29/0136-iter: DEVANAGARI SIGN VIRAMA / COMBINING DIAERESIS / HANGUL CHOSEONG KIYEOK" {
   // ÷ 094D × 0308 ÷ 1100 ÷
   let input = "\u{094D}\u{0308}\u{1100}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1236,8 +1916,13 @@ test "UAX29/0136-iter: DEVANAGARI SIGN VIRAMA / COMBINING DIAERESIS / HANGUL CHO
 test "UAX29/0137-iter: DEVANAGARI SIGN VIRAMA / HANGUL JUNGSEONG FILLER" {
   // ÷ 094D ÷ 1160 ÷
   let input = "\u{094D}\u{1160}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1245,8 +1930,13 @@ test "UAX29/0137-iter: DEVANAGARI SIGN VIRAMA / HANGUL JUNGSEONG FILLER" {
 test "UAX29/0138-iter: DEVANAGARI SIGN VIRAMA / COMBINING DIAERESIS / HANGUL JUNGSEONG FILLER" {
   // ÷ 094D × 0308 ÷ 1160 ÷
   let input = "\u{094D}\u{0308}\u{1160}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1254,8 +1944,13 @@ test "UAX29/0138-iter: DEVANAGARI SIGN VIRAMA / COMBINING DIAERESIS / HANGUL JUN
 test "UAX29/0139-iter: DEVANAGARI SIGN VIRAMA / HANGUL JONGSEONG KIYEOK" {
   // ÷ 094D ÷ 11A8 ÷
   let input = "\u{094D}\u{11A8}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1263,8 +1958,13 @@ test "UAX29/0139-iter: DEVANAGARI SIGN VIRAMA / HANGUL JONGSEONG KIYEOK" {
 test "UAX29/0140-iter: DEVANAGARI SIGN VIRAMA / COMBINING DIAERESIS / HANGUL JONGSEONG KIYEOK" {
   // ÷ 094D × 0308 ÷ 11A8 ÷
   let input = "\u{094D}\u{0308}\u{11A8}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1272,8 +1972,13 @@ test "UAX29/0140-iter: DEVANAGARI SIGN VIRAMA / COMBINING DIAERESIS / HANGUL JON
 test "UAX29/0141-iter: DEVANAGARI SIGN VIRAMA / HANGUL SYLLABLE GA" {
   // ÷ 094D ÷ AC00 ÷
   let input = "\u{094D}\u{AC00}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1281,8 +1986,13 @@ test "UAX29/0141-iter: DEVANAGARI SIGN VIRAMA / HANGUL SYLLABLE GA" {
 test "UAX29/0142-iter: DEVANAGARI SIGN VIRAMA / COMBINING DIAERESIS / HANGUL SYLLABLE GA" {
   // ÷ 094D × 0308 ÷ AC00 ÷
   let input = "\u{094D}\u{0308}\u{AC00}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1290,8 +2000,13 @@ test "UAX29/0142-iter: DEVANAGARI SIGN VIRAMA / COMBINING DIAERESIS / HANGUL SYL
 test "UAX29/0143-iter: DEVANAGARI SIGN VIRAMA / HANGUL SYLLABLE GAG" {
   // ÷ 094D ÷ AC01 ÷
   let input = "\u{094D}\u{AC01}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1299,8 +2014,13 @@ test "UAX29/0143-iter: DEVANAGARI SIGN VIRAMA / HANGUL SYLLABLE GAG" {
 test "UAX29/0144-iter: DEVANAGARI SIGN VIRAMA / COMBINING DIAERESIS / HANGUL SYLLABLE GAG" {
   // ÷ 094D × 0308 ÷ AC01 ÷
   let input = "\u{094D}\u{0308}\u{AC01}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1308,8 +2028,13 @@ test "UAX29/0144-iter: DEVANAGARI SIGN VIRAMA / COMBINING DIAERESIS / HANGUL SYL
 test "UAX29/0145-iter: DEVANAGARI SIGN VIRAMA / DEVANAGARI LETTER KA" {
   // ÷ 094D ÷ 0915 ÷
   let input = "\u{094D}\u{0915}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1317,8 +2042,13 @@ test "UAX29/0145-iter: DEVANAGARI SIGN VIRAMA / DEVANAGARI LETTER KA" {
 test "UAX29/0146-iter: DEVANAGARI SIGN VIRAMA / COMBINING DIAERESIS / DEVANAGARI LETTER KA" {
   // ÷ 094D × 0308 ÷ 0915 ÷
   let input = "\u{094D}\u{0308}\u{0915}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1326,8 +2056,13 @@ test "UAX29/0146-iter: DEVANAGARI SIGN VIRAMA / COMBINING DIAERESIS / DEVANAGARI
 test "UAX29/0147-iter: DEVANAGARI SIGN VIRAMA / COPYRIGHT SIGN" {
   // ÷ 094D ÷ 00A9 ÷
   let input = "\u{094D}\u{00A9}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1335,8 +2070,13 @@ test "UAX29/0147-iter: DEVANAGARI SIGN VIRAMA / COPYRIGHT SIGN" {
 test "UAX29/0148-iter: DEVANAGARI SIGN VIRAMA / COMBINING DIAERESIS / COPYRIGHT SIGN" {
   // ÷ 094D × 0308 ÷ 00A9 ÷
   let input = "\u{094D}\u{0308}\u{00A9}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1344,8 +2084,13 @@ test "UAX29/0148-iter: DEVANAGARI SIGN VIRAMA / COMBINING DIAERESIS / COPYRIGHT 
 test "UAX29/0149-iter: DEVANAGARI SIGN VIRAMA / SPACE" {
   // ÷ 094D ÷ 0020 ÷
   let input = "\u{094D}\u{0020}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1353,8 +2098,13 @@ test "UAX29/0149-iter: DEVANAGARI SIGN VIRAMA / SPACE" {
 test "UAX29/0150-iter: DEVANAGARI SIGN VIRAMA / COMBINING DIAERESIS / SPACE" {
   // ÷ 094D × 0308 ÷ 0020 ÷
   let input = "\u{094D}\u{0308}\u{0020}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1362,8 +2112,13 @@ test "UAX29/0150-iter: DEVANAGARI SIGN VIRAMA / COMBINING DIAERESIS / SPACE" {
 test "UAX29/0151-iter: DEVANAGARI SIGN VIRAMA / <reserved-0378>" {
   // ÷ 094D ÷ 0378 ÷
   let input = "\u{094D}\u{0378}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1371,8 +2126,13 @@ test "UAX29/0151-iter: DEVANAGARI SIGN VIRAMA / <reserved-0378>" {
 test "UAX29/0152-iter: DEVANAGARI SIGN VIRAMA / COMBINING DIAERESIS / <reserved-0378>" {
   // ÷ 094D × 0308 ÷ 0378 ÷
   let input = "\u{094D}\u{0308}\u{0378}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1380,8 +2140,13 @@ test "UAX29/0152-iter: DEVANAGARI SIGN VIRAMA / COMBINING DIAERESIS / <reserved-
 test "UAX29/0153-iter: COMBINING GRAVE ACCENT / <CARRIAGE RETURN" {
   // ÷ 0300 ÷ 000D ÷
   let input = "\u{0300}\u{000D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1389,8 +2154,13 @@ test "UAX29/0153-iter: COMBINING GRAVE ACCENT / <CARRIAGE RETURN" {
 test "UAX29/0154-iter: COMBINING GRAVE ACCENT / COMBINING DIAERESIS / <CARRIAGE RETURN" {
   // ÷ 0300 × 0308 ÷ 000D ÷
   let input = "\u{0300}\u{0308}\u{000D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1398,8 +2168,13 @@ test "UAX29/0154-iter: COMBINING GRAVE ACCENT / COMBINING DIAERESIS / <CARRIAGE 
 test "UAX29/0155-iter: COMBINING GRAVE ACCENT / <LINE FEED" {
   // ÷ 0300 ÷ 000A ÷
   let input = "\u{0300}\u{000A}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1407,8 +2182,13 @@ test "UAX29/0155-iter: COMBINING GRAVE ACCENT / <LINE FEED" {
 test "UAX29/0156-iter: COMBINING GRAVE ACCENT / COMBINING DIAERESIS / <LINE FEED" {
   // ÷ 0300 × 0308 ÷ 000A ÷
   let input = "\u{0300}\u{0308}\u{000A}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1416,8 +2196,13 @@ test "UAX29/0156-iter: COMBINING GRAVE ACCENT / COMBINING DIAERESIS / <LINE FEED
 test "UAX29/0157-iter: COMBINING GRAVE ACCENT / <NULL>" {
   // ÷ 0300 ÷ 0000 ÷
   let input = "\u{0300}\u{0000}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1425,8 +2210,13 @@ test "UAX29/0157-iter: COMBINING GRAVE ACCENT / <NULL>" {
 test "UAX29/0158-iter: COMBINING GRAVE ACCENT / COMBINING DIAERESIS / <NULL>" {
   // ÷ 0300 × 0308 ÷ 0000 ÷
   let input = "\u{0300}\u{0308}\u{0000}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1434,8 +2224,13 @@ test "UAX29/0158-iter: COMBINING GRAVE ACCENT / COMBINING DIAERESIS / <NULL>" {
 test "UAX29/0159-iter: COMBINING GRAVE ACCENT / DEVANAGARI SIGN VIRAMA" {
   // ÷ 0300 × 094D ÷
   let input = "\u{0300}\u{094D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1443,8 +2238,13 @@ test "UAX29/0159-iter: COMBINING GRAVE ACCENT / DEVANAGARI SIGN VIRAMA" {
 test "UAX29/0160-iter: COMBINING GRAVE ACCENT / COMBINING DIAERESIS / DEVANAGARI SIGN VIRAMA" {
   // ÷ 0300 × 0308 × 094D ÷
   let input = "\u{0300}\u{0308}\u{094D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1452,8 +2252,13 @@ test "UAX29/0160-iter: COMBINING GRAVE ACCENT / COMBINING DIAERESIS / DEVANAGARI
 test "UAX29/0161-iter: COMBINING GRAVE ACCENT / COMBINING GRAVE ACCENT" {
   // ÷ 0300 × 0300 ÷
   let input = "\u{0300}\u{0300}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1461,8 +2266,13 @@ test "UAX29/0161-iter: COMBINING GRAVE ACCENT / COMBINING GRAVE ACCENT" {
 test "UAX29/0162-iter: COMBINING GRAVE ACCENT / COMBINING DIAERESIS / COMBINING GRAVE ACCENT" {
   // ÷ 0300 × 0308 × 0300 ÷
   let input = "\u{0300}\u{0308}\u{0300}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1470,8 +2280,13 @@ test "UAX29/0162-iter: COMBINING GRAVE ACCENT / COMBINING DIAERESIS / COMBINING 
 test "UAX29/0163-iter: COMBINING GRAVE ACCENT / ZERO WIDTH NON-JOINER" {
   // ÷ 0300 × 200C ÷
   let input = "\u{0300}\u{200C}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1479,8 +2294,13 @@ test "UAX29/0163-iter: COMBINING GRAVE ACCENT / ZERO WIDTH NON-JOINER" {
 test "UAX29/0164-iter: COMBINING GRAVE ACCENT / COMBINING DIAERESIS / ZERO WIDTH NON-JOINER" {
   // ÷ 0300 × 0308 × 200C ÷
   let input = "\u{0300}\u{0308}\u{200C}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1488,8 +2308,13 @@ test "UAX29/0164-iter: COMBINING GRAVE ACCENT / COMBINING DIAERESIS / ZERO WIDTH
 test "UAX29/0165-iter: COMBINING GRAVE ACCENT / ZERO WIDTH JOINER" {
   // ÷ 0300 × 200D ÷
   let input = "\u{0300}\u{200D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1497,8 +2322,13 @@ test "UAX29/0165-iter: COMBINING GRAVE ACCENT / ZERO WIDTH JOINER" {
 test "UAX29/0166-iter: COMBINING GRAVE ACCENT / COMBINING DIAERESIS / ZERO WIDTH JOINER" {
   // ÷ 0300 × 0308 × 200D ÷
   let input = "\u{0300}\u{0308}\u{200D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1506,8 +2336,13 @@ test "UAX29/0166-iter: COMBINING GRAVE ACCENT / COMBINING DIAERESIS / ZERO WIDTH
 test "UAX29/0167-iter: COMBINING GRAVE ACCENT / REGIONAL INDICATOR SYMBOL L..." {
   // ÷ 0300 ÷ 1F1E6 ÷
   let input = "\u{0300}\u{1F1E6}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1515,8 +2350,13 @@ test "UAX29/0167-iter: COMBINING GRAVE ACCENT / REGIONAL INDICATOR SYMBOL L..." 
 test "UAX29/0168-iter: COMBINING GRAVE ACCENT / COMBINING DIAERESIS / REGIONAL INDICATOR SYMBOL L..." {
   // ÷ 0300 × 0308 ÷ 1F1E6 ÷
   let input = "\u{0300}\u{0308}\u{1F1E6}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1524,8 +2364,13 @@ test "UAX29/0168-iter: COMBINING GRAVE ACCENT / COMBINING DIAERESIS / REGIONAL I
 test "UAX29/0169-iter: COMBINING GRAVE ACCENT / ARABIC END OF AYAH" {
   // ÷ 0300 ÷ 06DD ÷
   let input = "\u{0300}\u{06DD}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1533,8 +2378,13 @@ test "UAX29/0169-iter: COMBINING GRAVE ACCENT / ARABIC END OF AYAH" {
 test "UAX29/0170-iter: COMBINING GRAVE ACCENT / COMBINING DIAERESIS / ARABIC END OF AYAH" {
   // ÷ 0300 × 0308 ÷ 06DD ÷
   let input = "\u{0300}\u{0308}\u{06DD}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1542,8 +2392,13 @@ test "UAX29/0170-iter: COMBINING GRAVE ACCENT / COMBINING DIAERESIS / ARABIC END
 test "UAX29/0171-iter: COMBINING GRAVE ACCENT / DEVANAGARI SIGN VISARGA" {
   // ÷ 0300 × 0903 ÷
   let input = "\u{0300}\u{0903}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1551,8 +2406,13 @@ test "UAX29/0171-iter: COMBINING GRAVE ACCENT / DEVANAGARI SIGN VISARGA" {
 test "UAX29/0172-iter: COMBINING GRAVE ACCENT / COMBINING DIAERESIS / DEVANAGARI SIGN VISARGA" {
   // ÷ 0300 × 0308 × 0903 ÷
   let input = "\u{0300}\u{0308}\u{0903}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1560,8 +2420,13 @@ test "UAX29/0172-iter: COMBINING GRAVE ACCENT / COMBINING DIAERESIS / DEVANAGARI
 test "UAX29/0173-iter: COMBINING GRAVE ACCENT / HANGUL CHOSEONG KIYEOK" {
   // ÷ 0300 ÷ 1100 ÷
   let input = "\u{0300}\u{1100}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1569,8 +2434,13 @@ test "UAX29/0173-iter: COMBINING GRAVE ACCENT / HANGUL CHOSEONG KIYEOK" {
 test "UAX29/0174-iter: COMBINING GRAVE ACCENT / COMBINING DIAERESIS / HANGUL CHOSEONG KIYEOK" {
   // ÷ 0300 × 0308 ÷ 1100 ÷
   let input = "\u{0300}\u{0308}\u{1100}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1578,8 +2448,13 @@ test "UAX29/0174-iter: COMBINING GRAVE ACCENT / COMBINING DIAERESIS / HANGUL CHO
 test "UAX29/0175-iter: COMBINING GRAVE ACCENT / HANGUL JUNGSEONG FILLER" {
   // ÷ 0300 ÷ 1160 ÷
   let input = "\u{0300}\u{1160}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1587,8 +2462,13 @@ test "UAX29/0175-iter: COMBINING GRAVE ACCENT / HANGUL JUNGSEONG FILLER" {
 test "UAX29/0176-iter: COMBINING GRAVE ACCENT / COMBINING DIAERESIS / HANGUL JUNGSEONG FILLER" {
   // ÷ 0300 × 0308 ÷ 1160 ÷
   let input = "\u{0300}\u{0308}\u{1160}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1596,8 +2476,13 @@ test "UAX29/0176-iter: COMBINING GRAVE ACCENT / COMBINING DIAERESIS / HANGUL JUN
 test "UAX29/0177-iter: COMBINING GRAVE ACCENT / HANGUL JONGSEONG KIYEOK" {
   // ÷ 0300 ÷ 11A8 ÷
   let input = "\u{0300}\u{11A8}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1605,8 +2490,13 @@ test "UAX29/0177-iter: COMBINING GRAVE ACCENT / HANGUL JONGSEONG KIYEOK" {
 test "UAX29/0178-iter: COMBINING GRAVE ACCENT / COMBINING DIAERESIS / HANGUL JONGSEONG KIYEOK" {
   // ÷ 0300 × 0308 ÷ 11A8 ÷
   let input = "\u{0300}\u{0308}\u{11A8}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1614,8 +2504,13 @@ test "UAX29/0178-iter: COMBINING GRAVE ACCENT / COMBINING DIAERESIS / HANGUL JON
 test "UAX29/0179-iter: COMBINING GRAVE ACCENT / HANGUL SYLLABLE GA" {
   // ÷ 0300 ÷ AC00 ÷
   let input = "\u{0300}\u{AC00}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1623,8 +2518,13 @@ test "UAX29/0179-iter: COMBINING GRAVE ACCENT / HANGUL SYLLABLE GA" {
 test "UAX29/0180-iter: COMBINING GRAVE ACCENT / COMBINING DIAERESIS / HANGUL SYLLABLE GA" {
   // ÷ 0300 × 0308 ÷ AC00 ÷
   let input = "\u{0300}\u{0308}\u{AC00}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1632,8 +2532,13 @@ test "UAX29/0180-iter: COMBINING GRAVE ACCENT / COMBINING DIAERESIS / HANGUL SYL
 test "UAX29/0181-iter: COMBINING GRAVE ACCENT / HANGUL SYLLABLE GAG" {
   // ÷ 0300 ÷ AC01 ÷
   let input = "\u{0300}\u{AC01}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1641,8 +2546,13 @@ test "UAX29/0181-iter: COMBINING GRAVE ACCENT / HANGUL SYLLABLE GAG" {
 test "UAX29/0182-iter: COMBINING GRAVE ACCENT / COMBINING DIAERESIS / HANGUL SYLLABLE GAG" {
   // ÷ 0300 × 0308 ÷ AC01 ÷
   let input = "\u{0300}\u{0308}\u{AC01}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1650,8 +2560,13 @@ test "UAX29/0182-iter: COMBINING GRAVE ACCENT / COMBINING DIAERESIS / HANGUL SYL
 test "UAX29/0183-iter: COMBINING GRAVE ACCENT / DEVANAGARI LETTER KA" {
   // ÷ 0300 ÷ 0915 ÷
   let input = "\u{0300}\u{0915}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1659,8 +2574,13 @@ test "UAX29/0183-iter: COMBINING GRAVE ACCENT / DEVANAGARI LETTER KA" {
 test "UAX29/0184-iter: COMBINING GRAVE ACCENT / COMBINING DIAERESIS / DEVANAGARI LETTER KA" {
   // ÷ 0300 × 0308 ÷ 0915 ÷
   let input = "\u{0300}\u{0308}\u{0915}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1668,8 +2588,13 @@ test "UAX29/0184-iter: COMBINING GRAVE ACCENT / COMBINING DIAERESIS / DEVANAGARI
 test "UAX29/0185-iter: COMBINING GRAVE ACCENT / COPYRIGHT SIGN" {
   // ÷ 0300 ÷ 00A9 ÷
   let input = "\u{0300}\u{00A9}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1677,8 +2602,13 @@ test "UAX29/0185-iter: COMBINING GRAVE ACCENT / COPYRIGHT SIGN" {
 test "UAX29/0186-iter: COMBINING GRAVE ACCENT / COMBINING DIAERESIS / COPYRIGHT SIGN" {
   // ÷ 0300 × 0308 ÷ 00A9 ÷
   let input = "\u{0300}\u{0308}\u{00A9}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1686,8 +2616,13 @@ test "UAX29/0186-iter: COMBINING GRAVE ACCENT / COMBINING DIAERESIS / COPYRIGHT 
 test "UAX29/0187-iter: COMBINING GRAVE ACCENT / SPACE" {
   // ÷ 0300 ÷ 0020 ÷
   let input = "\u{0300}\u{0020}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1695,8 +2630,13 @@ test "UAX29/0187-iter: COMBINING GRAVE ACCENT / SPACE" {
 test "UAX29/0188-iter: COMBINING GRAVE ACCENT / COMBINING DIAERESIS / SPACE" {
   // ÷ 0300 × 0308 ÷ 0020 ÷
   let input = "\u{0300}\u{0308}\u{0020}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1704,8 +2644,13 @@ test "UAX29/0188-iter: COMBINING GRAVE ACCENT / COMBINING DIAERESIS / SPACE" {
 test "UAX29/0189-iter: COMBINING GRAVE ACCENT / <reserved-0378>" {
   // ÷ 0300 ÷ 0378 ÷
   let input = "\u{0300}\u{0378}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1713,8 +2658,13 @@ test "UAX29/0189-iter: COMBINING GRAVE ACCENT / <reserved-0378>" {
 test "UAX29/0190-iter: COMBINING GRAVE ACCENT / COMBINING DIAERESIS / <reserved-0378>" {
   // ÷ 0300 × 0308 ÷ 0378 ÷
   let input = "\u{0300}\u{0308}\u{0378}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1722,8 +2672,13 @@ test "UAX29/0190-iter: COMBINING GRAVE ACCENT / COMBINING DIAERESIS / <reserved-
 test "UAX29/0191-iter: ZERO WIDTH NON-JOINER / <CARRIAGE RETURN" {
   // ÷ 200C ÷ 000D ÷
   let input = "\u{200C}\u{000D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1731,8 +2686,13 @@ test "UAX29/0191-iter: ZERO WIDTH NON-JOINER / <CARRIAGE RETURN" {
 test "UAX29/0192-iter: ZERO WIDTH NON-JOINER / COMBINING DIAERESIS / <CARRIAGE RETURN" {
   // ÷ 200C × 0308 ÷ 000D ÷
   let input = "\u{200C}\u{0308}\u{000D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1740,8 +2700,13 @@ test "UAX29/0192-iter: ZERO WIDTH NON-JOINER / COMBINING DIAERESIS / <CARRIAGE R
 test "UAX29/0193-iter: ZERO WIDTH NON-JOINER / <LINE FEED" {
   // ÷ 200C ÷ 000A ÷
   let input = "\u{200C}\u{000A}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1749,8 +2714,13 @@ test "UAX29/0193-iter: ZERO WIDTH NON-JOINER / <LINE FEED" {
 test "UAX29/0194-iter: ZERO WIDTH NON-JOINER / COMBINING DIAERESIS / <LINE FEED" {
   // ÷ 200C × 0308 ÷ 000A ÷
   let input = "\u{200C}\u{0308}\u{000A}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1758,8 +2728,13 @@ test "UAX29/0194-iter: ZERO WIDTH NON-JOINER / COMBINING DIAERESIS / <LINE FEED"
 test "UAX29/0195-iter: ZERO WIDTH NON-JOINER / <NULL>" {
   // ÷ 200C ÷ 0000 ÷
   let input = "\u{200C}\u{0000}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1767,8 +2742,13 @@ test "UAX29/0195-iter: ZERO WIDTH NON-JOINER / <NULL>" {
 test "UAX29/0196-iter: ZERO WIDTH NON-JOINER / COMBINING DIAERESIS / <NULL>" {
   // ÷ 200C × 0308 ÷ 0000 ÷
   let input = "\u{200C}\u{0308}\u{0000}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1776,8 +2756,13 @@ test "UAX29/0196-iter: ZERO WIDTH NON-JOINER / COMBINING DIAERESIS / <NULL>" {
 test "UAX29/0197-iter: ZERO WIDTH NON-JOINER / DEVANAGARI SIGN VIRAMA" {
   // ÷ 200C × 094D ÷
   let input = "\u{200C}\u{094D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1785,8 +2770,13 @@ test "UAX29/0197-iter: ZERO WIDTH NON-JOINER / DEVANAGARI SIGN VIRAMA" {
 test "UAX29/0198-iter: ZERO WIDTH NON-JOINER / COMBINING DIAERESIS / DEVANAGARI SIGN VIRAMA" {
   // ÷ 200C × 0308 × 094D ÷
   let input = "\u{200C}\u{0308}\u{094D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1794,8 +2784,13 @@ test "UAX29/0198-iter: ZERO WIDTH NON-JOINER / COMBINING DIAERESIS / DEVANAGARI 
 test "UAX29/0199-iter: ZERO WIDTH NON-JOINER / COMBINING GRAVE ACCENT" {
   // ÷ 200C × 0300 ÷
   let input = "\u{200C}\u{0300}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1803,8 +2798,13 @@ test "UAX29/0199-iter: ZERO WIDTH NON-JOINER / COMBINING GRAVE ACCENT" {
 test "UAX29/0200-iter: ZERO WIDTH NON-JOINER / COMBINING DIAERESIS / COMBINING GRAVE ACCENT" {
   // ÷ 200C × 0308 × 0300 ÷
   let input = "\u{200C}\u{0308}\u{0300}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1812,8 +2812,13 @@ test "UAX29/0200-iter: ZERO WIDTH NON-JOINER / COMBINING DIAERESIS / COMBINING G
 test "UAX29/0201-iter: ZERO WIDTH NON-JOINER / ZERO WIDTH NON-JOINER" {
   // ÷ 200C × 200C ÷
   let input = "\u{200C}\u{200C}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1821,8 +2826,13 @@ test "UAX29/0201-iter: ZERO WIDTH NON-JOINER / ZERO WIDTH NON-JOINER" {
 test "UAX29/0202-iter: ZERO WIDTH NON-JOINER / COMBINING DIAERESIS / ZERO WIDTH NON-JOINER" {
   // ÷ 200C × 0308 × 200C ÷
   let input = "\u{200C}\u{0308}\u{200C}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1830,8 +2840,13 @@ test "UAX29/0202-iter: ZERO WIDTH NON-JOINER / COMBINING DIAERESIS / ZERO WIDTH 
 test "UAX29/0203-iter: ZERO WIDTH NON-JOINER / ZERO WIDTH JOINER" {
   // ÷ 200C × 200D ÷
   let input = "\u{200C}\u{200D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1839,8 +2854,13 @@ test "UAX29/0203-iter: ZERO WIDTH NON-JOINER / ZERO WIDTH JOINER" {
 test "UAX29/0204-iter: ZERO WIDTH NON-JOINER / COMBINING DIAERESIS / ZERO WIDTH JOINER" {
   // ÷ 200C × 0308 × 200D ÷
   let input = "\u{200C}\u{0308}\u{200D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1848,8 +2868,13 @@ test "UAX29/0204-iter: ZERO WIDTH NON-JOINER / COMBINING DIAERESIS / ZERO WIDTH 
 test "UAX29/0205-iter: ZERO WIDTH NON-JOINER / REGIONAL INDICATOR SYMBOL L..." {
   // ÷ 200C ÷ 1F1E6 ÷
   let input = "\u{200C}\u{1F1E6}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1857,8 +2882,13 @@ test "UAX29/0205-iter: ZERO WIDTH NON-JOINER / REGIONAL INDICATOR SYMBOL L..." {
 test "UAX29/0206-iter: ZERO WIDTH NON-JOINER / COMBINING DIAERESIS / REGIONAL INDICATOR SYMBOL L..." {
   // ÷ 200C × 0308 ÷ 1F1E6 ÷
   let input = "\u{200C}\u{0308}\u{1F1E6}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1866,8 +2896,13 @@ test "UAX29/0206-iter: ZERO WIDTH NON-JOINER / COMBINING DIAERESIS / REGIONAL IN
 test "UAX29/0207-iter: ZERO WIDTH NON-JOINER / ARABIC END OF AYAH" {
   // ÷ 200C ÷ 06DD ÷
   let input = "\u{200C}\u{06DD}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1875,8 +2910,13 @@ test "UAX29/0207-iter: ZERO WIDTH NON-JOINER / ARABIC END OF AYAH" {
 test "UAX29/0208-iter: ZERO WIDTH NON-JOINER / COMBINING DIAERESIS / ARABIC END OF AYAH" {
   // ÷ 200C × 0308 ÷ 06DD ÷
   let input = "\u{200C}\u{0308}\u{06DD}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1884,8 +2924,13 @@ test "UAX29/0208-iter: ZERO WIDTH NON-JOINER / COMBINING DIAERESIS / ARABIC END 
 test "UAX29/0209-iter: ZERO WIDTH NON-JOINER / DEVANAGARI SIGN VISARGA" {
   // ÷ 200C × 0903 ÷
   let input = "\u{200C}\u{0903}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1893,8 +2938,13 @@ test "UAX29/0209-iter: ZERO WIDTH NON-JOINER / DEVANAGARI SIGN VISARGA" {
 test "UAX29/0210-iter: ZERO WIDTH NON-JOINER / COMBINING DIAERESIS / DEVANAGARI SIGN VISARGA" {
   // ÷ 200C × 0308 × 0903 ÷
   let input = "\u{200C}\u{0308}\u{0903}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1902,8 +2952,13 @@ test "UAX29/0210-iter: ZERO WIDTH NON-JOINER / COMBINING DIAERESIS / DEVANAGARI 
 test "UAX29/0211-iter: ZERO WIDTH NON-JOINER / HANGUL CHOSEONG KIYEOK" {
   // ÷ 200C ÷ 1100 ÷
   let input = "\u{200C}\u{1100}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1911,8 +2966,13 @@ test "UAX29/0211-iter: ZERO WIDTH NON-JOINER / HANGUL CHOSEONG KIYEOK" {
 test "UAX29/0212-iter: ZERO WIDTH NON-JOINER / COMBINING DIAERESIS / HANGUL CHOSEONG KIYEOK" {
   // ÷ 200C × 0308 ÷ 1100 ÷
   let input = "\u{200C}\u{0308}\u{1100}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1920,8 +2980,13 @@ test "UAX29/0212-iter: ZERO WIDTH NON-JOINER / COMBINING DIAERESIS / HANGUL CHOS
 test "UAX29/0213-iter: ZERO WIDTH NON-JOINER / HANGUL JUNGSEONG FILLER" {
   // ÷ 200C ÷ 1160 ÷
   let input = "\u{200C}\u{1160}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1929,8 +2994,13 @@ test "UAX29/0213-iter: ZERO WIDTH NON-JOINER / HANGUL JUNGSEONG FILLER" {
 test "UAX29/0214-iter: ZERO WIDTH NON-JOINER / COMBINING DIAERESIS / HANGUL JUNGSEONG FILLER" {
   // ÷ 200C × 0308 ÷ 1160 ÷
   let input = "\u{200C}\u{0308}\u{1160}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1938,8 +3008,13 @@ test "UAX29/0214-iter: ZERO WIDTH NON-JOINER / COMBINING DIAERESIS / HANGUL JUNG
 test "UAX29/0215-iter: ZERO WIDTH NON-JOINER / HANGUL JONGSEONG KIYEOK" {
   // ÷ 200C ÷ 11A8 ÷
   let input = "\u{200C}\u{11A8}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1947,8 +3022,13 @@ test "UAX29/0215-iter: ZERO WIDTH NON-JOINER / HANGUL JONGSEONG KIYEOK" {
 test "UAX29/0216-iter: ZERO WIDTH NON-JOINER / COMBINING DIAERESIS / HANGUL JONGSEONG KIYEOK" {
   // ÷ 200C × 0308 ÷ 11A8 ÷
   let input = "\u{200C}\u{0308}\u{11A8}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1956,8 +3036,13 @@ test "UAX29/0216-iter: ZERO WIDTH NON-JOINER / COMBINING DIAERESIS / HANGUL JONG
 test "UAX29/0217-iter: ZERO WIDTH NON-JOINER / HANGUL SYLLABLE GA" {
   // ÷ 200C ÷ AC00 ÷
   let input = "\u{200C}\u{AC00}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1965,8 +3050,13 @@ test "UAX29/0217-iter: ZERO WIDTH NON-JOINER / HANGUL SYLLABLE GA" {
 test "UAX29/0218-iter: ZERO WIDTH NON-JOINER / COMBINING DIAERESIS / HANGUL SYLLABLE GA" {
   // ÷ 200C × 0308 ÷ AC00 ÷
   let input = "\u{200C}\u{0308}\u{AC00}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1974,8 +3064,13 @@ test "UAX29/0218-iter: ZERO WIDTH NON-JOINER / COMBINING DIAERESIS / HANGUL SYLL
 test "UAX29/0219-iter: ZERO WIDTH NON-JOINER / HANGUL SYLLABLE GAG" {
   // ÷ 200C ÷ AC01 ÷
   let input = "\u{200C}\u{AC01}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1983,8 +3078,13 @@ test "UAX29/0219-iter: ZERO WIDTH NON-JOINER / HANGUL SYLLABLE GAG" {
 test "UAX29/0220-iter: ZERO WIDTH NON-JOINER / COMBINING DIAERESIS / HANGUL SYLLABLE GAG" {
   // ÷ 200C × 0308 ÷ AC01 ÷
   let input = "\u{200C}\u{0308}\u{AC01}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -1992,8 +3092,13 @@ test "UAX29/0220-iter: ZERO WIDTH NON-JOINER / COMBINING DIAERESIS / HANGUL SYLL
 test "UAX29/0221-iter: ZERO WIDTH NON-JOINER / DEVANAGARI LETTER KA" {
   // ÷ 200C ÷ 0915 ÷
   let input = "\u{200C}\u{0915}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2001,8 +3106,13 @@ test "UAX29/0221-iter: ZERO WIDTH NON-JOINER / DEVANAGARI LETTER KA" {
 test "UAX29/0222-iter: ZERO WIDTH NON-JOINER / COMBINING DIAERESIS / DEVANAGARI LETTER KA" {
   // ÷ 200C × 0308 ÷ 0915 ÷
   let input = "\u{200C}\u{0308}\u{0915}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2010,8 +3120,13 @@ test "UAX29/0222-iter: ZERO WIDTH NON-JOINER / COMBINING DIAERESIS / DEVANAGARI 
 test "UAX29/0223-iter: ZERO WIDTH NON-JOINER / COPYRIGHT SIGN" {
   // ÷ 200C ÷ 00A9 ÷
   let input = "\u{200C}\u{00A9}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2019,8 +3134,13 @@ test "UAX29/0223-iter: ZERO WIDTH NON-JOINER / COPYRIGHT SIGN" {
 test "UAX29/0224-iter: ZERO WIDTH NON-JOINER / COMBINING DIAERESIS / COPYRIGHT SIGN" {
   // ÷ 200C × 0308 ÷ 00A9 ÷
   let input = "\u{200C}\u{0308}\u{00A9}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2028,8 +3148,13 @@ test "UAX29/0224-iter: ZERO WIDTH NON-JOINER / COMBINING DIAERESIS / COPYRIGHT S
 test "UAX29/0225-iter: ZERO WIDTH NON-JOINER / SPACE" {
   // ÷ 200C ÷ 0020 ÷
   let input = "\u{200C}\u{0020}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2037,8 +3162,13 @@ test "UAX29/0225-iter: ZERO WIDTH NON-JOINER / SPACE" {
 test "UAX29/0226-iter: ZERO WIDTH NON-JOINER / COMBINING DIAERESIS / SPACE" {
   // ÷ 200C × 0308 ÷ 0020 ÷
   let input = "\u{200C}\u{0308}\u{0020}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2046,8 +3176,13 @@ test "UAX29/0226-iter: ZERO WIDTH NON-JOINER / COMBINING DIAERESIS / SPACE" {
 test "UAX29/0227-iter: ZERO WIDTH NON-JOINER / <reserved-0378>" {
   // ÷ 200C ÷ 0378 ÷
   let input = "\u{200C}\u{0378}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2055,8 +3190,13 @@ test "UAX29/0227-iter: ZERO WIDTH NON-JOINER / <reserved-0378>" {
 test "UAX29/0228-iter: ZERO WIDTH NON-JOINER / COMBINING DIAERESIS / <reserved-0378>" {
   // ÷ 200C × 0308 ÷ 0378 ÷
   let input = "\u{200C}\u{0308}\u{0378}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2064,8 +3204,13 @@ test "UAX29/0228-iter: ZERO WIDTH NON-JOINER / COMBINING DIAERESIS / <reserved-0
 test "UAX29/0229-iter: ZERO WIDTH JOINER / <CARRIAGE RETURN" {
   // ÷ 200D ÷ 000D ÷
   let input = "\u{200D}\u{000D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2073,8 +3218,13 @@ test "UAX29/0229-iter: ZERO WIDTH JOINER / <CARRIAGE RETURN" {
 test "UAX29/0230-iter: ZERO WIDTH JOINER / COMBINING DIAERESIS / <CARRIAGE RETURN" {
   // ÷ 200D × 0308 ÷ 000D ÷
   let input = "\u{200D}\u{0308}\u{000D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2082,8 +3232,13 @@ test "UAX29/0230-iter: ZERO WIDTH JOINER / COMBINING DIAERESIS / <CARRIAGE RETUR
 test "UAX29/0231-iter: ZERO WIDTH JOINER / <LINE FEED" {
   // ÷ 200D ÷ 000A ÷
   let input = "\u{200D}\u{000A}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2091,8 +3246,13 @@ test "UAX29/0231-iter: ZERO WIDTH JOINER / <LINE FEED" {
 test "UAX29/0232-iter: ZERO WIDTH JOINER / COMBINING DIAERESIS / <LINE FEED" {
   // ÷ 200D × 0308 ÷ 000A ÷
   let input = "\u{200D}\u{0308}\u{000A}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2100,8 +3260,13 @@ test "UAX29/0232-iter: ZERO WIDTH JOINER / COMBINING DIAERESIS / <LINE FEED" {
 test "UAX29/0233-iter: ZERO WIDTH JOINER / <NULL>" {
   // ÷ 200D ÷ 0000 ÷
   let input = "\u{200D}\u{0000}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2109,8 +3274,13 @@ test "UAX29/0233-iter: ZERO WIDTH JOINER / <NULL>" {
 test "UAX29/0234-iter: ZERO WIDTH JOINER / COMBINING DIAERESIS / <NULL>" {
   // ÷ 200D × 0308 ÷ 0000 ÷
   let input = "\u{200D}\u{0308}\u{0000}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2118,8 +3288,13 @@ test "UAX29/0234-iter: ZERO WIDTH JOINER / COMBINING DIAERESIS / <NULL>" {
 test "UAX29/0235-iter: ZERO WIDTH JOINER / DEVANAGARI SIGN VIRAMA" {
   // ÷ 200D × 094D ÷
   let input = "\u{200D}\u{094D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2127,8 +3302,13 @@ test "UAX29/0235-iter: ZERO WIDTH JOINER / DEVANAGARI SIGN VIRAMA" {
 test "UAX29/0236-iter: ZERO WIDTH JOINER / COMBINING DIAERESIS / DEVANAGARI SIGN VIRAMA" {
   // ÷ 200D × 0308 × 094D ÷
   let input = "\u{200D}\u{0308}\u{094D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2136,8 +3316,13 @@ test "UAX29/0236-iter: ZERO WIDTH JOINER / COMBINING DIAERESIS / DEVANAGARI SIGN
 test "UAX29/0237-iter: ZERO WIDTH JOINER / COMBINING GRAVE ACCENT" {
   // ÷ 200D × 0300 ÷
   let input = "\u{200D}\u{0300}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2145,8 +3330,13 @@ test "UAX29/0237-iter: ZERO WIDTH JOINER / COMBINING GRAVE ACCENT" {
 test "UAX29/0238-iter: ZERO WIDTH JOINER / COMBINING DIAERESIS / COMBINING GRAVE ACCENT" {
   // ÷ 200D × 0308 × 0300 ÷
   let input = "\u{200D}\u{0308}\u{0300}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2154,8 +3344,13 @@ test "UAX29/0238-iter: ZERO WIDTH JOINER / COMBINING DIAERESIS / COMBINING GRAVE
 test "UAX29/0239-iter: ZERO WIDTH JOINER / ZERO WIDTH NON-JOINER" {
   // ÷ 200D × 200C ÷
   let input = "\u{200D}\u{200C}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2163,8 +3358,13 @@ test "UAX29/0239-iter: ZERO WIDTH JOINER / ZERO WIDTH NON-JOINER" {
 test "UAX29/0240-iter: ZERO WIDTH JOINER / COMBINING DIAERESIS / ZERO WIDTH NON-JOINER" {
   // ÷ 200D × 0308 × 200C ÷
   let input = "\u{200D}\u{0308}\u{200C}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2172,8 +3372,13 @@ test "UAX29/0240-iter: ZERO WIDTH JOINER / COMBINING DIAERESIS / ZERO WIDTH NON-
 test "UAX29/0241-iter: ZERO WIDTH JOINER / ZERO WIDTH JOINER" {
   // ÷ 200D × 200D ÷
   let input = "\u{200D}\u{200D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2181,8 +3386,13 @@ test "UAX29/0241-iter: ZERO WIDTH JOINER / ZERO WIDTH JOINER" {
 test "UAX29/0242-iter: ZERO WIDTH JOINER / COMBINING DIAERESIS / ZERO WIDTH JOINER" {
   // ÷ 200D × 0308 × 200D ÷
   let input = "\u{200D}\u{0308}\u{200D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2190,8 +3400,13 @@ test "UAX29/0242-iter: ZERO WIDTH JOINER / COMBINING DIAERESIS / ZERO WIDTH JOIN
 test "UAX29/0243-iter: ZERO WIDTH JOINER / REGIONAL INDICATOR SYMBOL L..." {
   // ÷ 200D ÷ 1F1E6 ÷
   let input = "\u{200D}\u{1F1E6}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2199,8 +3414,13 @@ test "UAX29/0243-iter: ZERO WIDTH JOINER / REGIONAL INDICATOR SYMBOL L..." {
 test "UAX29/0244-iter: ZERO WIDTH JOINER / COMBINING DIAERESIS / REGIONAL INDICATOR SYMBOL L..." {
   // ÷ 200D × 0308 ÷ 1F1E6 ÷
   let input = "\u{200D}\u{0308}\u{1F1E6}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2208,8 +3428,13 @@ test "UAX29/0244-iter: ZERO WIDTH JOINER / COMBINING DIAERESIS / REGIONAL INDICA
 test "UAX29/0245-iter: ZERO WIDTH JOINER / ARABIC END OF AYAH" {
   // ÷ 200D ÷ 06DD ÷
   let input = "\u{200D}\u{06DD}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2217,8 +3442,13 @@ test "UAX29/0245-iter: ZERO WIDTH JOINER / ARABIC END OF AYAH" {
 test "UAX29/0246-iter: ZERO WIDTH JOINER / COMBINING DIAERESIS / ARABIC END OF AYAH" {
   // ÷ 200D × 0308 ÷ 06DD ÷
   let input = "\u{200D}\u{0308}\u{06DD}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2226,8 +3456,13 @@ test "UAX29/0246-iter: ZERO WIDTH JOINER / COMBINING DIAERESIS / ARABIC END OF A
 test "UAX29/0247-iter: ZERO WIDTH JOINER / DEVANAGARI SIGN VISARGA" {
   // ÷ 200D × 0903 ÷
   let input = "\u{200D}\u{0903}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2235,8 +3470,13 @@ test "UAX29/0247-iter: ZERO WIDTH JOINER / DEVANAGARI SIGN VISARGA" {
 test "UAX29/0248-iter: ZERO WIDTH JOINER / COMBINING DIAERESIS / DEVANAGARI SIGN VISARGA" {
   // ÷ 200D × 0308 × 0903 ÷
   let input = "\u{200D}\u{0308}\u{0903}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2244,8 +3484,13 @@ test "UAX29/0248-iter: ZERO WIDTH JOINER / COMBINING DIAERESIS / DEVANAGARI SIGN
 test "UAX29/0249-iter: ZERO WIDTH JOINER / HANGUL CHOSEONG KIYEOK" {
   // ÷ 200D ÷ 1100 ÷
   let input = "\u{200D}\u{1100}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2253,8 +3498,13 @@ test "UAX29/0249-iter: ZERO WIDTH JOINER / HANGUL CHOSEONG KIYEOK" {
 test "UAX29/0250-iter: ZERO WIDTH JOINER / COMBINING DIAERESIS / HANGUL CHOSEONG KIYEOK" {
   // ÷ 200D × 0308 ÷ 1100 ÷
   let input = "\u{200D}\u{0308}\u{1100}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2262,8 +3512,13 @@ test "UAX29/0250-iter: ZERO WIDTH JOINER / COMBINING DIAERESIS / HANGUL CHOSEONG
 test "UAX29/0251-iter: ZERO WIDTH JOINER / HANGUL JUNGSEONG FILLER" {
   // ÷ 200D ÷ 1160 ÷
   let input = "\u{200D}\u{1160}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2271,8 +3526,13 @@ test "UAX29/0251-iter: ZERO WIDTH JOINER / HANGUL JUNGSEONG FILLER" {
 test "UAX29/0252-iter: ZERO WIDTH JOINER / COMBINING DIAERESIS / HANGUL JUNGSEONG FILLER" {
   // ÷ 200D × 0308 ÷ 1160 ÷
   let input = "\u{200D}\u{0308}\u{1160}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2280,8 +3540,13 @@ test "UAX29/0252-iter: ZERO WIDTH JOINER / COMBINING DIAERESIS / HANGUL JUNGSEON
 test "UAX29/0253-iter: ZERO WIDTH JOINER / HANGUL JONGSEONG KIYEOK" {
   // ÷ 200D ÷ 11A8 ÷
   let input = "\u{200D}\u{11A8}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2289,8 +3554,13 @@ test "UAX29/0253-iter: ZERO WIDTH JOINER / HANGUL JONGSEONG KIYEOK" {
 test "UAX29/0254-iter: ZERO WIDTH JOINER / COMBINING DIAERESIS / HANGUL JONGSEONG KIYEOK" {
   // ÷ 200D × 0308 ÷ 11A8 ÷
   let input = "\u{200D}\u{0308}\u{11A8}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2298,8 +3568,13 @@ test "UAX29/0254-iter: ZERO WIDTH JOINER / COMBINING DIAERESIS / HANGUL JONGSEON
 test "UAX29/0255-iter: ZERO WIDTH JOINER / HANGUL SYLLABLE GA" {
   // ÷ 200D ÷ AC00 ÷
   let input = "\u{200D}\u{AC00}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2307,8 +3582,13 @@ test "UAX29/0255-iter: ZERO WIDTH JOINER / HANGUL SYLLABLE GA" {
 test "UAX29/0256-iter: ZERO WIDTH JOINER / COMBINING DIAERESIS / HANGUL SYLLABLE GA" {
   // ÷ 200D × 0308 ÷ AC00 ÷
   let input = "\u{200D}\u{0308}\u{AC00}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2316,8 +3596,13 @@ test "UAX29/0256-iter: ZERO WIDTH JOINER / COMBINING DIAERESIS / HANGUL SYLLABLE
 test "UAX29/0257-iter: ZERO WIDTH JOINER / HANGUL SYLLABLE GAG" {
   // ÷ 200D ÷ AC01 ÷
   let input = "\u{200D}\u{AC01}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2325,8 +3610,13 @@ test "UAX29/0257-iter: ZERO WIDTH JOINER / HANGUL SYLLABLE GAG" {
 test "UAX29/0258-iter: ZERO WIDTH JOINER / COMBINING DIAERESIS / HANGUL SYLLABLE GAG" {
   // ÷ 200D × 0308 ÷ AC01 ÷
   let input = "\u{200D}\u{0308}\u{AC01}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2334,8 +3624,13 @@ test "UAX29/0258-iter: ZERO WIDTH JOINER / COMBINING DIAERESIS / HANGUL SYLLABLE
 test "UAX29/0259-iter: ZERO WIDTH JOINER / DEVANAGARI LETTER KA" {
   // ÷ 200D ÷ 0915 ÷
   let input = "\u{200D}\u{0915}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2343,8 +3638,13 @@ test "UAX29/0259-iter: ZERO WIDTH JOINER / DEVANAGARI LETTER KA" {
 test "UAX29/0260-iter: ZERO WIDTH JOINER / COMBINING DIAERESIS / DEVANAGARI LETTER KA" {
   // ÷ 200D × 0308 ÷ 0915 ÷
   let input = "\u{200D}\u{0308}\u{0915}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2352,8 +3652,13 @@ test "UAX29/0260-iter: ZERO WIDTH JOINER / COMBINING DIAERESIS / DEVANAGARI LETT
 test "UAX29/0261-iter: ZERO WIDTH JOINER / COPYRIGHT SIGN" {
   // ÷ 200D ÷ 00A9 ÷
   let input = "\u{200D}\u{00A9}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2361,8 +3666,13 @@ test "UAX29/0261-iter: ZERO WIDTH JOINER / COPYRIGHT SIGN" {
 test "UAX29/0262-iter: ZERO WIDTH JOINER / COMBINING DIAERESIS / COPYRIGHT SIGN" {
   // ÷ 200D × 0308 ÷ 00A9 ÷
   let input = "\u{200D}\u{0308}\u{00A9}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2370,8 +3680,13 @@ test "UAX29/0262-iter: ZERO WIDTH JOINER / COMBINING DIAERESIS / COPYRIGHT SIGN"
 test "UAX29/0263-iter: ZERO WIDTH JOINER / SPACE" {
   // ÷ 200D ÷ 0020 ÷
   let input = "\u{200D}\u{0020}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2379,8 +3694,13 @@ test "UAX29/0263-iter: ZERO WIDTH JOINER / SPACE" {
 test "UAX29/0264-iter: ZERO WIDTH JOINER / COMBINING DIAERESIS / SPACE" {
   // ÷ 200D × 0308 ÷ 0020 ÷
   let input = "\u{200D}\u{0308}\u{0020}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2388,8 +3708,13 @@ test "UAX29/0264-iter: ZERO WIDTH JOINER / COMBINING DIAERESIS / SPACE" {
 test "UAX29/0265-iter: ZERO WIDTH JOINER / <reserved-0378>" {
   // ÷ 200D ÷ 0378 ÷
   let input = "\u{200D}\u{0378}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2397,8 +3722,13 @@ test "UAX29/0265-iter: ZERO WIDTH JOINER / <reserved-0378>" {
 test "UAX29/0266-iter: ZERO WIDTH JOINER / COMBINING DIAERESIS / <reserved-0378>" {
   // ÷ 200D × 0308 ÷ 0378 ÷
   let input = "\u{200D}\u{0308}\u{0378}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2406,8 +3736,13 @@ test "UAX29/0266-iter: ZERO WIDTH JOINER / COMBINING DIAERESIS / <reserved-0378>
 test "UAX29/0267-iter: REGIONAL INDICATOR SYMBOL L... / <CARRIAGE RETURN" {
   // ÷ 1F1E6 ÷ 000D ÷
   let input = "\u{1F1E6}\u{000D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2415,8 +3750,13 @@ test "UAX29/0267-iter: REGIONAL INDICATOR SYMBOL L... / <CARRIAGE RETURN" {
 test "UAX29/0268-iter: REGIONAL INDICATOR SYMBOL L... / COMBINING DIAERESIS / <CARRIAGE RETURN" {
   // ÷ 1F1E6 × 0308 ÷ 000D ÷
   let input = "\u{1F1E6}\u{0308}\u{000D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2424,8 +3764,13 @@ test "UAX29/0268-iter: REGIONAL INDICATOR SYMBOL L... / COMBINING DIAERESIS / <C
 test "UAX29/0269-iter: REGIONAL INDICATOR SYMBOL L... / <LINE FEED" {
   // ÷ 1F1E6 ÷ 000A ÷
   let input = "\u{1F1E6}\u{000A}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2433,8 +3778,13 @@ test "UAX29/0269-iter: REGIONAL INDICATOR SYMBOL L... / <LINE FEED" {
 test "UAX29/0270-iter: REGIONAL INDICATOR SYMBOL L... / COMBINING DIAERESIS / <LINE FEED" {
   // ÷ 1F1E6 × 0308 ÷ 000A ÷
   let input = "\u{1F1E6}\u{0308}\u{000A}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2442,8 +3792,13 @@ test "UAX29/0270-iter: REGIONAL INDICATOR SYMBOL L... / COMBINING DIAERESIS / <L
 test "UAX29/0271-iter: REGIONAL INDICATOR SYMBOL L... / <NULL>" {
   // ÷ 1F1E6 ÷ 0000 ÷
   let input = "\u{1F1E6}\u{0000}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2451,8 +3806,13 @@ test "UAX29/0271-iter: REGIONAL INDICATOR SYMBOL L... / <NULL>" {
 test "UAX29/0272-iter: REGIONAL INDICATOR SYMBOL L... / COMBINING DIAERESIS / <NULL>" {
   // ÷ 1F1E6 × 0308 ÷ 0000 ÷
   let input = "\u{1F1E6}\u{0308}\u{0000}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2460,8 +3820,13 @@ test "UAX29/0272-iter: REGIONAL INDICATOR SYMBOL L... / COMBINING DIAERESIS / <N
 test "UAX29/0273-iter: REGIONAL INDICATOR SYMBOL L... / DEVANAGARI SIGN VIRAMA" {
   // ÷ 1F1E6 × 094D ÷
   let input = "\u{1F1E6}\u{094D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2469,8 +3834,13 @@ test "UAX29/0273-iter: REGIONAL INDICATOR SYMBOL L... / DEVANAGARI SIGN VIRAMA" 
 test "UAX29/0274-iter: REGIONAL INDICATOR SYMBOL L... / COMBINING DIAERESIS / DEVANAGARI SIGN VIRAMA" {
   // ÷ 1F1E6 × 0308 × 094D ÷
   let input = "\u{1F1E6}\u{0308}\u{094D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2478,8 +3848,13 @@ test "UAX29/0274-iter: REGIONAL INDICATOR SYMBOL L... / COMBINING DIAERESIS / DE
 test "UAX29/0275-iter: REGIONAL INDICATOR SYMBOL L... / COMBINING GRAVE ACCENT" {
   // ÷ 1F1E6 × 0300 ÷
   let input = "\u{1F1E6}\u{0300}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2487,8 +3862,13 @@ test "UAX29/0275-iter: REGIONAL INDICATOR SYMBOL L... / COMBINING GRAVE ACCENT" 
 test "UAX29/0276-iter: REGIONAL INDICATOR SYMBOL L... / COMBINING DIAERESIS / COMBINING GRAVE ACCENT" {
   // ÷ 1F1E6 × 0308 × 0300 ÷
   let input = "\u{1F1E6}\u{0308}\u{0300}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2496,8 +3876,13 @@ test "UAX29/0276-iter: REGIONAL INDICATOR SYMBOL L... / COMBINING DIAERESIS / CO
 test "UAX29/0277-iter: REGIONAL INDICATOR SYMBOL L... / ZERO WIDTH NON-JOINER" {
   // ÷ 1F1E6 × 200C ÷
   let input = "\u{1F1E6}\u{200C}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2505,8 +3890,13 @@ test "UAX29/0277-iter: REGIONAL INDICATOR SYMBOL L... / ZERO WIDTH NON-JOINER" {
 test "UAX29/0278-iter: REGIONAL INDICATOR SYMBOL L... / COMBINING DIAERESIS / ZERO WIDTH NON-JOINER" {
   // ÷ 1F1E6 × 0308 × 200C ÷
   let input = "\u{1F1E6}\u{0308}\u{200C}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2514,8 +3904,13 @@ test "UAX29/0278-iter: REGIONAL INDICATOR SYMBOL L... / COMBINING DIAERESIS / ZE
 test "UAX29/0279-iter: REGIONAL INDICATOR SYMBOL L... / ZERO WIDTH JOINER" {
   // ÷ 1F1E6 × 200D ÷
   let input = "\u{1F1E6}\u{200D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2523,8 +3918,13 @@ test "UAX29/0279-iter: REGIONAL INDICATOR SYMBOL L... / ZERO WIDTH JOINER" {
 test "UAX29/0280-iter: REGIONAL INDICATOR SYMBOL L... / COMBINING DIAERESIS / ZERO WIDTH JOINER" {
   // ÷ 1F1E6 × 0308 × 200D ÷
   let input = "\u{1F1E6}\u{0308}\u{200D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2532,8 +3932,13 @@ test "UAX29/0280-iter: REGIONAL INDICATOR SYMBOL L... / COMBINING DIAERESIS / ZE
 test "UAX29/0281-iter: REGIONAL INDICATOR SYMBOL L... / REGIONAL INDICATOR SYMBOL L..." {
   // ÷ 1F1E6 × 1F1E6 ÷
   let input = "\u{1F1E6}\u{1F1E6}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2541,8 +3946,13 @@ test "UAX29/0281-iter: REGIONAL INDICATOR SYMBOL L... / REGIONAL INDICATOR SYMBO
 test "UAX29/0282-iter: REGIONAL INDICATOR SYMBOL L... / COMBINING DIAERESIS / REGIONAL INDICATOR SYMBOL L..." {
   // ÷ 1F1E6 × 0308 ÷ 1F1E6 ÷
   let input = "\u{1F1E6}\u{0308}\u{1F1E6}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2550,8 +3960,13 @@ test "UAX29/0282-iter: REGIONAL INDICATOR SYMBOL L... / COMBINING DIAERESIS / RE
 test "UAX29/0283-iter: REGIONAL INDICATOR SYMBOL L... / ARABIC END OF AYAH" {
   // ÷ 1F1E6 ÷ 06DD ÷
   let input = "\u{1F1E6}\u{06DD}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2559,8 +3974,13 @@ test "UAX29/0283-iter: REGIONAL INDICATOR SYMBOL L... / ARABIC END OF AYAH" {
 test "UAX29/0284-iter: REGIONAL INDICATOR SYMBOL L... / COMBINING DIAERESIS / ARABIC END OF AYAH" {
   // ÷ 1F1E6 × 0308 ÷ 06DD ÷
   let input = "\u{1F1E6}\u{0308}\u{06DD}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2568,8 +3988,13 @@ test "UAX29/0284-iter: REGIONAL INDICATOR SYMBOL L... / COMBINING DIAERESIS / AR
 test "UAX29/0285-iter: REGIONAL INDICATOR SYMBOL L... / DEVANAGARI SIGN VISARGA" {
   // ÷ 1F1E6 × 0903 ÷
   let input = "\u{1F1E6}\u{0903}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2577,8 +4002,13 @@ test "UAX29/0285-iter: REGIONAL INDICATOR SYMBOL L... / DEVANAGARI SIGN VISARGA"
 test "UAX29/0286-iter: REGIONAL INDICATOR SYMBOL L... / COMBINING DIAERESIS / DEVANAGARI SIGN VISARGA" {
   // ÷ 1F1E6 × 0308 × 0903 ÷
   let input = "\u{1F1E6}\u{0308}\u{0903}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2586,8 +4016,13 @@ test "UAX29/0286-iter: REGIONAL INDICATOR SYMBOL L... / COMBINING DIAERESIS / DE
 test "UAX29/0287-iter: REGIONAL INDICATOR SYMBOL L... / HANGUL CHOSEONG KIYEOK" {
   // ÷ 1F1E6 ÷ 1100 ÷
   let input = "\u{1F1E6}\u{1100}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2595,8 +4030,13 @@ test "UAX29/0287-iter: REGIONAL INDICATOR SYMBOL L... / HANGUL CHOSEONG KIYEOK" 
 test "UAX29/0288-iter: REGIONAL INDICATOR SYMBOL L... / COMBINING DIAERESIS / HANGUL CHOSEONG KIYEOK" {
   // ÷ 1F1E6 × 0308 ÷ 1100 ÷
   let input = "\u{1F1E6}\u{0308}\u{1100}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2604,8 +4044,13 @@ test "UAX29/0288-iter: REGIONAL INDICATOR SYMBOL L... / COMBINING DIAERESIS / HA
 test "UAX29/0289-iter: REGIONAL INDICATOR SYMBOL L... / HANGUL JUNGSEONG FILLER" {
   // ÷ 1F1E6 ÷ 1160 ÷
   let input = "\u{1F1E6}\u{1160}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2613,8 +4058,13 @@ test "UAX29/0289-iter: REGIONAL INDICATOR SYMBOL L... / HANGUL JUNGSEONG FILLER"
 test "UAX29/0290-iter: REGIONAL INDICATOR SYMBOL L... / COMBINING DIAERESIS / HANGUL JUNGSEONG FILLER" {
   // ÷ 1F1E6 × 0308 ÷ 1160 ÷
   let input = "\u{1F1E6}\u{0308}\u{1160}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2622,8 +4072,13 @@ test "UAX29/0290-iter: REGIONAL INDICATOR SYMBOL L... / COMBINING DIAERESIS / HA
 test "UAX29/0291-iter: REGIONAL INDICATOR SYMBOL L... / HANGUL JONGSEONG KIYEOK" {
   // ÷ 1F1E6 ÷ 11A8 ÷
   let input = "\u{1F1E6}\u{11A8}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2631,8 +4086,13 @@ test "UAX29/0291-iter: REGIONAL INDICATOR SYMBOL L... / HANGUL JONGSEONG KIYEOK"
 test "UAX29/0292-iter: REGIONAL INDICATOR SYMBOL L... / COMBINING DIAERESIS / HANGUL JONGSEONG KIYEOK" {
   // ÷ 1F1E6 × 0308 ÷ 11A8 ÷
   let input = "\u{1F1E6}\u{0308}\u{11A8}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2640,8 +4100,13 @@ test "UAX29/0292-iter: REGIONAL INDICATOR SYMBOL L... / COMBINING DIAERESIS / HA
 test "UAX29/0293-iter: REGIONAL INDICATOR SYMBOL L... / HANGUL SYLLABLE GA" {
   // ÷ 1F1E6 ÷ AC00 ÷
   let input = "\u{1F1E6}\u{AC00}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2649,8 +4114,13 @@ test "UAX29/0293-iter: REGIONAL INDICATOR SYMBOL L... / HANGUL SYLLABLE GA" {
 test "UAX29/0294-iter: REGIONAL INDICATOR SYMBOL L... / COMBINING DIAERESIS / HANGUL SYLLABLE GA" {
   // ÷ 1F1E6 × 0308 ÷ AC00 ÷
   let input = "\u{1F1E6}\u{0308}\u{AC00}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2658,8 +4128,13 @@ test "UAX29/0294-iter: REGIONAL INDICATOR SYMBOL L... / COMBINING DIAERESIS / HA
 test "UAX29/0295-iter: REGIONAL INDICATOR SYMBOL L... / HANGUL SYLLABLE GAG" {
   // ÷ 1F1E6 ÷ AC01 ÷
   let input = "\u{1F1E6}\u{AC01}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2667,8 +4142,13 @@ test "UAX29/0295-iter: REGIONAL INDICATOR SYMBOL L... / HANGUL SYLLABLE GAG" {
 test "UAX29/0296-iter: REGIONAL INDICATOR SYMBOL L... / COMBINING DIAERESIS / HANGUL SYLLABLE GAG" {
   // ÷ 1F1E6 × 0308 ÷ AC01 ÷
   let input = "\u{1F1E6}\u{0308}\u{AC01}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2676,8 +4156,13 @@ test "UAX29/0296-iter: REGIONAL INDICATOR SYMBOL L... / COMBINING DIAERESIS / HA
 test "UAX29/0297-iter: REGIONAL INDICATOR SYMBOL L... / DEVANAGARI LETTER KA" {
   // ÷ 1F1E6 ÷ 0915 ÷
   let input = "\u{1F1E6}\u{0915}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2685,8 +4170,13 @@ test "UAX29/0297-iter: REGIONAL INDICATOR SYMBOL L... / DEVANAGARI LETTER KA" {
 test "UAX29/0298-iter: REGIONAL INDICATOR SYMBOL L... / COMBINING DIAERESIS / DEVANAGARI LETTER KA" {
   // ÷ 1F1E6 × 0308 ÷ 0915 ÷
   let input = "\u{1F1E6}\u{0308}\u{0915}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2694,8 +4184,13 @@ test "UAX29/0298-iter: REGIONAL INDICATOR SYMBOL L... / COMBINING DIAERESIS / DE
 test "UAX29/0299-iter: REGIONAL INDICATOR SYMBOL L... / COPYRIGHT SIGN" {
   // ÷ 1F1E6 ÷ 00A9 ÷
   let input = "\u{1F1E6}\u{00A9}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2703,8 +4198,13 @@ test "UAX29/0299-iter: REGIONAL INDICATOR SYMBOL L... / COPYRIGHT SIGN" {
 test "UAX29/0300-iter: REGIONAL INDICATOR SYMBOL L... / COMBINING DIAERESIS / COPYRIGHT SIGN" {
   // ÷ 1F1E6 × 0308 ÷ 00A9 ÷
   let input = "\u{1F1E6}\u{0308}\u{00A9}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2712,8 +4212,13 @@ test "UAX29/0300-iter: REGIONAL INDICATOR SYMBOL L... / COMBINING DIAERESIS / CO
 test "UAX29/0301-iter: REGIONAL INDICATOR SYMBOL L... / SPACE" {
   // ÷ 1F1E6 ÷ 0020 ÷
   let input = "\u{1F1E6}\u{0020}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2721,8 +4226,13 @@ test "UAX29/0301-iter: REGIONAL INDICATOR SYMBOL L... / SPACE" {
 test "UAX29/0302-iter: REGIONAL INDICATOR SYMBOL L... / COMBINING DIAERESIS / SPACE" {
   // ÷ 1F1E6 × 0308 ÷ 0020 ÷
   let input = "\u{1F1E6}\u{0308}\u{0020}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2730,8 +4240,13 @@ test "UAX29/0302-iter: REGIONAL INDICATOR SYMBOL L... / COMBINING DIAERESIS / SP
 test "UAX29/0303-iter: REGIONAL INDICATOR SYMBOL L... / <reserved-0378>" {
   // ÷ 1F1E6 ÷ 0378 ÷
   let input = "\u{1F1E6}\u{0378}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2739,8 +4254,13 @@ test "UAX29/0303-iter: REGIONAL INDICATOR SYMBOL L... / <reserved-0378>" {
 test "UAX29/0304-iter: REGIONAL INDICATOR SYMBOL L... / COMBINING DIAERESIS / <reserved-0378>" {
   // ÷ 1F1E6 × 0308 ÷ 0378 ÷
   let input = "\u{1F1E6}\u{0308}\u{0378}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2748,8 +4268,13 @@ test "UAX29/0304-iter: REGIONAL INDICATOR SYMBOL L... / COMBINING DIAERESIS / <r
 test "UAX29/0305-iter: ARABIC END OF AYAH / <CARRIAGE RETURN" {
   // ÷ 06DD ÷ 000D ÷
   let input = "\u{06DD}\u{000D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2757,8 +4282,13 @@ test "UAX29/0305-iter: ARABIC END OF AYAH / <CARRIAGE RETURN" {
 test "UAX29/0306-iter: ARABIC END OF AYAH / COMBINING DIAERESIS / <CARRIAGE RETURN" {
   // ÷ 06DD × 0308 ÷ 000D ÷
   let input = "\u{06DD}\u{0308}\u{000D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2766,8 +4296,13 @@ test "UAX29/0306-iter: ARABIC END OF AYAH / COMBINING DIAERESIS / <CARRIAGE RETU
 test "UAX29/0307-iter: ARABIC END OF AYAH / <LINE FEED" {
   // ÷ 06DD ÷ 000A ÷
   let input = "\u{06DD}\u{000A}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2775,8 +4310,13 @@ test "UAX29/0307-iter: ARABIC END OF AYAH / <LINE FEED" {
 test "UAX29/0308-iter: ARABIC END OF AYAH / COMBINING DIAERESIS / <LINE FEED" {
   // ÷ 06DD × 0308 ÷ 000A ÷
   let input = "\u{06DD}\u{0308}\u{000A}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2784,8 +4324,13 @@ test "UAX29/0308-iter: ARABIC END OF AYAH / COMBINING DIAERESIS / <LINE FEED" {
 test "UAX29/0309-iter: ARABIC END OF AYAH / <NULL>" {
   // ÷ 06DD ÷ 0000 ÷
   let input = "\u{06DD}\u{0000}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2793,8 +4338,13 @@ test "UAX29/0309-iter: ARABIC END OF AYAH / <NULL>" {
 test "UAX29/0310-iter: ARABIC END OF AYAH / COMBINING DIAERESIS / <NULL>" {
   // ÷ 06DD × 0308 ÷ 0000 ÷
   let input = "\u{06DD}\u{0308}\u{0000}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2802,8 +4352,13 @@ test "UAX29/0310-iter: ARABIC END OF AYAH / COMBINING DIAERESIS / <NULL>" {
 test "UAX29/0311-iter: ARABIC END OF AYAH / DEVANAGARI SIGN VIRAMA" {
   // ÷ 06DD × 094D ÷
   let input = "\u{06DD}\u{094D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2811,8 +4366,13 @@ test "UAX29/0311-iter: ARABIC END OF AYAH / DEVANAGARI SIGN VIRAMA" {
 test "UAX29/0312-iter: ARABIC END OF AYAH / COMBINING DIAERESIS / DEVANAGARI SIGN VIRAMA" {
   // ÷ 06DD × 0308 × 094D ÷
   let input = "\u{06DD}\u{0308}\u{094D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2820,8 +4380,13 @@ test "UAX29/0312-iter: ARABIC END OF AYAH / COMBINING DIAERESIS / DEVANAGARI SIG
 test "UAX29/0313-iter: ARABIC END OF AYAH / COMBINING GRAVE ACCENT" {
   // ÷ 06DD × 0300 ÷
   let input = "\u{06DD}\u{0300}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2829,8 +4394,13 @@ test "UAX29/0313-iter: ARABIC END OF AYAH / COMBINING GRAVE ACCENT" {
 test "UAX29/0314-iter: ARABIC END OF AYAH / COMBINING DIAERESIS / COMBINING GRAVE ACCENT" {
   // ÷ 06DD × 0308 × 0300 ÷
   let input = "\u{06DD}\u{0308}\u{0300}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2838,8 +4408,13 @@ test "UAX29/0314-iter: ARABIC END OF AYAH / COMBINING DIAERESIS / COMBINING GRAV
 test "UAX29/0315-iter: ARABIC END OF AYAH / ZERO WIDTH NON-JOINER" {
   // ÷ 06DD × 200C ÷
   let input = "\u{06DD}\u{200C}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2847,8 +4422,13 @@ test "UAX29/0315-iter: ARABIC END OF AYAH / ZERO WIDTH NON-JOINER" {
 test "UAX29/0316-iter: ARABIC END OF AYAH / COMBINING DIAERESIS / ZERO WIDTH NON-JOINER" {
   // ÷ 06DD × 0308 × 200C ÷
   let input = "\u{06DD}\u{0308}\u{200C}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2856,8 +4436,13 @@ test "UAX29/0316-iter: ARABIC END OF AYAH / COMBINING DIAERESIS / ZERO WIDTH NON
 test "UAX29/0317-iter: ARABIC END OF AYAH / ZERO WIDTH JOINER" {
   // ÷ 06DD × 200D ÷
   let input = "\u{06DD}\u{200D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2865,8 +4450,13 @@ test "UAX29/0317-iter: ARABIC END OF AYAH / ZERO WIDTH JOINER" {
 test "UAX29/0318-iter: ARABIC END OF AYAH / COMBINING DIAERESIS / ZERO WIDTH JOINER" {
   // ÷ 06DD × 0308 × 200D ÷
   let input = "\u{06DD}\u{0308}\u{200D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2874,8 +4464,13 @@ test "UAX29/0318-iter: ARABIC END OF AYAH / COMBINING DIAERESIS / ZERO WIDTH JOI
 test "UAX29/0319-iter: ARABIC END OF AYAH / REGIONAL INDICATOR SYMBOL L..." {
   // ÷ 06DD × 1F1E6 ÷
   let input = "\u{06DD}\u{1F1E6}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2883,8 +4478,13 @@ test "UAX29/0319-iter: ARABIC END OF AYAH / REGIONAL INDICATOR SYMBOL L..." {
 test "UAX29/0320-iter: ARABIC END OF AYAH / COMBINING DIAERESIS / REGIONAL INDICATOR SYMBOL L..." {
   // ÷ 06DD × 0308 ÷ 1F1E6 ÷
   let input = "\u{06DD}\u{0308}\u{1F1E6}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2892,8 +4492,13 @@ test "UAX29/0320-iter: ARABIC END OF AYAH / COMBINING DIAERESIS / REGIONAL INDIC
 test "UAX29/0321-iter: ARABIC END OF AYAH / ARABIC END OF AYAH" {
   // ÷ 06DD × 06DD ÷
   let input = "\u{06DD}\u{06DD}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2901,8 +4506,13 @@ test "UAX29/0321-iter: ARABIC END OF AYAH / ARABIC END OF AYAH" {
 test "UAX29/0322-iter: ARABIC END OF AYAH / COMBINING DIAERESIS / ARABIC END OF AYAH" {
   // ÷ 06DD × 0308 ÷ 06DD ÷
   let input = "\u{06DD}\u{0308}\u{06DD}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2910,8 +4520,13 @@ test "UAX29/0322-iter: ARABIC END OF AYAH / COMBINING DIAERESIS / ARABIC END OF 
 test "UAX29/0323-iter: ARABIC END OF AYAH / DEVANAGARI SIGN VISARGA" {
   // ÷ 06DD × 0903 ÷
   let input = "\u{06DD}\u{0903}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2919,8 +4534,13 @@ test "UAX29/0323-iter: ARABIC END OF AYAH / DEVANAGARI SIGN VISARGA" {
 test "UAX29/0324-iter: ARABIC END OF AYAH / COMBINING DIAERESIS / DEVANAGARI SIGN VISARGA" {
   // ÷ 06DD × 0308 × 0903 ÷
   let input = "\u{06DD}\u{0308}\u{0903}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2928,8 +4548,13 @@ test "UAX29/0324-iter: ARABIC END OF AYAH / COMBINING DIAERESIS / DEVANAGARI SIG
 test "UAX29/0325-iter: ARABIC END OF AYAH / HANGUL CHOSEONG KIYEOK" {
   // ÷ 06DD × 1100 ÷
   let input = "\u{06DD}\u{1100}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2937,8 +4562,13 @@ test "UAX29/0325-iter: ARABIC END OF AYAH / HANGUL CHOSEONG KIYEOK" {
 test "UAX29/0326-iter: ARABIC END OF AYAH / COMBINING DIAERESIS / HANGUL CHOSEONG KIYEOK" {
   // ÷ 06DD × 0308 ÷ 1100 ÷
   let input = "\u{06DD}\u{0308}\u{1100}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2946,8 +4576,13 @@ test "UAX29/0326-iter: ARABIC END OF AYAH / COMBINING DIAERESIS / HANGUL CHOSEON
 test "UAX29/0327-iter: ARABIC END OF AYAH / HANGUL JUNGSEONG FILLER" {
   // ÷ 06DD × 1160 ÷
   let input = "\u{06DD}\u{1160}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2955,8 +4590,13 @@ test "UAX29/0327-iter: ARABIC END OF AYAH / HANGUL JUNGSEONG FILLER" {
 test "UAX29/0328-iter: ARABIC END OF AYAH / COMBINING DIAERESIS / HANGUL JUNGSEONG FILLER" {
   // ÷ 06DD × 0308 ÷ 1160 ÷
   let input = "\u{06DD}\u{0308}\u{1160}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2964,8 +4604,13 @@ test "UAX29/0328-iter: ARABIC END OF AYAH / COMBINING DIAERESIS / HANGUL JUNGSEO
 test "UAX29/0329-iter: ARABIC END OF AYAH / HANGUL JONGSEONG KIYEOK" {
   // ÷ 06DD × 11A8 ÷
   let input = "\u{06DD}\u{11A8}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2973,8 +4618,13 @@ test "UAX29/0329-iter: ARABIC END OF AYAH / HANGUL JONGSEONG KIYEOK" {
 test "UAX29/0330-iter: ARABIC END OF AYAH / COMBINING DIAERESIS / HANGUL JONGSEONG KIYEOK" {
   // ÷ 06DD × 0308 ÷ 11A8 ÷
   let input = "\u{06DD}\u{0308}\u{11A8}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2982,8 +4632,13 @@ test "UAX29/0330-iter: ARABIC END OF AYAH / COMBINING DIAERESIS / HANGUL JONGSEO
 test "UAX29/0331-iter: ARABIC END OF AYAH / HANGUL SYLLABLE GA" {
   // ÷ 06DD × AC00 ÷
   let input = "\u{06DD}\u{AC00}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -2991,8 +4646,13 @@ test "UAX29/0331-iter: ARABIC END OF AYAH / HANGUL SYLLABLE GA" {
 test "UAX29/0332-iter: ARABIC END OF AYAH / COMBINING DIAERESIS / HANGUL SYLLABLE GA" {
   // ÷ 06DD × 0308 ÷ AC00 ÷
   let input = "\u{06DD}\u{0308}\u{AC00}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3000,8 +4660,13 @@ test "UAX29/0332-iter: ARABIC END OF AYAH / COMBINING DIAERESIS / HANGUL SYLLABL
 test "UAX29/0333-iter: ARABIC END OF AYAH / HANGUL SYLLABLE GAG" {
   // ÷ 06DD × AC01 ÷
   let input = "\u{06DD}\u{AC01}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3009,8 +4674,13 @@ test "UAX29/0333-iter: ARABIC END OF AYAH / HANGUL SYLLABLE GAG" {
 test "UAX29/0334-iter: ARABIC END OF AYAH / COMBINING DIAERESIS / HANGUL SYLLABLE GAG" {
   // ÷ 06DD × 0308 ÷ AC01 ÷
   let input = "\u{06DD}\u{0308}\u{AC01}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3018,8 +4688,13 @@ test "UAX29/0334-iter: ARABIC END OF AYAH / COMBINING DIAERESIS / HANGUL SYLLABL
 test "UAX29/0335-iter: ARABIC END OF AYAH / DEVANAGARI LETTER KA" {
   // ÷ 06DD × 0915 ÷
   let input = "\u{06DD}\u{0915}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3027,8 +4702,13 @@ test "UAX29/0335-iter: ARABIC END OF AYAH / DEVANAGARI LETTER KA" {
 test "UAX29/0336-iter: ARABIC END OF AYAH / COMBINING DIAERESIS / DEVANAGARI LETTER KA" {
   // ÷ 06DD × 0308 ÷ 0915 ÷
   let input = "\u{06DD}\u{0308}\u{0915}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3036,8 +4716,13 @@ test "UAX29/0336-iter: ARABIC END OF AYAH / COMBINING DIAERESIS / DEVANAGARI LET
 test "UAX29/0337-iter: ARABIC END OF AYAH / COPYRIGHT SIGN" {
   // ÷ 06DD × 00A9 ÷
   let input = "\u{06DD}\u{00A9}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3045,8 +4730,13 @@ test "UAX29/0337-iter: ARABIC END OF AYAH / COPYRIGHT SIGN" {
 test "UAX29/0338-iter: ARABIC END OF AYAH / COMBINING DIAERESIS / COPYRIGHT SIGN" {
   // ÷ 06DD × 0308 ÷ 00A9 ÷
   let input = "\u{06DD}\u{0308}\u{00A9}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3054,8 +4744,13 @@ test "UAX29/0338-iter: ARABIC END OF AYAH / COMBINING DIAERESIS / COPYRIGHT SIGN
 test "UAX29/0339-iter: ARABIC END OF AYAH / SPACE" {
   // ÷ 06DD × 0020 ÷
   let input = "\u{06DD}\u{0020}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3063,8 +4758,13 @@ test "UAX29/0339-iter: ARABIC END OF AYAH / SPACE" {
 test "UAX29/0340-iter: ARABIC END OF AYAH / COMBINING DIAERESIS / SPACE" {
   // ÷ 06DD × 0308 ÷ 0020 ÷
   let input = "\u{06DD}\u{0308}\u{0020}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3072,8 +4772,13 @@ test "UAX29/0340-iter: ARABIC END OF AYAH / COMBINING DIAERESIS / SPACE" {
 test "UAX29/0341-iter: ARABIC END OF AYAH / <reserved-0378>" {
   // ÷ 06DD × 0378 ÷
   let input = "\u{06DD}\u{0378}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3081,8 +4786,13 @@ test "UAX29/0341-iter: ARABIC END OF AYAH / <reserved-0378>" {
 test "UAX29/0342-iter: ARABIC END OF AYAH / COMBINING DIAERESIS / <reserved-0378>" {
   // ÷ 06DD × 0308 ÷ 0378 ÷
   let input = "\u{06DD}\u{0308}\u{0378}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3090,8 +4800,13 @@ test "UAX29/0342-iter: ARABIC END OF AYAH / COMBINING DIAERESIS / <reserved-0378
 test "UAX29/0343-iter: DEVANAGARI SIGN VISARGA / <CARRIAGE RETURN" {
   // ÷ 0903 ÷ 000D ÷
   let input = "\u{0903}\u{000D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3099,8 +4814,13 @@ test "UAX29/0343-iter: DEVANAGARI SIGN VISARGA / <CARRIAGE RETURN" {
 test "UAX29/0344-iter: DEVANAGARI SIGN VISARGA / COMBINING DIAERESIS / <CARRIAGE RETURN" {
   // ÷ 0903 × 0308 ÷ 000D ÷
   let input = "\u{0903}\u{0308}\u{000D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3108,8 +4828,13 @@ test "UAX29/0344-iter: DEVANAGARI SIGN VISARGA / COMBINING DIAERESIS / <CARRIAGE
 test "UAX29/0345-iter: DEVANAGARI SIGN VISARGA / <LINE FEED" {
   // ÷ 0903 ÷ 000A ÷
   let input = "\u{0903}\u{000A}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3117,8 +4842,13 @@ test "UAX29/0345-iter: DEVANAGARI SIGN VISARGA / <LINE FEED" {
 test "UAX29/0346-iter: DEVANAGARI SIGN VISARGA / COMBINING DIAERESIS / <LINE FEED" {
   // ÷ 0903 × 0308 ÷ 000A ÷
   let input = "\u{0903}\u{0308}\u{000A}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3126,8 +4856,13 @@ test "UAX29/0346-iter: DEVANAGARI SIGN VISARGA / COMBINING DIAERESIS / <LINE FEE
 test "UAX29/0347-iter: DEVANAGARI SIGN VISARGA / <NULL>" {
   // ÷ 0903 ÷ 0000 ÷
   let input = "\u{0903}\u{0000}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3135,8 +4870,13 @@ test "UAX29/0347-iter: DEVANAGARI SIGN VISARGA / <NULL>" {
 test "UAX29/0348-iter: DEVANAGARI SIGN VISARGA / COMBINING DIAERESIS / <NULL>" {
   // ÷ 0903 × 0308 ÷ 0000 ÷
   let input = "\u{0903}\u{0308}\u{0000}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3144,8 +4884,13 @@ test "UAX29/0348-iter: DEVANAGARI SIGN VISARGA / COMBINING DIAERESIS / <NULL>" {
 test "UAX29/0349-iter: DEVANAGARI SIGN VISARGA / DEVANAGARI SIGN VIRAMA" {
   // ÷ 0903 × 094D ÷
   let input = "\u{0903}\u{094D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3153,8 +4898,13 @@ test "UAX29/0349-iter: DEVANAGARI SIGN VISARGA / DEVANAGARI SIGN VIRAMA" {
 test "UAX29/0350-iter: DEVANAGARI SIGN VISARGA / COMBINING DIAERESIS / DEVANAGARI SIGN VIRAMA" {
   // ÷ 0903 × 0308 × 094D ÷
   let input = "\u{0903}\u{0308}\u{094D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3162,8 +4912,13 @@ test "UAX29/0350-iter: DEVANAGARI SIGN VISARGA / COMBINING DIAERESIS / DEVANAGAR
 test "UAX29/0351-iter: DEVANAGARI SIGN VISARGA / COMBINING GRAVE ACCENT" {
   // ÷ 0903 × 0300 ÷
   let input = "\u{0903}\u{0300}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3171,8 +4926,13 @@ test "UAX29/0351-iter: DEVANAGARI SIGN VISARGA / COMBINING GRAVE ACCENT" {
 test "UAX29/0352-iter: DEVANAGARI SIGN VISARGA / COMBINING DIAERESIS / COMBINING GRAVE ACCENT" {
   // ÷ 0903 × 0308 × 0300 ÷
   let input = "\u{0903}\u{0308}\u{0300}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3180,8 +4940,13 @@ test "UAX29/0352-iter: DEVANAGARI SIGN VISARGA / COMBINING DIAERESIS / COMBINING
 test "UAX29/0353-iter: DEVANAGARI SIGN VISARGA / ZERO WIDTH NON-JOINER" {
   // ÷ 0903 × 200C ÷
   let input = "\u{0903}\u{200C}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3189,8 +4954,13 @@ test "UAX29/0353-iter: DEVANAGARI SIGN VISARGA / ZERO WIDTH NON-JOINER" {
 test "UAX29/0354-iter: DEVANAGARI SIGN VISARGA / COMBINING DIAERESIS / ZERO WIDTH NON-JOINER" {
   // ÷ 0903 × 0308 × 200C ÷
   let input = "\u{0903}\u{0308}\u{200C}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3198,8 +4968,13 @@ test "UAX29/0354-iter: DEVANAGARI SIGN VISARGA / COMBINING DIAERESIS / ZERO WIDT
 test "UAX29/0355-iter: DEVANAGARI SIGN VISARGA / ZERO WIDTH JOINER" {
   // ÷ 0903 × 200D ÷
   let input = "\u{0903}\u{200D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3207,8 +4982,13 @@ test "UAX29/0355-iter: DEVANAGARI SIGN VISARGA / ZERO WIDTH JOINER" {
 test "UAX29/0356-iter: DEVANAGARI SIGN VISARGA / COMBINING DIAERESIS / ZERO WIDTH JOINER" {
   // ÷ 0903 × 0308 × 200D ÷
   let input = "\u{0903}\u{0308}\u{200D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3216,8 +4996,13 @@ test "UAX29/0356-iter: DEVANAGARI SIGN VISARGA / COMBINING DIAERESIS / ZERO WIDT
 test "UAX29/0357-iter: DEVANAGARI SIGN VISARGA / REGIONAL INDICATOR SYMBOL L..." {
   // ÷ 0903 ÷ 1F1E6 ÷
   let input = "\u{0903}\u{1F1E6}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3225,8 +5010,13 @@ test "UAX29/0357-iter: DEVANAGARI SIGN VISARGA / REGIONAL INDICATOR SYMBOL L..."
 test "UAX29/0358-iter: DEVANAGARI SIGN VISARGA / COMBINING DIAERESIS / REGIONAL INDICATOR SYMBOL L..." {
   // ÷ 0903 × 0308 ÷ 1F1E6 ÷
   let input = "\u{0903}\u{0308}\u{1F1E6}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3234,8 +5024,13 @@ test "UAX29/0358-iter: DEVANAGARI SIGN VISARGA / COMBINING DIAERESIS / REGIONAL 
 test "UAX29/0359-iter: DEVANAGARI SIGN VISARGA / ARABIC END OF AYAH" {
   // ÷ 0903 ÷ 06DD ÷
   let input = "\u{0903}\u{06DD}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3243,8 +5038,13 @@ test "UAX29/0359-iter: DEVANAGARI SIGN VISARGA / ARABIC END OF AYAH" {
 test "UAX29/0360-iter: DEVANAGARI SIGN VISARGA / COMBINING DIAERESIS / ARABIC END OF AYAH" {
   // ÷ 0903 × 0308 ÷ 06DD ÷
   let input = "\u{0903}\u{0308}\u{06DD}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3252,8 +5052,13 @@ test "UAX29/0360-iter: DEVANAGARI SIGN VISARGA / COMBINING DIAERESIS / ARABIC EN
 test "UAX29/0361-iter: DEVANAGARI SIGN VISARGA / DEVANAGARI SIGN VISARGA" {
   // ÷ 0903 × 0903 ÷
   let input = "\u{0903}\u{0903}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3261,8 +5066,13 @@ test "UAX29/0361-iter: DEVANAGARI SIGN VISARGA / DEVANAGARI SIGN VISARGA" {
 test "UAX29/0362-iter: DEVANAGARI SIGN VISARGA / COMBINING DIAERESIS / DEVANAGARI SIGN VISARGA" {
   // ÷ 0903 × 0308 × 0903 ÷
   let input = "\u{0903}\u{0308}\u{0903}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3270,8 +5080,13 @@ test "UAX29/0362-iter: DEVANAGARI SIGN VISARGA / COMBINING DIAERESIS / DEVANAGAR
 test "UAX29/0363-iter: DEVANAGARI SIGN VISARGA / HANGUL CHOSEONG KIYEOK" {
   // ÷ 0903 ÷ 1100 ÷
   let input = "\u{0903}\u{1100}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3279,8 +5094,13 @@ test "UAX29/0363-iter: DEVANAGARI SIGN VISARGA / HANGUL CHOSEONG KIYEOK" {
 test "UAX29/0364-iter: DEVANAGARI SIGN VISARGA / COMBINING DIAERESIS / HANGUL CHOSEONG KIYEOK" {
   // ÷ 0903 × 0308 ÷ 1100 ÷
   let input = "\u{0903}\u{0308}\u{1100}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3288,8 +5108,13 @@ test "UAX29/0364-iter: DEVANAGARI SIGN VISARGA / COMBINING DIAERESIS / HANGUL CH
 test "UAX29/0365-iter: DEVANAGARI SIGN VISARGA / HANGUL JUNGSEONG FILLER" {
   // ÷ 0903 ÷ 1160 ÷
   let input = "\u{0903}\u{1160}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3297,8 +5122,13 @@ test "UAX29/0365-iter: DEVANAGARI SIGN VISARGA / HANGUL JUNGSEONG FILLER" {
 test "UAX29/0366-iter: DEVANAGARI SIGN VISARGA / COMBINING DIAERESIS / HANGUL JUNGSEONG FILLER" {
   // ÷ 0903 × 0308 ÷ 1160 ÷
   let input = "\u{0903}\u{0308}\u{1160}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3306,8 +5136,13 @@ test "UAX29/0366-iter: DEVANAGARI SIGN VISARGA / COMBINING DIAERESIS / HANGUL JU
 test "UAX29/0367-iter: DEVANAGARI SIGN VISARGA / HANGUL JONGSEONG KIYEOK" {
   // ÷ 0903 ÷ 11A8 ÷
   let input = "\u{0903}\u{11A8}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3315,8 +5150,13 @@ test "UAX29/0367-iter: DEVANAGARI SIGN VISARGA / HANGUL JONGSEONG KIYEOK" {
 test "UAX29/0368-iter: DEVANAGARI SIGN VISARGA / COMBINING DIAERESIS / HANGUL JONGSEONG KIYEOK" {
   // ÷ 0903 × 0308 ÷ 11A8 ÷
   let input = "\u{0903}\u{0308}\u{11A8}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3324,8 +5164,13 @@ test "UAX29/0368-iter: DEVANAGARI SIGN VISARGA / COMBINING DIAERESIS / HANGUL JO
 test "UAX29/0369-iter: DEVANAGARI SIGN VISARGA / HANGUL SYLLABLE GA" {
   // ÷ 0903 ÷ AC00 ÷
   let input = "\u{0903}\u{AC00}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3333,8 +5178,13 @@ test "UAX29/0369-iter: DEVANAGARI SIGN VISARGA / HANGUL SYLLABLE GA" {
 test "UAX29/0370-iter: DEVANAGARI SIGN VISARGA / COMBINING DIAERESIS / HANGUL SYLLABLE GA" {
   // ÷ 0903 × 0308 ÷ AC00 ÷
   let input = "\u{0903}\u{0308}\u{AC00}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3342,8 +5192,13 @@ test "UAX29/0370-iter: DEVANAGARI SIGN VISARGA / COMBINING DIAERESIS / HANGUL SY
 test "UAX29/0371-iter: DEVANAGARI SIGN VISARGA / HANGUL SYLLABLE GAG" {
   // ÷ 0903 ÷ AC01 ÷
   let input = "\u{0903}\u{AC01}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3351,8 +5206,13 @@ test "UAX29/0371-iter: DEVANAGARI SIGN VISARGA / HANGUL SYLLABLE GAG" {
 test "UAX29/0372-iter: DEVANAGARI SIGN VISARGA / COMBINING DIAERESIS / HANGUL SYLLABLE GAG" {
   // ÷ 0903 × 0308 ÷ AC01 ÷
   let input = "\u{0903}\u{0308}\u{AC01}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3360,8 +5220,13 @@ test "UAX29/0372-iter: DEVANAGARI SIGN VISARGA / COMBINING DIAERESIS / HANGUL SY
 test "UAX29/0373-iter: DEVANAGARI SIGN VISARGA / DEVANAGARI LETTER KA" {
   // ÷ 0903 ÷ 0915 ÷
   let input = "\u{0903}\u{0915}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3369,8 +5234,13 @@ test "UAX29/0373-iter: DEVANAGARI SIGN VISARGA / DEVANAGARI LETTER KA" {
 test "UAX29/0374-iter: DEVANAGARI SIGN VISARGA / COMBINING DIAERESIS / DEVANAGARI LETTER KA" {
   // ÷ 0903 × 0308 ÷ 0915 ÷
   let input = "\u{0903}\u{0308}\u{0915}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3378,8 +5248,13 @@ test "UAX29/0374-iter: DEVANAGARI SIGN VISARGA / COMBINING DIAERESIS / DEVANAGAR
 test "UAX29/0375-iter: DEVANAGARI SIGN VISARGA / COPYRIGHT SIGN" {
   // ÷ 0903 ÷ 00A9 ÷
   let input = "\u{0903}\u{00A9}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3387,8 +5262,13 @@ test "UAX29/0375-iter: DEVANAGARI SIGN VISARGA / COPYRIGHT SIGN" {
 test "UAX29/0376-iter: DEVANAGARI SIGN VISARGA / COMBINING DIAERESIS / COPYRIGHT SIGN" {
   // ÷ 0903 × 0308 ÷ 00A9 ÷
   let input = "\u{0903}\u{0308}\u{00A9}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3396,8 +5276,13 @@ test "UAX29/0376-iter: DEVANAGARI SIGN VISARGA / COMBINING DIAERESIS / COPYRIGHT
 test "UAX29/0377-iter: DEVANAGARI SIGN VISARGA / SPACE" {
   // ÷ 0903 ÷ 0020 ÷
   let input = "\u{0903}\u{0020}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3405,8 +5290,13 @@ test "UAX29/0377-iter: DEVANAGARI SIGN VISARGA / SPACE" {
 test "UAX29/0378-iter: DEVANAGARI SIGN VISARGA / COMBINING DIAERESIS / SPACE" {
   // ÷ 0903 × 0308 ÷ 0020 ÷
   let input = "\u{0903}\u{0308}\u{0020}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3414,8 +5304,13 @@ test "UAX29/0378-iter: DEVANAGARI SIGN VISARGA / COMBINING DIAERESIS / SPACE" {
 test "UAX29/0379-iter: DEVANAGARI SIGN VISARGA / <reserved-0378>" {
   // ÷ 0903 ÷ 0378 ÷
   let input = "\u{0903}\u{0378}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3423,8 +5318,13 @@ test "UAX29/0379-iter: DEVANAGARI SIGN VISARGA / <reserved-0378>" {
 test "UAX29/0380-iter: DEVANAGARI SIGN VISARGA / COMBINING DIAERESIS / <reserved-0378>" {
   // ÷ 0903 × 0308 ÷ 0378 ÷
   let input = "\u{0903}\u{0308}\u{0378}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3432,8 +5332,13 @@ test "UAX29/0380-iter: DEVANAGARI SIGN VISARGA / COMBINING DIAERESIS / <reserved
 test "UAX29/0381-iter: HANGUL CHOSEONG KIYEOK / <CARRIAGE RETURN" {
   // ÷ 1100 ÷ 000D ÷
   let input = "\u{1100}\u{000D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3441,8 +5346,13 @@ test "UAX29/0381-iter: HANGUL CHOSEONG KIYEOK / <CARRIAGE RETURN" {
 test "UAX29/0382-iter: HANGUL CHOSEONG KIYEOK / COMBINING DIAERESIS / <CARRIAGE RETURN" {
   // ÷ 1100 × 0308 ÷ 000D ÷
   let input = "\u{1100}\u{0308}\u{000D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3450,8 +5360,13 @@ test "UAX29/0382-iter: HANGUL CHOSEONG KIYEOK / COMBINING DIAERESIS / <CARRIAGE 
 test "UAX29/0383-iter: HANGUL CHOSEONG KIYEOK / <LINE FEED" {
   // ÷ 1100 ÷ 000A ÷
   let input = "\u{1100}\u{000A}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3459,8 +5374,13 @@ test "UAX29/0383-iter: HANGUL CHOSEONG KIYEOK / <LINE FEED" {
 test "UAX29/0384-iter: HANGUL CHOSEONG KIYEOK / COMBINING DIAERESIS / <LINE FEED" {
   // ÷ 1100 × 0308 ÷ 000A ÷
   let input = "\u{1100}\u{0308}\u{000A}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3468,8 +5388,13 @@ test "UAX29/0384-iter: HANGUL CHOSEONG KIYEOK / COMBINING DIAERESIS / <LINE FEED
 test "UAX29/0385-iter: HANGUL CHOSEONG KIYEOK / <NULL>" {
   // ÷ 1100 ÷ 0000 ÷
   let input = "\u{1100}\u{0000}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3477,8 +5402,13 @@ test "UAX29/0385-iter: HANGUL CHOSEONG KIYEOK / <NULL>" {
 test "UAX29/0386-iter: HANGUL CHOSEONG KIYEOK / COMBINING DIAERESIS / <NULL>" {
   // ÷ 1100 × 0308 ÷ 0000 ÷
   let input = "\u{1100}\u{0308}\u{0000}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3486,8 +5416,13 @@ test "UAX29/0386-iter: HANGUL CHOSEONG KIYEOK / COMBINING DIAERESIS / <NULL>" {
 test "UAX29/0387-iter: HANGUL CHOSEONG KIYEOK / DEVANAGARI SIGN VIRAMA" {
   // ÷ 1100 × 094D ÷
   let input = "\u{1100}\u{094D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3495,8 +5430,13 @@ test "UAX29/0387-iter: HANGUL CHOSEONG KIYEOK / DEVANAGARI SIGN VIRAMA" {
 test "UAX29/0388-iter: HANGUL CHOSEONG KIYEOK / COMBINING DIAERESIS / DEVANAGARI SIGN VIRAMA" {
   // ÷ 1100 × 0308 × 094D ÷
   let input = "\u{1100}\u{0308}\u{094D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3504,8 +5444,13 @@ test "UAX29/0388-iter: HANGUL CHOSEONG KIYEOK / COMBINING DIAERESIS / DEVANAGARI
 test "UAX29/0389-iter: HANGUL CHOSEONG KIYEOK / COMBINING GRAVE ACCENT" {
   // ÷ 1100 × 0300 ÷
   let input = "\u{1100}\u{0300}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3513,8 +5458,13 @@ test "UAX29/0389-iter: HANGUL CHOSEONG KIYEOK / COMBINING GRAVE ACCENT" {
 test "UAX29/0390-iter: HANGUL CHOSEONG KIYEOK / COMBINING DIAERESIS / COMBINING GRAVE ACCENT" {
   // ÷ 1100 × 0308 × 0300 ÷
   let input = "\u{1100}\u{0308}\u{0300}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3522,8 +5472,13 @@ test "UAX29/0390-iter: HANGUL CHOSEONG KIYEOK / COMBINING DIAERESIS / COMBINING 
 test "UAX29/0391-iter: HANGUL CHOSEONG KIYEOK / ZERO WIDTH NON-JOINER" {
   // ÷ 1100 × 200C ÷
   let input = "\u{1100}\u{200C}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3531,8 +5486,13 @@ test "UAX29/0391-iter: HANGUL CHOSEONG KIYEOK / ZERO WIDTH NON-JOINER" {
 test "UAX29/0392-iter: HANGUL CHOSEONG KIYEOK / COMBINING DIAERESIS / ZERO WIDTH NON-JOINER" {
   // ÷ 1100 × 0308 × 200C ÷
   let input = "\u{1100}\u{0308}\u{200C}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3540,8 +5500,13 @@ test "UAX29/0392-iter: HANGUL CHOSEONG KIYEOK / COMBINING DIAERESIS / ZERO WIDTH
 test "UAX29/0393-iter: HANGUL CHOSEONG KIYEOK / ZERO WIDTH JOINER" {
   // ÷ 1100 × 200D ÷
   let input = "\u{1100}\u{200D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3549,8 +5514,13 @@ test "UAX29/0393-iter: HANGUL CHOSEONG KIYEOK / ZERO WIDTH JOINER" {
 test "UAX29/0394-iter: HANGUL CHOSEONG KIYEOK / COMBINING DIAERESIS / ZERO WIDTH JOINER" {
   // ÷ 1100 × 0308 × 200D ÷
   let input = "\u{1100}\u{0308}\u{200D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3558,8 +5528,13 @@ test "UAX29/0394-iter: HANGUL CHOSEONG KIYEOK / COMBINING DIAERESIS / ZERO WIDTH
 test "UAX29/0395-iter: HANGUL CHOSEONG KIYEOK / REGIONAL INDICATOR SYMBOL L..." {
   // ÷ 1100 ÷ 1F1E6 ÷
   let input = "\u{1100}\u{1F1E6}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3567,8 +5542,13 @@ test "UAX29/0395-iter: HANGUL CHOSEONG KIYEOK / REGIONAL INDICATOR SYMBOL L..." 
 test "UAX29/0396-iter: HANGUL CHOSEONG KIYEOK / COMBINING DIAERESIS / REGIONAL INDICATOR SYMBOL L..." {
   // ÷ 1100 × 0308 ÷ 1F1E6 ÷
   let input = "\u{1100}\u{0308}\u{1F1E6}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3576,8 +5556,13 @@ test "UAX29/0396-iter: HANGUL CHOSEONG KIYEOK / COMBINING DIAERESIS / REGIONAL I
 test "UAX29/0397-iter: HANGUL CHOSEONG KIYEOK / ARABIC END OF AYAH" {
   // ÷ 1100 ÷ 06DD ÷
   let input = "\u{1100}\u{06DD}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3585,8 +5570,13 @@ test "UAX29/0397-iter: HANGUL CHOSEONG KIYEOK / ARABIC END OF AYAH" {
 test "UAX29/0398-iter: HANGUL CHOSEONG KIYEOK / COMBINING DIAERESIS / ARABIC END OF AYAH" {
   // ÷ 1100 × 0308 ÷ 06DD ÷
   let input = "\u{1100}\u{0308}\u{06DD}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3594,8 +5584,13 @@ test "UAX29/0398-iter: HANGUL CHOSEONG KIYEOK / COMBINING DIAERESIS / ARABIC END
 test "UAX29/0399-iter: HANGUL CHOSEONG KIYEOK / DEVANAGARI SIGN VISARGA" {
   // ÷ 1100 × 0903 ÷
   let input = "\u{1100}\u{0903}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3603,8 +5598,13 @@ test "UAX29/0399-iter: HANGUL CHOSEONG KIYEOK / DEVANAGARI SIGN VISARGA" {
 test "UAX29/0400-iter: HANGUL CHOSEONG KIYEOK / COMBINING DIAERESIS / DEVANAGARI SIGN VISARGA" {
   // ÷ 1100 × 0308 × 0903 ÷
   let input = "\u{1100}\u{0308}\u{0903}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3612,8 +5612,13 @@ test "UAX29/0400-iter: HANGUL CHOSEONG KIYEOK / COMBINING DIAERESIS / DEVANAGARI
 test "UAX29/0401-iter: HANGUL CHOSEONG KIYEOK / HANGUL CHOSEONG KIYEOK" {
   // ÷ 1100 × 1100 ÷
   let input = "\u{1100}\u{1100}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3621,8 +5626,13 @@ test "UAX29/0401-iter: HANGUL CHOSEONG KIYEOK / HANGUL CHOSEONG KIYEOK" {
 test "UAX29/0402-iter: HANGUL CHOSEONG KIYEOK / COMBINING DIAERESIS / HANGUL CHOSEONG KIYEOK" {
   // ÷ 1100 × 0308 ÷ 1100 ÷
   let input = "\u{1100}\u{0308}\u{1100}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3630,8 +5640,13 @@ test "UAX29/0402-iter: HANGUL CHOSEONG KIYEOK / COMBINING DIAERESIS / HANGUL CHO
 test "UAX29/0403-iter: HANGUL CHOSEONG KIYEOK / HANGUL JUNGSEONG FILLER" {
   // ÷ 1100 × 1160 ÷
   let input = "\u{1100}\u{1160}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3639,8 +5654,13 @@ test "UAX29/0403-iter: HANGUL CHOSEONG KIYEOK / HANGUL JUNGSEONG FILLER" {
 test "UAX29/0404-iter: HANGUL CHOSEONG KIYEOK / COMBINING DIAERESIS / HANGUL JUNGSEONG FILLER" {
   // ÷ 1100 × 0308 ÷ 1160 ÷
   let input = "\u{1100}\u{0308}\u{1160}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3648,8 +5668,13 @@ test "UAX29/0404-iter: HANGUL CHOSEONG KIYEOK / COMBINING DIAERESIS / HANGUL JUN
 test "UAX29/0405-iter: HANGUL CHOSEONG KIYEOK / HANGUL JONGSEONG KIYEOK" {
   // ÷ 1100 ÷ 11A8 ÷
   let input = "\u{1100}\u{11A8}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3657,8 +5682,13 @@ test "UAX29/0405-iter: HANGUL CHOSEONG KIYEOK / HANGUL JONGSEONG KIYEOK" {
 test "UAX29/0406-iter: HANGUL CHOSEONG KIYEOK / COMBINING DIAERESIS / HANGUL JONGSEONG KIYEOK" {
   // ÷ 1100 × 0308 ÷ 11A8 ÷
   let input = "\u{1100}\u{0308}\u{11A8}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3666,8 +5696,13 @@ test "UAX29/0406-iter: HANGUL CHOSEONG KIYEOK / COMBINING DIAERESIS / HANGUL JON
 test "UAX29/0407-iter: HANGUL CHOSEONG KIYEOK / HANGUL SYLLABLE GA" {
   // ÷ 1100 × AC00 ÷
   let input = "\u{1100}\u{AC00}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3675,8 +5710,13 @@ test "UAX29/0407-iter: HANGUL CHOSEONG KIYEOK / HANGUL SYLLABLE GA" {
 test "UAX29/0408-iter: HANGUL CHOSEONG KIYEOK / COMBINING DIAERESIS / HANGUL SYLLABLE GA" {
   // ÷ 1100 × 0308 ÷ AC00 ÷
   let input = "\u{1100}\u{0308}\u{AC00}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3684,8 +5724,13 @@ test "UAX29/0408-iter: HANGUL CHOSEONG KIYEOK / COMBINING DIAERESIS / HANGUL SYL
 test "UAX29/0409-iter: HANGUL CHOSEONG KIYEOK / HANGUL SYLLABLE GAG" {
   // ÷ 1100 × AC01 ÷
   let input = "\u{1100}\u{AC01}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3693,8 +5738,13 @@ test "UAX29/0409-iter: HANGUL CHOSEONG KIYEOK / HANGUL SYLLABLE GAG" {
 test "UAX29/0410-iter: HANGUL CHOSEONG KIYEOK / COMBINING DIAERESIS / HANGUL SYLLABLE GAG" {
   // ÷ 1100 × 0308 ÷ AC01 ÷
   let input = "\u{1100}\u{0308}\u{AC01}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3702,8 +5752,13 @@ test "UAX29/0410-iter: HANGUL CHOSEONG KIYEOK / COMBINING DIAERESIS / HANGUL SYL
 test "UAX29/0411-iter: HANGUL CHOSEONG KIYEOK / DEVANAGARI LETTER KA" {
   // ÷ 1100 ÷ 0915 ÷
   let input = "\u{1100}\u{0915}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3711,8 +5766,13 @@ test "UAX29/0411-iter: HANGUL CHOSEONG KIYEOK / DEVANAGARI LETTER KA" {
 test "UAX29/0412-iter: HANGUL CHOSEONG KIYEOK / COMBINING DIAERESIS / DEVANAGARI LETTER KA" {
   // ÷ 1100 × 0308 ÷ 0915 ÷
   let input = "\u{1100}\u{0308}\u{0915}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3720,8 +5780,13 @@ test "UAX29/0412-iter: HANGUL CHOSEONG KIYEOK / COMBINING DIAERESIS / DEVANAGARI
 test "UAX29/0413-iter: HANGUL CHOSEONG KIYEOK / COPYRIGHT SIGN" {
   // ÷ 1100 ÷ 00A9 ÷
   let input = "\u{1100}\u{00A9}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3729,8 +5794,13 @@ test "UAX29/0413-iter: HANGUL CHOSEONG KIYEOK / COPYRIGHT SIGN" {
 test "UAX29/0414-iter: HANGUL CHOSEONG KIYEOK / COMBINING DIAERESIS / COPYRIGHT SIGN" {
   // ÷ 1100 × 0308 ÷ 00A9 ÷
   let input = "\u{1100}\u{0308}\u{00A9}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3738,8 +5808,13 @@ test "UAX29/0414-iter: HANGUL CHOSEONG KIYEOK / COMBINING DIAERESIS / COPYRIGHT 
 test "UAX29/0415-iter: HANGUL CHOSEONG KIYEOK / SPACE" {
   // ÷ 1100 ÷ 0020 ÷
   let input = "\u{1100}\u{0020}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3747,8 +5822,13 @@ test "UAX29/0415-iter: HANGUL CHOSEONG KIYEOK / SPACE" {
 test "UAX29/0416-iter: HANGUL CHOSEONG KIYEOK / COMBINING DIAERESIS / SPACE" {
   // ÷ 1100 × 0308 ÷ 0020 ÷
   let input = "\u{1100}\u{0308}\u{0020}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3756,8 +5836,13 @@ test "UAX29/0416-iter: HANGUL CHOSEONG KIYEOK / COMBINING DIAERESIS / SPACE" {
 test "UAX29/0417-iter: HANGUL CHOSEONG KIYEOK / <reserved-0378>" {
   // ÷ 1100 ÷ 0378 ÷
   let input = "\u{1100}\u{0378}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3765,8 +5850,13 @@ test "UAX29/0417-iter: HANGUL CHOSEONG KIYEOK / <reserved-0378>" {
 test "UAX29/0418-iter: HANGUL CHOSEONG KIYEOK / COMBINING DIAERESIS / <reserved-0378>" {
   // ÷ 1100 × 0308 ÷ 0378 ÷
   let input = "\u{1100}\u{0308}\u{0378}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3774,8 +5864,13 @@ test "UAX29/0418-iter: HANGUL CHOSEONG KIYEOK / COMBINING DIAERESIS / <reserved-
 test "UAX29/0419-iter: HANGUL JUNGSEONG FILLER / <CARRIAGE RETURN" {
   // ÷ 1160 ÷ 000D ÷
   let input = "\u{1160}\u{000D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3783,8 +5878,13 @@ test "UAX29/0419-iter: HANGUL JUNGSEONG FILLER / <CARRIAGE RETURN" {
 test "UAX29/0420-iter: HANGUL JUNGSEONG FILLER / COMBINING DIAERESIS / <CARRIAGE RETURN" {
   // ÷ 1160 × 0308 ÷ 000D ÷
   let input = "\u{1160}\u{0308}\u{000D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3792,8 +5892,13 @@ test "UAX29/0420-iter: HANGUL JUNGSEONG FILLER / COMBINING DIAERESIS / <CARRIAGE
 test "UAX29/0421-iter: HANGUL JUNGSEONG FILLER / <LINE FEED" {
   // ÷ 1160 ÷ 000A ÷
   let input = "\u{1160}\u{000A}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3801,8 +5906,13 @@ test "UAX29/0421-iter: HANGUL JUNGSEONG FILLER / <LINE FEED" {
 test "UAX29/0422-iter: HANGUL JUNGSEONG FILLER / COMBINING DIAERESIS / <LINE FEED" {
   // ÷ 1160 × 0308 ÷ 000A ÷
   let input = "\u{1160}\u{0308}\u{000A}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3810,8 +5920,13 @@ test "UAX29/0422-iter: HANGUL JUNGSEONG FILLER / COMBINING DIAERESIS / <LINE FEE
 test "UAX29/0423-iter: HANGUL JUNGSEONG FILLER / <NULL>" {
   // ÷ 1160 ÷ 0000 ÷
   let input = "\u{1160}\u{0000}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3819,8 +5934,13 @@ test "UAX29/0423-iter: HANGUL JUNGSEONG FILLER / <NULL>" {
 test "UAX29/0424-iter: HANGUL JUNGSEONG FILLER / COMBINING DIAERESIS / <NULL>" {
   // ÷ 1160 × 0308 ÷ 0000 ÷
   let input = "\u{1160}\u{0308}\u{0000}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3828,8 +5948,13 @@ test "UAX29/0424-iter: HANGUL JUNGSEONG FILLER / COMBINING DIAERESIS / <NULL>" {
 test "UAX29/0425-iter: HANGUL JUNGSEONG FILLER / DEVANAGARI SIGN VIRAMA" {
   // ÷ 1160 × 094D ÷
   let input = "\u{1160}\u{094D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3837,8 +5962,13 @@ test "UAX29/0425-iter: HANGUL JUNGSEONG FILLER / DEVANAGARI SIGN VIRAMA" {
 test "UAX29/0426-iter: HANGUL JUNGSEONG FILLER / COMBINING DIAERESIS / DEVANAGARI SIGN VIRAMA" {
   // ÷ 1160 × 0308 × 094D ÷
   let input = "\u{1160}\u{0308}\u{094D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3846,8 +5976,13 @@ test "UAX29/0426-iter: HANGUL JUNGSEONG FILLER / COMBINING DIAERESIS / DEVANAGAR
 test "UAX29/0427-iter: HANGUL JUNGSEONG FILLER / COMBINING GRAVE ACCENT" {
   // ÷ 1160 × 0300 ÷
   let input = "\u{1160}\u{0300}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3855,8 +5990,13 @@ test "UAX29/0427-iter: HANGUL JUNGSEONG FILLER / COMBINING GRAVE ACCENT" {
 test "UAX29/0428-iter: HANGUL JUNGSEONG FILLER / COMBINING DIAERESIS / COMBINING GRAVE ACCENT" {
   // ÷ 1160 × 0308 × 0300 ÷
   let input = "\u{1160}\u{0308}\u{0300}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3864,8 +6004,13 @@ test "UAX29/0428-iter: HANGUL JUNGSEONG FILLER / COMBINING DIAERESIS / COMBINING
 test "UAX29/0429-iter: HANGUL JUNGSEONG FILLER / ZERO WIDTH NON-JOINER" {
   // ÷ 1160 × 200C ÷
   let input = "\u{1160}\u{200C}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3873,8 +6018,13 @@ test "UAX29/0429-iter: HANGUL JUNGSEONG FILLER / ZERO WIDTH NON-JOINER" {
 test "UAX29/0430-iter: HANGUL JUNGSEONG FILLER / COMBINING DIAERESIS / ZERO WIDTH NON-JOINER" {
   // ÷ 1160 × 0308 × 200C ÷
   let input = "\u{1160}\u{0308}\u{200C}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3882,8 +6032,13 @@ test "UAX29/0430-iter: HANGUL JUNGSEONG FILLER / COMBINING DIAERESIS / ZERO WIDT
 test "UAX29/0431-iter: HANGUL JUNGSEONG FILLER / ZERO WIDTH JOINER" {
   // ÷ 1160 × 200D ÷
   let input = "\u{1160}\u{200D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3891,8 +6046,13 @@ test "UAX29/0431-iter: HANGUL JUNGSEONG FILLER / ZERO WIDTH JOINER" {
 test "UAX29/0432-iter: HANGUL JUNGSEONG FILLER / COMBINING DIAERESIS / ZERO WIDTH JOINER" {
   // ÷ 1160 × 0308 × 200D ÷
   let input = "\u{1160}\u{0308}\u{200D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3900,8 +6060,13 @@ test "UAX29/0432-iter: HANGUL JUNGSEONG FILLER / COMBINING DIAERESIS / ZERO WIDT
 test "UAX29/0433-iter: HANGUL JUNGSEONG FILLER / REGIONAL INDICATOR SYMBOL L..." {
   // ÷ 1160 ÷ 1F1E6 ÷
   let input = "\u{1160}\u{1F1E6}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3909,8 +6074,13 @@ test "UAX29/0433-iter: HANGUL JUNGSEONG FILLER / REGIONAL INDICATOR SYMBOL L..."
 test "UAX29/0434-iter: HANGUL JUNGSEONG FILLER / COMBINING DIAERESIS / REGIONAL INDICATOR SYMBOL L..." {
   // ÷ 1160 × 0308 ÷ 1F1E6 ÷
   let input = "\u{1160}\u{0308}\u{1F1E6}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3918,8 +6088,13 @@ test "UAX29/0434-iter: HANGUL JUNGSEONG FILLER / COMBINING DIAERESIS / REGIONAL 
 test "UAX29/0435-iter: HANGUL JUNGSEONG FILLER / ARABIC END OF AYAH" {
   // ÷ 1160 ÷ 06DD ÷
   let input = "\u{1160}\u{06DD}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3927,8 +6102,13 @@ test "UAX29/0435-iter: HANGUL JUNGSEONG FILLER / ARABIC END OF AYAH" {
 test "UAX29/0436-iter: HANGUL JUNGSEONG FILLER / COMBINING DIAERESIS / ARABIC END OF AYAH" {
   // ÷ 1160 × 0308 ÷ 06DD ÷
   let input = "\u{1160}\u{0308}\u{06DD}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3936,8 +6116,13 @@ test "UAX29/0436-iter: HANGUL JUNGSEONG FILLER / COMBINING DIAERESIS / ARABIC EN
 test "UAX29/0437-iter: HANGUL JUNGSEONG FILLER / DEVANAGARI SIGN VISARGA" {
   // ÷ 1160 × 0903 ÷
   let input = "\u{1160}\u{0903}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3945,8 +6130,13 @@ test "UAX29/0437-iter: HANGUL JUNGSEONG FILLER / DEVANAGARI SIGN VISARGA" {
 test "UAX29/0438-iter: HANGUL JUNGSEONG FILLER / COMBINING DIAERESIS / DEVANAGARI SIGN VISARGA" {
   // ÷ 1160 × 0308 × 0903 ÷
   let input = "\u{1160}\u{0308}\u{0903}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3954,8 +6144,13 @@ test "UAX29/0438-iter: HANGUL JUNGSEONG FILLER / COMBINING DIAERESIS / DEVANAGAR
 test "UAX29/0439-iter: HANGUL JUNGSEONG FILLER / HANGUL CHOSEONG KIYEOK" {
   // ÷ 1160 ÷ 1100 ÷
   let input = "\u{1160}\u{1100}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3963,8 +6158,13 @@ test "UAX29/0439-iter: HANGUL JUNGSEONG FILLER / HANGUL CHOSEONG KIYEOK" {
 test "UAX29/0440-iter: HANGUL JUNGSEONG FILLER / COMBINING DIAERESIS / HANGUL CHOSEONG KIYEOK" {
   // ÷ 1160 × 0308 ÷ 1100 ÷
   let input = "\u{1160}\u{0308}\u{1100}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3972,8 +6172,13 @@ test "UAX29/0440-iter: HANGUL JUNGSEONG FILLER / COMBINING DIAERESIS / HANGUL CH
 test "UAX29/0441-iter: HANGUL JUNGSEONG FILLER / HANGUL JUNGSEONG FILLER" {
   // ÷ 1160 × 1160 ÷
   let input = "\u{1160}\u{1160}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3981,8 +6186,13 @@ test "UAX29/0441-iter: HANGUL JUNGSEONG FILLER / HANGUL JUNGSEONG FILLER" {
 test "UAX29/0442-iter: HANGUL JUNGSEONG FILLER / COMBINING DIAERESIS / HANGUL JUNGSEONG FILLER" {
   // ÷ 1160 × 0308 ÷ 1160 ÷
   let input = "\u{1160}\u{0308}\u{1160}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3990,8 +6200,13 @@ test "UAX29/0442-iter: HANGUL JUNGSEONG FILLER / COMBINING DIAERESIS / HANGUL JU
 test "UAX29/0443-iter: HANGUL JUNGSEONG FILLER / HANGUL JONGSEONG KIYEOK" {
   // ÷ 1160 × 11A8 ÷
   let input = "\u{1160}\u{11A8}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -3999,8 +6214,13 @@ test "UAX29/0443-iter: HANGUL JUNGSEONG FILLER / HANGUL JONGSEONG KIYEOK" {
 test "UAX29/0444-iter: HANGUL JUNGSEONG FILLER / COMBINING DIAERESIS / HANGUL JONGSEONG KIYEOK" {
   // ÷ 1160 × 0308 ÷ 11A8 ÷
   let input = "\u{1160}\u{0308}\u{11A8}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4008,8 +6228,13 @@ test "UAX29/0444-iter: HANGUL JUNGSEONG FILLER / COMBINING DIAERESIS / HANGUL JO
 test "UAX29/0445-iter: HANGUL JUNGSEONG FILLER / HANGUL SYLLABLE GA" {
   // ÷ 1160 ÷ AC00 ÷
   let input = "\u{1160}\u{AC00}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4017,8 +6242,13 @@ test "UAX29/0445-iter: HANGUL JUNGSEONG FILLER / HANGUL SYLLABLE GA" {
 test "UAX29/0446-iter: HANGUL JUNGSEONG FILLER / COMBINING DIAERESIS / HANGUL SYLLABLE GA" {
   // ÷ 1160 × 0308 ÷ AC00 ÷
   let input = "\u{1160}\u{0308}\u{AC00}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4026,8 +6256,13 @@ test "UAX29/0446-iter: HANGUL JUNGSEONG FILLER / COMBINING DIAERESIS / HANGUL SY
 test "UAX29/0447-iter: HANGUL JUNGSEONG FILLER / HANGUL SYLLABLE GAG" {
   // ÷ 1160 ÷ AC01 ÷
   let input = "\u{1160}\u{AC01}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4035,8 +6270,13 @@ test "UAX29/0447-iter: HANGUL JUNGSEONG FILLER / HANGUL SYLLABLE GAG" {
 test "UAX29/0448-iter: HANGUL JUNGSEONG FILLER / COMBINING DIAERESIS / HANGUL SYLLABLE GAG" {
   // ÷ 1160 × 0308 ÷ AC01 ÷
   let input = "\u{1160}\u{0308}\u{AC01}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4044,8 +6284,13 @@ test "UAX29/0448-iter: HANGUL JUNGSEONG FILLER / COMBINING DIAERESIS / HANGUL SY
 test "UAX29/0449-iter: HANGUL JUNGSEONG FILLER / DEVANAGARI LETTER KA" {
   // ÷ 1160 ÷ 0915 ÷
   let input = "\u{1160}\u{0915}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4053,8 +6298,13 @@ test "UAX29/0449-iter: HANGUL JUNGSEONG FILLER / DEVANAGARI LETTER KA" {
 test "UAX29/0450-iter: HANGUL JUNGSEONG FILLER / COMBINING DIAERESIS / DEVANAGARI LETTER KA" {
   // ÷ 1160 × 0308 ÷ 0915 ÷
   let input = "\u{1160}\u{0308}\u{0915}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4062,8 +6312,13 @@ test "UAX29/0450-iter: HANGUL JUNGSEONG FILLER / COMBINING DIAERESIS / DEVANAGAR
 test "UAX29/0451-iter: HANGUL JUNGSEONG FILLER / COPYRIGHT SIGN" {
   // ÷ 1160 ÷ 00A9 ÷
   let input = "\u{1160}\u{00A9}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4071,8 +6326,13 @@ test "UAX29/0451-iter: HANGUL JUNGSEONG FILLER / COPYRIGHT SIGN" {
 test "UAX29/0452-iter: HANGUL JUNGSEONG FILLER / COMBINING DIAERESIS / COPYRIGHT SIGN" {
   // ÷ 1160 × 0308 ÷ 00A9 ÷
   let input = "\u{1160}\u{0308}\u{00A9}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4080,8 +6340,13 @@ test "UAX29/0452-iter: HANGUL JUNGSEONG FILLER / COMBINING DIAERESIS / COPYRIGHT
 test "UAX29/0453-iter: HANGUL JUNGSEONG FILLER / SPACE" {
   // ÷ 1160 ÷ 0020 ÷
   let input = "\u{1160}\u{0020}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4089,8 +6354,13 @@ test "UAX29/0453-iter: HANGUL JUNGSEONG FILLER / SPACE" {
 test "UAX29/0454-iter: HANGUL JUNGSEONG FILLER / COMBINING DIAERESIS / SPACE" {
   // ÷ 1160 × 0308 ÷ 0020 ÷
   let input = "\u{1160}\u{0308}\u{0020}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4098,8 +6368,13 @@ test "UAX29/0454-iter: HANGUL JUNGSEONG FILLER / COMBINING DIAERESIS / SPACE" {
 test "UAX29/0455-iter: HANGUL JUNGSEONG FILLER / <reserved-0378>" {
   // ÷ 1160 ÷ 0378 ÷
   let input = "\u{1160}\u{0378}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4107,8 +6382,13 @@ test "UAX29/0455-iter: HANGUL JUNGSEONG FILLER / <reserved-0378>" {
 test "UAX29/0456-iter: HANGUL JUNGSEONG FILLER / COMBINING DIAERESIS / <reserved-0378>" {
   // ÷ 1160 × 0308 ÷ 0378 ÷
   let input = "\u{1160}\u{0308}\u{0378}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4116,8 +6396,13 @@ test "UAX29/0456-iter: HANGUL JUNGSEONG FILLER / COMBINING DIAERESIS / <reserved
 test "UAX29/0457-iter: HANGUL JONGSEONG KIYEOK / <CARRIAGE RETURN" {
   // ÷ 11A8 ÷ 000D ÷
   let input = "\u{11A8}\u{000D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4125,8 +6410,13 @@ test "UAX29/0457-iter: HANGUL JONGSEONG KIYEOK / <CARRIAGE RETURN" {
 test "UAX29/0458-iter: HANGUL JONGSEONG KIYEOK / COMBINING DIAERESIS / <CARRIAGE RETURN" {
   // ÷ 11A8 × 0308 ÷ 000D ÷
   let input = "\u{11A8}\u{0308}\u{000D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4134,8 +6424,13 @@ test "UAX29/0458-iter: HANGUL JONGSEONG KIYEOK / COMBINING DIAERESIS / <CARRIAGE
 test "UAX29/0459-iter: HANGUL JONGSEONG KIYEOK / <LINE FEED" {
   // ÷ 11A8 ÷ 000A ÷
   let input = "\u{11A8}\u{000A}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4143,8 +6438,13 @@ test "UAX29/0459-iter: HANGUL JONGSEONG KIYEOK / <LINE FEED" {
 test "UAX29/0460-iter: HANGUL JONGSEONG KIYEOK / COMBINING DIAERESIS / <LINE FEED" {
   // ÷ 11A8 × 0308 ÷ 000A ÷
   let input = "\u{11A8}\u{0308}\u{000A}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4152,8 +6452,13 @@ test "UAX29/0460-iter: HANGUL JONGSEONG KIYEOK / COMBINING DIAERESIS / <LINE FEE
 test "UAX29/0461-iter: HANGUL JONGSEONG KIYEOK / <NULL>" {
   // ÷ 11A8 ÷ 0000 ÷
   let input = "\u{11A8}\u{0000}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4161,8 +6466,13 @@ test "UAX29/0461-iter: HANGUL JONGSEONG KIYEOK / <NULL>" {
 test "UAX29/0462-iter: HANGUL JONGSEONG KIYEOK / COMBINING DIAERESIS / <NULL>" {
   // ÷ 11A8 × 0308 ÷ 0000 ÷
   let input = "\u{11A8}\u{0308}\u{0000}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4170,8 +6480,13 @@ test "UAX29/0462-iter: HANGUL JONGSEONG KIYEOK / COMBINING DIAERESIS / <NULL>" {
 test "UAX29/0463-iter: HANGUL JONGSEONG KIYEOK / DEVANAGARI SIGN VIRAMA" {
   // ÷ 11A8 × 094D ÷
   let input = "\u{11A8}\u{094D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4179,8 +6494,13 @@ test "UAX29/0463-iter: HANGUL JONGSEONG KIYEOK / DEVANAGARI SIGN VIRAMA" {
 test "UAX29/0464-iter: HANGUL JONGSEONG KIYEOK / COMBINING DIAERESIS / DEVANAGARI SIGN VIRAMA" {
   // ÷ 11A8 × 0308 × 094D ÷
   let input = "\u{11A8}\u{0308}\u{094D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4188,8 +6508,13 @@ test "UAX29/0464-iter: HANGUL JONGSEONG KIYEOK / COMBINING DIAERESIS / DEVANAGAR
 test "UAX29/0465-iter: HANGUL JONGSEONG KIYEOK / COMBINING GRAVE ACCENT" {
   // ÷ 11A8 × 0300 ÷
   let input = "\u{11A8}\u{0300}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4197,8 +6522,13 @@ test "UAX29/0465-iter: HANGUL JONGSEONG KIYEOK / COMBINING GRAVE ACCENT" {
 test "UAX29/0466-iter: HANGUL JONGSEONG KIYEOK / COMBINING DIAERESIS / COMBINING GRAVE ACCENT" {
   // ÷ 11A8 × 0308 × 0300 ÷
   let input = "\u{11A8}\u{0308}\u{0300}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4206,8 +6536,13 @@ test "UAX29/0466-iter: HANGUL JONGSEONG KIYEOK / COMBINING DIAERESIS / COMBINING
 test "UAX29/0467-iter: HANGUL JONGSEONG KIYEOK / ZERO WIDTH NON-JOINER" {
   // ÷ 11A8 × 200C ÷
   let input = "\u{11A8}\u{200C}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4215,8 +6550,13 @@ test "UAX29/0467-iter: HANGUL JONGSEONG KIYEOK / ZERO WIDTH NON-JOINER" {
 test "UAX29/0468-iter: HANGUL JONGSEONG KIYEOK / COMBINING DIAERESIS / ZERO WIDTH NON-JOINER" {
   // ÷ 11A8 × 0308 × 200C ÷
   let input = "\u{11A8}\u{0308}\u{200C}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4224,8 +6564,13 @@ test "UAX29/0468-iter: HANGUL JONGSEONG KIYEOK / COMBINING DIAERESIS / ZERO WIDT
 test "UAX29/0469-iter: HANGUL JONGSEONG KIYEOK / ZERO WIDTH JOINER" {
   // ÷ 11A8 × 200D ÷
   let input = "\u{11A8}\u{200D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4233,8 +6578,13 @@ test "UAX29/0469-iter: HANGUL JONGSEONG KIYEOK / ZERO WIDTH JOINER" {
 test "UAX29/0470-iter: HANGUL JONGSEONG KIYEOK / COMBINING DIAERESIS / ZERO WIDTH JOINER" {
   // ÷ 11A8 × 0308 × 200D ÷
   let input = "\u{11A8}\u{0308}\u{200D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4242,8 +6592,13 @@ test "UAX29/0470-iter: HANGUL JONGSEONG KIYEOK / COMBINING DIAERESIS / ZERO WIDT
 test "UAX29/0471-iter: HANGUL JONGSEONG KIYEOK / REGIONAL INDICATOR SYMBOL L..." {
   // ÷ 11A8 ÷ 1F1E6 ÷
   let input = "\u{11A8}\u{1F1E6}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4251,8 +6606,13 @@ test "UAX29/0471-iter: HANGUL JONGSEONG KIYEOK / REGIONAL INDICATOR SYMBOL L..."
 test "UAX29/0472-iter: HANGUL JONGSEONG KIYEOK / COMBINING DIAERESIS / REGIONAL INDICATOR SYMBOL L..." {
   // ÷ 11A8 × 0308 ÷ 1F1E6 ÷
   let input = "\u{11A8}\u{0308}\u{1F1E6}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4260,8 +6620,13 @@ test "UAX29/0472-iter: HANGUL JONGSEONG KIYEOK / COMBINING DIAERESIS / REGIONAL 
 test "UAX29/0473-iter: HANGUL JONGSEONG KIYEOK / ARABIC END OF AYAH" {
   // ÷ 11A8 ÷ 06DD ÷
   let input = "\u{11A8}\u{06DD}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4269,8 +6634,13 @@ test "UAX29/0473-iter: HANGUL JONGSEONG KIYEOK / ARABIC END OF AYAH" {
 test "UAX29/0474-iter: HANGUL JONGSEONG KIYEOK / COMBINING DIAERESIS / ARABIC END OF AYAH" {
   // ÷ 11A8 × 0308 ÷ 06DD ÷
   let input = "\u{11A8}\u{0308}\u{06DD}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4278,8 +6648,13 @@ test "UAX29/0474-iter: HANGUL JONGSEONG KIYEOK / COMBINING DIAERESIS / ARABIC EN
 test "UAX29/0475-iter: HANGUL JONGSEONG KIYEOK / DEVANAGARI SIGN VISARGA" {
   // ÷ 11A8 × 0903 ÷
   let input = "\u{11A8}\u{0903}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4287,8 +6662,13 @@ test "UAX29/0475-iter: HANGUL JONGSEONG KIYEOK / DEVANAGARI SIGN VISARGA" {
 test "UAX29/0476-iter: HANGUL JONGSEONG KIYEOK / COMBINING DIAERESIS / DEVANAGARI SIGN VISARGA" {
   // ÷ 11A8 × 0308 × 0903 ÷
   let input = "\u{11A8}\u{0308}\u{0903}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4296,8 +6676,13 @@ test "UAX29/0476-iter: HANGUL JONGSEONG KIYEOK / COMBINING DIAERESIS / DEVANAGAR
 test "UAX29/0477-iter: HANGUL JONGSEONG KIYEOK / HANGUL CHOSEONG KIYEOK" {
   // ÷ 11A8 ÷ 1100 ÷
   let input = "\u{11A8}\u{1100}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4305,8 +6690,13 @@ test "UAX29/0477-iter: HANGUL JONGSEONG KIYEOK / HANGUL CHOSEONG KIYEOK" {
 test "UAX29/0478-iter: HANGUL JONGSEONG KIYEOK / COMBINING DIAERESIS / HANGUL CHOSEONG KIYEOK" {
   // ÷ 11A8 × 0308 ÷ 1100 ÷
   let input = "\u{11A8}\u{0308}\u{1100}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4314,8 +6704,13 @@ test "UAX29/0478-iter: HANGUL JONGSEONG KIYEOK / COMBINING DIAERESIS / HANGUL CH
 test "UAX29/0479-iter: HANGUL JONGSEONG KIYEOK / HANGUL JUNGSEONG FILLER" {
   // ÷ 11A8 ÷ 1160 ÷
   let input = "\u{11A8}\u{1160}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4323,8 +6718,13 @@ test "UAX29/0479-iter: HANGUL JONGSEONG KIYEOK / HANGUL JUNGSEONG FILLER" {
 test "UAX29/0480-iter: HANGUL JONGSEONG KIYEOK / COMBINING DIAERESIS / HANGUL JUNGSEONG FILLER" {
   // ÷ 11A8 × 0308 ÷ 1160 ÷
   let input = "\u{11A8}\u{0308}\u{1160}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4332,8 +6732,13 @@ test "UAX29/0480-iter: HANGUL JONGSEONG KIYEOK / COMBINING DIAERESIS / HANGUL JU
 test "UAX29/0481-iter: HANGUL JONGSEONG KIYEOK / HANGUL JONGSEONG KIYEOK" {
   // ÷ 11A8 × 11A8 ÷
   let input = "\u{11A8}\u{11A8}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4341,8 +6746,13 @@ test "UAX29/0481-iter: HANGUL JONGSEONG KIYEOK / HANGUL JONGSEONG KIYEOK" {
 test "UAX29/0482-iter: HANGUL JONGSEONG KIYEOK / COMBINING DIAERESIS / HANGUL JONGSEONG KIYEOK" {
   // ÷ 11A8 × 0308 ÷ 11A8 ÷
   let input = "\u{11A8}\u{0308}\u{11A8}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4350,8 +6760,13 @@ test "UAX29/0482-iter: HANGUL JONGSEONG KIYEOK / COMBINING DIAERESIS / HANGUL JO
 test "UAX29/0483-iter: HANGUL JONGSEONG KIYEOK / HANGUL SYLLABLE GA" {
   // ÷ 11A8 ÷ AC00 ÷
   let input = "\u{11A8}\u{AC00}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4359,8 +6774,13 @@ test "UAX29/0483-iter: HANGUL JONGSEONG KIYEOK / HANGUL SYLLABLE GA" {
 test "UAX29/0484-iter: HANGUL JONGSEONG KIYEOK / COMBINING DIAERESIS / HANGUL SYLLABLE GA" {
   // ÷ 11A8 × 0308 ÷ AC00 ÷
   let input = "\u{11A8}\u{0308}\u{AC00}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4368,8 +6788,13 @@ test "UAX29/0484-iter: HANGUL JONGSEONG KIYEOK / COMBINING DIAERESIS / HANGUL SY
 test "UAX29/0485-iter: HANGUL JONGSEONG KIYEOK / HANGUL SYLLABLE GAG" {
   // ÷ 11A8 ÷ AC01 ÷
   let input = "\u{11A8}\u{AC01}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4377,8 +6802,13 @@ test "UAX29/0485-iter: HANGUL JONGSEONG KIYEOK / HANGUL SYLLABLE GAG" {
 test "UAX29/0486-iter: HANGUL JONGSEONG KIYEOK / COMBINING DIAERESIS / HANGUL SYLLABLE GAG" {
   // ÷ 11A8 × 0308 ÷ AC01 ÷
   let input = "\u{11A8}\u{0308}\u{AC01}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4386,8 +6816,13 @@ test "UAX29/0486-iter: HANGUL JONGSEONG KIYEOK / COMBINING DIAERESIS / HANGUL SY
 test "UAX29/0487-iter: HANGUL JONGSEONG KIYEOK / DEVANAGARI LETTER KA" {
   // ÷ 11A8 ÷ 0915 ÷
   let input = "\u{11A8}\u{0915}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4395,8 +6830,13 @@ test "UAX29/0487-iter: HANGUL JONGSEONG KIYEOK / DEVANAGARI LETTER KA" {
 test "UAX29/0488-iter: HANGUL JONGSEONG KIYEOK / COMBINING DIAERESIS / DEVANAGARI LETTER KA" {
   // ÷ 11A8 × 0308 ÷ 0915 ÷
   let input = "\u{11A8}\u{0308}\u{0915}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4404,8 +6844,13 @@ test "UAX29/0488-iter: HANGUL JONGSEONG KIYEOK / COMBINING DIAERESIS / DEVANAGAR
 test "UAX29/0489-iter: HANGUL JONGSEONG KIYEOK / COPYRIGHT SIGN" {
   // ÷ 11A8 ÷ 00A9 ÷
   let input = "\u{11A8}\u{00A9}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4413,8 +6858,13 @@ test "UAX29/0489-iter: HANGUL JONGSEONG KIYEOK / COPYRIGHT SIGN" {
 test "UAX29/0490-iter: HANGUL JONGSEONG KIYEOK / COMBINING DIAERESIS / COPYRIGHT SIGN" {
   // ÷ 11A8 × 0308 ÷ 00A9 ÷
   let input = "\u{11A8}\u{0308}\u{00A9}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4422,8 +6872,13 @@ test "UAX29/0490-iter: HANGUL JONGSEONG KIYEOK / COMBINING DIAERESIS / COPYRIGHT
 test "UAX29/0491-iter: HANGUL JONGSEONG KIYEOK / SPACE" {
   // ÷ 11A8 ÷ 0020 ÷
   let input = "\u{11A8}\u{0020}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4431,8 +6886,13 @@ test "UAX29/0491-iter: HANGUL JONGSEONG KIYEOK / SPACE" {
 test "UAX29/0492-iter: HANGUL JONGSEONG KIYEOK / COMBINING DIAERESIS / SPACE" {
   // ÷ 11A8 × 0308 ÷ 0020 ÷
   let input = "\u{11A8}\u{0308}\u{0020}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4440,8 +6900,13 @@ test "UAX29/0492-iter: HANGUL JONGSEONG KIYEOK / COMBINING DIAERESIS / SPACE" {
 test "UAX29/0493-iter: HANGUL JONGSEONG KIYEOK / <reserved-0378>" {
   // ÷ 11A8 ÷ 0378 ÷
   let input = "\u{11A8}\u{0378}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4449,8 +6914,13 @@ test "UAX29/0493-iter: HANGUL JONGSEONG KIYEOK / <reserved-0378>" {
 test "UAX29/0494-iter: HANGUL JONGSEONG KIYEOK / COMBINING DIAERESIS / <reserved-0378>" {
   // ÷ 11A8 × 0308 ÷ 0378 ÷
   let input = "\u{11A8}\u{0308}\u{0378}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4458,8 +6928,13 @@ test "UAX29/0494-iter: HANGUL JONGSEONG KIYEOK / COMBINING DIAERESIS / <reserved
 test "UAX29/0495-iter: HANGUL SYLLABLE GA / <CARRIAGE RETURN" {
   // ÷ AC00 ÷ 000D ÷
   let input = "\u{AC00}\u{000D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4467,8 +6942,13 @@ test "UAX29/0495-iter: HANGUL SYLLABLE GA / <CARRIAGE RETURN" {
 test "UAX29/0496-iter: HANGUL SYLLABLE GA / COMBINING DIAERESIS / <CARRIAGE RETURN" {
   // ÷ AC00 × 0308 ÷ 000D ÷
   let input = "\u{AC00}\u{0308}\u{000D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4476,8 +6956,13 @@ test "UAX29/0496-iter: HANGUL SYLLABLE GA / COMBINING DIAERESIS / <CARRIAGE RETU
 test "UAX29/0497-iter: HANGUL SYLLABLE GA / <LINE FEED" {
   // ÷ AC00 ÷ 000A ÷
   let input = "\u{AC00}\u{000A}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4485,8 +6970,13 @@ test "UAX29/0497-iter: HANGUL SYLLABLE GA / <LINE FEED" {
 test "UAX29/0498-iter: HANGUL SYLLABLE GA / COMBINING DIAERESIS / <LINE FEED" {
   // ÷ AC00 × 0308 ÷ 000A ÷
   let input = "\u{AC00}\u{0308}\u{000A}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4494,8 +6984,13 @@ test "UAX29/0498-iter: HANGUL SYLLABLE GA / COMBINING DIAERESIS / <LINE FEED" {
 test "UAX29/0499-iter: HANGUL SYLLABLE GA / <NULL>" {
   // ÷ AC00 ÷ 0000 ÷
   let input = "\u{AC00}\u{0000}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4503,8 +6998,13 @@ test "UAX29/0499-iter: HANGUL SYLLABLE GA / <NULL>" {
 test "UAX29/0500-iter: HANGUL SYLLABLE GA / COMBINING DIAERESIS / <NULL>" {
   // ÷ AC00 × 0308 ÷ 0000 ÷
   let input = "\u{AC00}\u{0308}\u{0000}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4512,8 +7012,13 @@ test "UAX29/0500-iter: HANGUL SYLLABLE GA / COMBINING DIAERESIS / <NULL>" {
 test "UAX29/0501-iter: HANGUL SYLLABLE GA / DEVANAGARI SIGN VIRAMA" {
   // ÷ AC00 × 094D ÷
   let input = "\u{AC00}\u{094D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4521,8 +7026,13 @@ test "UAX29/0501-iter: HANGUL SYLLABLE GA / DEVANAGARI SIGN VIRAMA" {
 test "UAX29/0502-iter: HANGUL SYLLABLE GA / COMBINING DIAERESIS / DEVANAGARI SIGN VIRAMA" {
   // ÷ AC00 × 0308 × 094D ÷
   let input = "\u{AC00}\u{0308}\u{094D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4530,8 +7040,13 @@ test "UAX29/0502-iter: HANGUL SYLLABLE GA / COMBINING DIAERESIS / DEVANAGARI SIG
 test "UAX29/0503-iter: HANGUL SYLLABLE GA / COMBINING GRAVE ACCENT" {
   // ÷ AC00 × 0300 ÷
   let input = "\u{AC00}\u{0300}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4539,8 +7054,13 @@ test "UAX29/0503-iter: HANGUL SYLLABLE GA / COMBINING GRAVE ACCENT" {
 test "UAX29/0504-iter: HANGUL SYLLABLE GA / COMBINING DIAERESIS / COMBINING GRAVE ACCENT" {
   // ÷ AC00 × 0308 × 0300 ÷
   let input = "\u{AC00}\u{0308}\u{0300}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4548,8 +7068,13 @@ test "UAX29/0504-iter: HANGUL SYLLABLE GA / COMBINING DIAERESIS / COMBINING GRAV
 test "UAX29/0505-iter: HANGUL SYLLABLE GA / ZERO WIDTH NON-JOINER" {
   // ÷ AC00 × 200C ÷
   let input = "\u{AC00}\u{200C}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4557,8 +7082,13 @@ test "UAX29/0505-iter: HANGUL SYLLABLE GA / ZERO WIDTH NON-JOINER" {
 test "UAX29/0506-iter: HANGUL SYLLABLE GA / COMBINING DIAERESIS / ZERO WIDTH NON-JOINER" {
   // ÷ AC00 × 0308 × 200C ÷
   let input = "\u{AC00}\u{0308}\u{200C}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4566,8 +7096,13 @@ test "UAX29/0506-iter: HANGUL SYLLABLE GA / COMBINING DIAERESIS / ZERO WIDTH NON
 test "UAX29/0507-iter: HANGUL SYLLABLE GA / ZERO WIDTH JOINER" {
   // ÷ AC00 × 200D ÷
   let input = "\u{AC00}\u{200D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4575,8 +7110,13 @@ test "UAX29/0507-iter: HANGUL SYLLABLE GA / ZERO WIDTH JOINER" {
 test "UAX29/0508-iter: HANGUL SYLLABLE GA / COMBINING DIAERESIS / ZERO WIDTH JOINER" {
   // ÷ AC00 × 0308 × 200D ÷
   let input = "\u{AC00}\u{0308}\u{200D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4584,8 +7124,13 @@ test "UAX29/0508-iter: HANGUL SYLLABLE GA / COMBINING DIAERESIS / ZERO WIDTH JOI
 test "UAX29/0509-iter: HANGUL SYLLABLE GA / REGIONAL INDICATOR SYMBOL L..." {
   // ÷ AC00 ÷ 1F1E6 ÷
   let input = "\u{AC00}\u{1F1E6}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4593,8 +7138,13 @@ test "UAX29/0509-iter: HANGUL SYLLABLE GA / REGIONAL INDICATOR SYMBOL L..." {
 test "UAX29/0510-iter: HANGUL SYLLABLE GA / COMBINING DIAERESIS / REGIONAL INDICATOR SYMBOL L..." {
   // ÷ AC00 × 0308 ÷ 1F1E6 ÷
   let input = "\u{AC00}\u{0308}\u{1F1E6}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4602,8 +7152,13 @@ test "UAX29/0510-iter: HANGUL SYLLABLE GA / COMBINING DIAERESIS / REGIONAL INDIC
 test "UAX29/0511-iter: HANGUL SYLLABLE GA / ARABIC END OF AYAH" {
   // ÷ AC00 ÷ 06DD ÷
   let input = "\u{AC00}\u{06DD}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4611,8 +7166,13 @@ test "UAX29/0511-iter: HANGUL SYLLABLE GA / ARABIC END OF AYAH" {
 test "UAX29/0512-iter: HANGUL SYLLABLE GA / COMBINING DIAERESIS / ARABIC END OF AYAH" {
   // ÷ AC00 × 0308 ÷ 06DD ÷
   let input = "\u{AC00}\u{0308}\u{06DD}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4620,8 +7180,13 @@ test "UAX29/0512-iter: HANGUL SYLLABLE GA / COMBINING DIAERESIS / ARABIC END OF 
 test "UAX29/0513-iter: HANGUL SYLLABLE GA / DEVANAGARI SIGN VISARGA" {
   // ÷ AC00 × 0903 ÷
   let input = "\u{AC00}\u{0903}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4629,8 +7194,13 @@ test "UAX29/0513-iter: HANGUL SYLLABLE GA / DEVANAGARI SIGN VISARGA" {
 test "UAX29/0514-iter: HANGUL SYLLABLE GA / COMBINING DIAERESIS / DEVANAGARI SIGN VISARGA" {
   // ÷ AC00 × 0308 × 0903 ÷
   let input = "\u{AC00}\u{0308}\u{0903}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4638,8 +7208,13 @@ test "UAX29/0514-iter: HANGUL SYLLABLE GA / COMBINING DIAERESIS / DEVANAGARI SIG
 test "UAX29/0515-iter: HANGUL SYLLABLE GA / HANGUL CHOSEONG KIYEOK" {
   // ÷ AC00 ÷ 1100 ÷
   let input = "\u{AC00}\u{1100}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4647,8 +7222,13 @@ test "UAX29/0515-iter: HANGUL SYLLABLE GA / HANGUL CHOSEONG KIYEOK" {
 test "UAX29/0516-iter: HANGUL SYLLABLE GA / COMBINING DIAERESIS / HANGUL CHOSEONG KIYEOK" {
   // ÷ AC00 × 0308 ÷ 1100 ÷
   let input = "\u{AC00}\u{0308}\u{1100}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4656,8 +7236,13 @@ test "UAX29/0516-iter: HANGUL SYLLABLE GA / COMBINING DIAERESIS / HANGUL CHOSEON
 test "UAX29/0517-iter: HANGUL SYLLABLE GA / HANGUL JUNGSEONG FILLER" {
   // ÷ AC00 × 1160 ÷
   let input = "\u{AC00}\u{1160}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4665,8 +7250,13 @@ test "UAX29/0517-iter: HANGUL SYLLABLE GA / HANGUL JUNGSEONG FILLER" {
 test "UAX29/0518-iter: HANGUL SYLLABLE GA / COMBINING DIAERESIS / HANGUL JUNGSEONG FILLER" {
   // ÷ AC00 × 0308 ÷ 1160 ÷
   let input = "\u{AC00}\u{0308}\u{1160}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4674,8 +7264,13 @@ test "UAX29/0518-iter: HANGUL SYLLABLE GA / COMBINING DIAERESIS / HANGUL JUNGSEO
 test "UAX29/0519-iter: HANGUL SYLLABLE GA / HANGUL JONGSEONG KIYEOK" {
   // ÷ AC00 × 11A8 ÷
   let input = "\u{AC00}\u{11A8}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4683,8 +7278,13 @@ test "UAX29/0519-iter: HANGUL SYLLABLE GA / HANGUL JONGSEONG KIYEOK" {
 test "UAX29/0520-iter: HANGUL SYLLABLE GA / COMBINING DIAERESIS / HANGUL JONGSEONG KIYEOK" {
   // ÷ AC00 × 0308 ÷ 11A8 ÷
   let input = "\u{AC00}\u{0308}\u{11A8}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4692,8 +7292,13 @@ test "UAX29/0520-iter: HANGUL SYLLABLE GA / COMBINING DIAERESIS / HANGUL JONGSEO
 test "UAX29/0521-iter: HANGUL SYLLABLE GA / HANGUL SYLLABLE GA" {
   // ÷ AC00 ÷ AC00 ÷
   let input = "\u{AC00}\u{AC00}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4701,8 +7306,13 @@ test "UAX29/0521-iter: HANGUL SYLLABLE GA / HANGUL SYLLABLE GA" {
 test "UAX29/0522-iter: HANGUL SYLLABLE GA / COMBINING DIAERESIS / HANGUL SYLLABLE GA" {
   // ÷ AC00 × 0308 ÷ AC00 ÷
   let input = "\u{AC00}\u{0308}\u{AC00}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4710,8 +7320,13 @@ test "UAX29/0522-iter: HANGUL SYLLABLE GA / COMBINING DIAERESIS / HANGUL SYLLABL
 test "UAX29/0523-iter: HANGUL SYLLABLE GA / HANGUL SYLLABLE GAG" {
   // ÷ AC00 ÷ AC01 ÷
   let input = "\u{AC00}\u{AC01}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4719,8 +7334,13 @@ test "UAX29/0523-iter: HANGUL SYLLABLE GA / HANGUL SYLLABLE GAG" {
 test "UAX29/0524-iter: HANGUL SYLLABLE GA / COMBINING DIAERESIS / HANGUL SYLLABLE GAG" {
   // ÷ AC00 × 0308 ÷ AC01 ÷
   let input = "\u{AC00}\u{0308}\u{AC01}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4728,8 +7348,13 @@ test "UAX29/0524-iter: HANGUL SYLLABLE GA / COMBINING DIAERESIS / HANGUL SYLLABL
 test "UAX29/0525-iter: HANGUL SYLLABLE GA / DEVANAGARI LETTER KA" {
   // ÷ AC00 ÷ 0915 ÷
   let input = "\u{AC00}\u{0915}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4737,8 +7362,13 @@ test "UAX29/0525-iter: HANGUL SYLLABLE GA / DEVANAGARI LETTER KA" {
 test "UAX29/0526-iter: HANGUL SYLLABLE GA / COMBINING DIAERESIS / DEVANAGARI LETTER KA" {
   // ÷ AC00 × 0308 ÷ 0915 ÷
   let input = "\u{AC00}\u{0308}\u{0915}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4746,8 +7376,13 @@ test "UAX29/0526-iter: HANGUL SYLLABLE GA / COMBINING DIAERESIS / DEVANAGARI LET
 test "UAX29/0527-iter: HANGUL SYLLABLE GA / COPYRIGHT SIGN" {
   // ÷ AC00 ÷ 00A9 ÷
   let input = "\u{AC00}\u{00A9}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4755,8 +7390,13 @@ test "UAX29/0527-iter: HANGUL SYLLABLE GA / COPYRIGHT SIGN" {
 test "UAX29/0528-iter: HANGUL SYLLABLE GA / COMBINING DIAERESIS / COPYRIGHT SIGN" {
   // ÷ AC00 × 0308 ÷ 00A9 ÷
   let input = "\u{AC00}\u{0308}\u{00A9}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4764,8 +7404,13 @@ test "UAX29/0528-iter: HANGUL SYLLABLE GA / COMBINING DIAERESIS / COPYRIGHT SIGN
 test "UAX29/0529-iter: HANGUL SYLLABLE GA / SPACE" {
   // ÷ AC00 ÷ 0020 ÷
   let input = "\u{AC00}\u{0020}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4773,8 +7418,13 @@ test "UAX29/0529-iter: HANGUL SYLLABLE GA / SPACE" {
 test "UAX29/0530-iter: HANGUL SYLLABLE GA / COMBINING DIAERESIS / SPACE" {
   // ÷ AC00 × 0308 ÷ 0020 ÷
   let input = "\u{AC00}\u{0308}\u{0020}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4782,8 +7432,13 @@ test "UAX29/0530-iter: HANGUL SYLLABLE GA / COMBINING DIAERESIS / SPACE" {
 test "UAX29/0531-iter: HANGUL SYLLABLE GA / <reserved-0378>" {
   // ÷ AC00 ÷ 0378 ÷
   let input = "\u{AC00}\u{0378}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4791,8 +7446,13 @@ test "UAX29/0531-iter: HANGUL SYLLABLE GA / <reserved-0378>" {
 test "UAX29/0532-iter: HANGUL SYLLABLE GA / COMBINING DIAERESIS / <reserved-0378>" {
   // ÷ AC00 × 0308 ÷ 0378 ÷
   let input = "\u{AC00}\u{0308}\u{0378}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4800,8 +7460,13 @@ test "UAX29/0532-iter: HANGUL SYLLABLE GA / COMBINING DIAERESIS / <reserved-0378
 test "UAX29/0533-iter: HANGUL SYLLABLE GAG / <CARRIAGE RETURN" {
   // ÷ AC01 ÷ 000D ÷
   let input = "\u{AC01}\u{000D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4809,8 +7474,13 @@ test "UAX29/0533-iter: HANGUL SYLLABLE GAG / <CARRIAGE RETURN" {
 test "UAX29/0534-iter: HANGUL SYLLABLE GAG / COMBINING DIAERESIS / <CARRIAGE RETURN" {
   // ÷ AC01 × 0308 ÷ 000D ÷
   let input = "\u{AC01}\u{0308}\u{000D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4818,8 +7488,13 @@ test "UAX29/0534-iter: HANGUL SYLLABLE GAG / COMBINING DIAERESIS / <CARRIAGE RET
 test "UAX29/0535-iter: HANGUL SYLLABLE GAG / <LINE FEED" {
   // ÷ AC01 ÷ 000A ÷
   let input = "\u{AC01}\u{000A}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4827,8 +7502,13 @@ test "UAX29/0535-iter: HANGUL SYLLABLE GAG / <LINE FEED" {
 test "UAX29/0536-iter: HANGUL SYLLABLE GAG / COMBINING DIAERESIS / <LINE FEED" {
   // ÷ AC01 × 0308 ÷ 000A ÷
   let input = "\u{AC01}\u{0308}\u{000A}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4836,8 +7516,13 @@ test "UAX29/0536-iter: HANGUL SYLLABLE GAG / COMBINING DIAERESIS / <LINE FEED" {
 test "UAX29/0537-iter: HANGUL SYLLABLE GAG / <NULL>" {
   // ÷ AC01 ÷ 0000 ÷
   let input = "\u{AC01}\u{0000}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4845,8 +7530,13 @@ test "UAX29/0537-iter: HANGUL SYLLABLE GAG / <NULL>" {
 test "UAX29/0538-iter: HANGUL SYLLABLE GAG / COMBINING DIAERESIS / <NULL>" {
   // ÷ AC01 × 0308 ÷ 0000 ÷
   let input = "\u{AC01}\u{0308}\u{0000}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4854,8 +7544,13 @@ test "UAX29/0538-iter: HANGUL SYLLABLE GAG / COMBINING DIAERESIS / <NULL>" {
 test "UAX29/0539-iter: HANGUL SYLLABLE GAG / DEVANAGARI SIGN VIRAMA" {
   // ÷ AC01 × 094D ÷
   let input = "\u{AC01}\u{094D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4863,8 +7558,13 @@ test "UAX29/0539-iter: HANGUL SYLLABLE GAG / DEVANAGARI SIGN VIRAMA" {
 test "UAX29/0540-iter: HANGUL SYLLABLE GAG / COMBINING DIAERESIS / DEVANAGARI SIGN VIRAMA" {
   // ÷ AC01 × 0308 × 094D ÷
   let input = "\u{AC01}\u{0308}\u{094D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4872,8 +7572,13 @@ test "UAX29/0540-iter: HANGUL SYLLABLE GAG / COMBINING DIAERESIS / DEVANAGARI SI
 test "UAX29/0541-iter: HANGUL SYLLABLE GAG / COMBINING GRAVE ACCENT" {
   // ÷ AC01 × 0300 ÷
   let input = "\u{AC01}\u{0300}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4881,8 +7586,13 @@ test "UAX29/0541-iter: HANGUL SYLLABLE GAG / COMBINING GRAVE ACCENT" {
 test "UAX29/0542-iter: HANGUL SYLLABLE GAG / COMBINING DIAERESIS / COMBINING GRAVE ACCENT" {
   // ÷ AC01 × 0308 × 0300 ÷
   let input = "\u{AC01}\u{0308}\u{0300}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4890,8 +7600,13 @@ test "UAX29/0542-iter: HANGUL SYLLABLE GAG / COMBINING DIAERESIS / COMBINING GRA
 test "UAX29/0543-iter: HANGUL SYLLABLE GAG / ZERO WIDTH NON-JOINER" {
   // ÷ AC01 × 200C ÷
   let input = "\u{AC01}\u{200C}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4899,8 +7614,13 @@ test "UAX29/0543-iter: HANGUL SYLLABLE GAG / ZERO WIDTH NON-JOINER" {
 test "UAX29/0544-iter: HANGUL SYLLABLE GAG / COMBINING DIAERESIS / ZERO WIDTH NON-JOINER" {
   // ÷ AC01 × 0308 × 200C ÷
   let input = "\u{AC01}\u{0308}\u{200C}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4908,8 +7628,13 @@ test "UAX29/0544-iter: HANGUL SYLLABLE GAG / COMBINING DIAERESIS / ZERO WIDTH NO
 test "UAX29/0545-iter: HANGUL SYLLABLE GAG / ZERO WIDTH JOINER" {
   // ÷ AC01 × 200D ÷
   let input = "\u{AC01}\u{200D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4917,8 +7642,13 @@ test "UAX29/0545-iter: HANGUL SYLLABLE GAG / ZERO WIDTH JOINER" {
 test "UAX29/0546-iter: HANGUL SYLLABLE GAG / COMBINING DIAERESIS / ZERO WIDTH JOINER" {
   // ÷ AC01 × 0308 × 200D ÷
   let input = "\u{AC01}\u{0308}\u{200D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4926,8 +7656,13 @@ test "UAX29/0546-iter: HANGUL SYLLABLE GAG / COMBINING DIAERESIS / ZERO WIDTH JO
 test "UAX29/0547-iter: HANGUL SYLLABLE GAG / REGIONAL INDICATOR SYMBOL L..." {
   // ÷ AC01 ÷ 1F1E6 ÷
   let input = "\u{AC01}\u{1F1E6}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4935,8 +7670,13 @@ test "UAX29/0547-iter: HANGUL SYLLABLE GAG / REGIONAL INDICATOR SYMBOL L..." {
 test "UAX29/0548-iter: HANGUL SYLLABLE GAG / COMBINING DIAERESIS / REGIONAL INDICATOR SYMBOL L..." {
   // ÷ AC01 × 0308 ÷ 1F1E6 ÷
   let input = "\u{AC01}\u{0308}\u{1F1E6}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4944,8 +7684,13 @@ test "UAX29/0548-iter: HANGUL SYLLABLE GAG / COMBINING DIAERESIS / REGIONAL INDI
 test "UAX29/0549-iter: HANGUL SYLLABLE GAG / ARABIC END OF AYAH" {
   // ÷ AC01 ÷ 06DD ÷
   let input = "\u{AC01}\u{06DD}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4953,8 +7698,13 @@ test "UAX29/0549-iter: HANGUL SYLLABLE GAG / ARABIC END OF AYAH" {
 test "UAX29/0550-iter: HANGUL SYLLABLE GAG / COMBINING DIAERESIS / ARABIC END OF AYAH" {
   // ÷ AC01 × 0308 ÷ 06DD ÷
   let input = "\u{AC01}\u{0308}\u{06DD}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4962,8 +7712,13 @@ test "UAX29/0550-iter: HANGUL SYLLABLE GAG / COMBINING DIAERESIS / ARABIC END OF
 test "UAX29/0551-iter: HANGUL SYLLABLE GAG / DEVANAGARI SIGN VISARGA" {
   // ÷ AC01 × 0903 ÷
   let input = "\u{AC01}\u{0903}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4971,8 +7726,13 @@ test "UAX29/0551-iter: HANGUL SYLLABLE GAG / DEVANAGARI SIGN VISARGA" {
 test "UAX29/0552-iter: HANGUL SYLLABLE GAG / COMBINING DIAERESIS / DEVANAGARI SIGN VISARGA" {
   // ÷ AC01 × 0308 × 0903 ÷
   let input = "\u{AC01}\u{0308}\u{0903}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4980,8 +7740,13 @@ test "UAX29/0552-iter: HANGUL SYLLABLE GAG / COMBINING DIAERESIS / DEVANAGARI SI
 test "UAX29/0553-iter: HANGUL SYLLABLE GAG / HANGUL CHOSEONG KIYEOK" {
   // ÷ AC01 ÷ 1100 ÷
   let input = "\u{AC01}\u{1100}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4989,8 +7754,13 @@ test "UAX29/0553-iter: HANGUL SYLLABLE GAG / HANGUL CHOSEONG KIYEOK" {
 test "UAX29/0554-iter: HANGUL SYLLABLE GAG / COMBINING DIAERESIS / HANGUL CHOSEONG KIYEOK" {
   // ÷ AC01 × 0308 ÷ 1100 ÷
   let input = "\u{AC01}\u{0308}\u{1100}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -4998,8 +7768,13 @@ test "UAX29/0554-iter: HANGUL SYLLABLE GAG / COMBINING DIAERESIS / HANGUL CHOSEO
 test "UAX29/0555-iter: HANGUL SYLLABLE GAG / HANGUL JUNGSEONG FILLER" {
   // ÷ AC01 ÷ 1160 ÷
   let input = "\u{AC01}\u{1160}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5007,8 +7782,13 @@ test "UAX29/0555-iter: HANGUL SYLLABLE GAG / HANGUL JUNGSEONG FILLER" {
 test "UAX29/0556-iter: HANGUL SYLLABLE GAG / COMBINING DIAERESIS / HANGUL JUNGSEONG FILLER" {
   // ÷ AC01 × 0308 ÷ 1160 ÷
   let input = "\u{AC01}\u{0308}\u{1160}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5016,8 +7796,13 @@ test "UAX29/0556-iter: HANGUL SYLLABLE GAG / COMBINING DIAERESIS / HANGUL JUNGSE
 test "UAX29/0557-iter: HANGUL SYLLABLE GAG / HANGUL JONGSEONG KIYEOK" {
   // ÷ AC01 × 11A8 ÷
   let input = "\u{AC01}\u{11A8}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5025,8 +7810,13 @@ test "UAX29/0557-iter: HANGUL SYLLABLE GAG / HANGUL JONGSEONG KIYEOK" {
 test "UAX29/0558-iter: HANGUL SYLLABLE GAG / COMBINING DIAERESIS / HANGUL JONGSEONG KIYEOK" {
   // ÷ AC01 × 0308 ÷ 11A8 ÷
   let input = "\u{AC01}\u{0308}\u{11A8}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5034,8 +7824,13 @@ test "UAX29/0558-iter: HANGUL SYLLABLE GAG / COMBINING DIAERESIS / HANGUL JONGSE
 test "UAX29/0559-iter: HANGUL SYLLABLE GAG / HANGUL SYLLABLE GA" {
   // ÷ AC01 ÷ AC00 ÷
   let input = "\u{AC01}\u{AC00}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5043,8 +7838,13 @@ test "UAX29/0559-iter: HANGUL SYLLABLE GAG / HANGUL SYLLABLE GA" {
 test "UAX29/0560-iter: HANGUL SYLLABLE GAG / COMBINING DIAERESIS / HANGUL SYLLABLE GA" {
   // ÷ AC01 × 0308 ÷ AC00 ÷
   let input = "\u{AC01}\u{0308}\u{AC00}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5052,8 +7852,13 @@ test "UAX29/0560-iter: HANGUL SYLLABLE GAG / COMBINING DIAERESIS / HANGUL SYLLAB
 test "UAX29/0561-iter: HANGUL SYLLABLE GAG / HANGUL SYLLABLE GAG" {
   // ÷ AC01 ÷ AC01 ÷
   let input = "\u{AC01}\u{AC01}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5061,8 +7866,13 @@ test "UAX29/0561-iter: HANGUL SYLLABLE GAG / HANGUL SYLLABLE GAG" {
 test "UAX29/0562-iter: HANGUL SYLLABLE GAG / COMBINING DIAERESIS / HANGUL SYLLABLE GAG" {
   // ÷ AC01 × 0308 ÷ AC01 ÷
   let input = "\u{AC01}\u{0308}\u{AC01}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5070,8 +7880,13 @@ test "UAX29/0562-iter: HANGUL SYLLABLE GAG / COMBINING DIAERESIS / HANGUL SYLLAB
 test "UAX29/0563-iter: HANGUL SYLLABLE GAG / DEVANAGARI LETTER KA" {
   // ÷ AC01 ÷ 0915 ÷
   let input = "\u{AC01}\u{0915}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5079,8 +7894,13 @@ test "UAX29/0563-iter: HANGUL SYLLABLE GAG / DEVANAGARI LETTER KA" {
 test "UAX29/0564-iter: HANGUL SYLLABLE GAG / COMBINING DIAERESIS / DEVANAGARI LETTER KA" {
   // ÷ AC01 × 0308 ÷ 0915 ÷
   let input = "\u{AC01}\u{0308}\u{0915}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5088,8 +7908,13 @@ test "UAX29/0564-iter: HANGUL SYLLABLE GAG / COMBINING DIAERESIS / DEVANAGARI LE
 test "UAX29/0565-iter: HANGUL SYLLABLE GAG / COPYRIGHT SIGN" {
   // ÷ AC01 ÷ 00A9 ÷
   let input = "\u{AC01}\u{00A9}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5097,8 +7922,13 @@ test "UAX29/0565-iter: HANGUL SYLLABLE GAG / COPYRIGHT SIGN" {
 test "UAX29/0566-iter: HANGUL SYLLABLE GAG / COMBINING DIAERESIS / COPYRIGHT SIGN" {
   // ÷ AC01 × 0308 ÷ 00A9 ÷
   let input = "\u{AC01}\u{0308}\u{00A9}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5106,8 +7936,13 @@ test "UAX29/0566-iter: HANGUL SYLLABLE GAG / COMBINING DIAERESIS / COPYRIGHT SIG
 test "UAX29/0567-iter: HANGUL SYLLABLE GAG / SPACE" {
   // ÷ AC01 ÷ 0020 ÷
   let input = "\u{AC01}\u{0020}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5115,8 +7950,13 @@ test "UAX29/0567-iter: HANGUL SYLLABLE GAG / SPACE" {
 test "UAX29/0568-iter: HANGUL SYLLABLE GAG / COMBINING DIAERESIS / SPACE" {
   // ÷ AC01 × 0308 ÷ 0020 ÷
   let input = "\u{AC01}\u{0308}\u{0020}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5124,8 +7964,13 @@ test "UAX29/0568-iter: HANGUL SYLLABLE GAG / COMBINING DIAERESIS / SPACE" {
 test "UAX29/0569-iter: HANGUL SYLLABLE GAG / <reserved-0378>" {
   // ÷ AC01 ÷ 0378 ÷
   let input = "\u{AC01}\u{0378}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5133,8 +7978,13 @@ test "UAX29/0569-iter: HANGUL SYLLABLE GAG / <reserved-0378>" {
 test "UAX29/0570-iter: HANGUL SYLLABLE GAG / COMBINING DIAERESIS / <reserved-0378>" {
   // ÷ AC01 × 0308 ÷ 0378 ÷
   let input = "\u{AC01}\u{0308}\u{0378}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5142,8 +7992,13 @@ test "UAX29/0570-iter: HANGUL SYLLABLE GAG / COMBINING DIAERESIS / <reserved-037
 test "UAX29/0571-iter: DEVANAGARI LETTER KA / <CARRIAGE RETURN" {
   // ÷ 0915 ÷ 000D ÷
   let input = "\u{0915}\u{000D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5151,8 +8006,13 @@ test "UAX29/0571-iter: DEVANAGARI LETTER KA / <CARRIAGE RETURN" {
 test "UAX29/0572-iter: DEVANAGARI LETTER KA / COMBINING DIAERESIS / <CARRIAGE RETURN" {
   // ÷ 0915 × 0308 ÷ 000D ÷
   let input = "\u{0915}\u{0308}\u{000D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5160,8 +8020,13 @@ test "UAX29/0572-iter: DEVANAGARI LETTER KA / COMBINING DIAERESIS / <CARRIAGE RE
 test "UAX29/0573-iter: DEVANAGARI LETTER KA / <LINE FEED" {
   // ÷ 0915 ÷ 000A ÷
   let input = "\u{0915}\u{000A}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5169,8 +8034,13 @@ test "UAX29/0573-iter: DEVANAGARI LETTER KA / <LINE FEED" {
 test "UAX29/0574-iter: DEVANAGARI LETTER KA / COMBINING DIAERESIS / <LINE FEED" {
   // ÷ 0915 × 0308 ÷ 000A ÷
   let input = "\u{0915}\u{0308}\u{000A}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5178,8 +8048,13 @@ test "UAX29/0574-iter: DEVANAGARI LETTER KA / COMBINING DIAERESIS / <LINE FEED" 
 test "UAX29/0575-iter: DEVANAGARI LETTER KA / <NULL>" {
   // ÷ 0915 ÷ 0000 ÷
   let input = "\u{0915}\u{0000}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5187,8 +8062,13 @@ test "UAX29/0575-iter: DEVANAGARI LETTER KA / <NULL>" {
 test "UAX29/0576-iter: DEVANAGARI LETTER KA / COMBINING DIAERESIS / <NULL>" {
   // ÷ 0915 × 0308 ÷ 0000 ÷
   let input = "\u{0915}\u{0308}\u{0000}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5196,8 +8076,13 @@ test "UAX29/0576-iter: DEVANAGARI LETTER KA / COMBINING DIAERESIS / <NULL>" {
 test "UAX29/0577-iter: DEVANAGARI LETTER KA / DEVANAGARI SIGN VIRAMA" {
   // ÷ 0915 × 094D ÷
   let input = "\u{0915}\u{094D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5205,8 +8090,13 @@ test "UAX29/0577-iter: DEVANAGARI LETTER KA / DEVANAGARI SIGN VIRAMA" {
 test "UAX29/0578-iter: DEVANAGARI LETTER KA / COMBINING DIAERESIS / DEVANAGARI SIGN VIRAMA" {
   // ÷ 0915 × 0308 × 094D ÷
   let input = "\u{0915}\u{0308}\u{094D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5214,8 +8104,13 @@ test "UAX29/0578-iter: DEVANAGARI LETTER KA / COMBINING DIAERESIS / DEVANAGARI S
 test "UAX29/0579-iter: DEVANAGARI LETTER KA / COMBINING GRAVE ACCENT" {
   // ÷ 0915 × 0300 ÷
   let input = "\u{0915}\u{0300}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5223,8 +8118,13 @@ test "UAX29/0579-iter: DEVANAGARI LETTER KA / COMBINING GRAVE ACCENT" {
 test "UAX29/0580-iter: DEVANAGARI LETTER KA / COMBINING DIAERESIS / COMBINING GRAVE ACCENT" {
   // ÷ 0915 × 0308 × 0300 ÷
   let input = "\u{0915}\u{0308}\u{0300}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5232,8 +8132,13 @@ test "UAX29/0580-iter: DEVANAGARI LETTER KA / COMBINING DIAERESIS / COMBINING GR
 test "UAX29/0581-iter: DEVANAGARI LETTER KA / ZERO WIDTH NON-JOINER" {
   // ÷ 0915 × 200C ÷
   let input = "\u{0915}\u{200C}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5241,8 +8146,13 @@ test "UAX29/0581-iter: DEVANAGARI LETTER KA / ZERO WIDTH NON-JOINER" {
 test "UAX29/0582-iter: DEVANAGARI LETTER KA / COMBINING DIAERESIS / ZERO WIDTH NON-JOINER" {
   // ÷ 0915 × 0308 × 200C ÷
   let input = "\u{0915}\u{0308}\u{200C}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5250,8 +8160,13 @@ test "UAX29/0582-iter: DEVANAGARI LETTER KA / COMBINING DIAERESIS / ZERO WIDTH N
 test "UAX29/0583-iter: DEVANAGARI LETTER KA / ZERO WIDTH JOINER" {
   // ÷ 0915 × 200D ÷
   let input = "\u{0915}\u{200D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5259,8 +8174,13 @@ test "UAX29/0583-iter: DEVANAGARI LETTER KA / ZERO WIDTH JOINER" {
 test "UAX29/0584-iter: DEVANAGARI LETTER KA / COMBINING DIAERESIS / ZERO WIDTH JOINER" {
   // ÷ 0915 × 0308 × 200D ÷
   let input = "\u{0915}\u{0308}\u{200D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5268,8 +8188,13 @@ test "UAX29/0584-iter: DEVANAGARI LETTER KA / COMBINING DIAERESIS / ZERO WIDTH J
 test "UAX29/0585-iter: DEVANAGARI LETTER KA / REGIONAL INDICATOR SYMBOL L..." {
   // ÷ 0915 ÷ 1F1E6 ÷
   let input = "\u{0915}\u{1F1E6}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5277,8 +8202,13 @@ test "UAX29/0585-iter: DEVANAGARI LETTER KA / REGIONAL INDICATOR SYMBOL L..." {
 test "UAX29/0586-iter: DEVANAGARI LETTER KA / COMBINING DIAERESIS / REGIONAL INDICATOR SYMBOL L..." {
   // ÷ 0915 × 0308 ÷ 1F1E6 ÷
   let input = "\u{0915}\u{0308}\u{1F1E6}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5286,8 +8216,13 @@ test "UAX29/0586-iter: DEVANAGARI LETTER KA / COMBINING DIAERESIS / REGIONAL IND
 test "UAX29/0587-iter: DEVANAGARI LETTER KA / ARABIC END OF AYAH" {
   // ÷ 0915 ÷ 06DD ÷
   let input = "\u{0915}\u{06DD}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5295,8 +8230,13 @@ test "UAX29/0587-iter: DEVANAGARI LETTER KA / ARABIC END OF AYAH" {
 test "UAX29/0588-iter: DEVANAGARI LETTER KA / COMBINING DIAERESIS / ARABIC END OF AYAH" {
   // ÷ 0915 × 0308 ÷ 06DD ÷
   let input = "\u{0915}\u{0308}\u{06DD}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5304,8 +8244,13 @@ test "UAX29/0588-iter: DEVANAGARI LETTER KA / COMBINING DIAERESIS / ARABIC END O
 test "UAX29/0589-iter: DEVANAGARI LETTER KA / DEVANAGARI SIGN VISARGA" {
   // ÷ 0915 × 0903 ÷
   let input = "\u{0915}\u{0903}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5313,8 +8258,13 @@ test "UAX29/0589-iter: DEVANAGARI LETTER KA / DEVANAGARI SIGN VISARGA" {
 test "UAX29/0590-iter: DEVANAGARI LETTER KA / COMBINING DIAERESIS / DEVANAGARI SIGN VISARGA" {
   // ÷ 0915 × 0308 × 0903 ÷
   let input = "\u{0915}\u{0308}\u{0903}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5322,8 +8272,13 @@ test "UAX29/0590-iter: DEVANAGARI LETTER KA / COMBINING DIAERESIS / DEVANAGARI S
 test "UAX29/0591-iter: DEVANAGARI LETTER KA / HANGUL CHOSEONG KIYEOK" {
   // ÷ 0915 ÷ 1100 ÷
   let input = "\u{0915}\u{1100}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5331,8 +8286,13 @@ test "UAX29/0591-iter: DEVANAGARI LETTER KA / HANGUL CHOSEONG KIYEOK" {
 test "UAX29/0592-iter: DEVANAGARI LETTER KA / COMBINING DIAERESIS / HANGUL CHOSEONG KIYEOK" {
   // ÷ 0915 × 0308 ÷ 1100 ÷
   let input = "\u{0915}\u{0308}\u{1100}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5340,8 +8300,13 @@ test "UAX29/0592-iter: DEVANAGARI LETTER KA / COMBINING DIAERESIS / HANGUL CHOSE
 test "UAX29/0593-iter: DEVANAGARI LETTER KA / HANGUL JUNGSEONG FILLER" {
   // ÷ 0915 ÷ 1160 ÷
   let input = "\u{0915}\u{1160}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5349,8 +8314,13 @@ test "UAX29/0593-iter: DEVANAGARI LETTER KA / HANGUL JUNGSEONG FILLER" {
 test "UAX29/0594-iter: DEVANAGARI LETTER KA / COMBINING DIAERESIS / HANGUL JUNGSEONG FILLER" {
   // ÷ 0915 × 0308 ÷ 1160 ÷
   let input = "\u{0915}\u{0308}\u{1160}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5358,8 +8328,13 @@ test "UAX29/0594-iter: DEVANAGARI LETTER KA / COMBINING DIAERESIS / HANGUL JUNGS
 test "UAX29/0595-iter: DEVANAGARI LETTER KA / HANGUL JONGSEONG KIYEOK" {
   // ÷ 0915 ÷ 11A8 ÷
   let input = "\u{0915}\u{11A8}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5367,8 +8342,13 @@ test "UAX29/0595-iter: DEVANAGARI LETTER KA / HANGUL JONGSEONG KIYEOK" {
 test "UAX29/0596-iter: DEVANAGARI LETTER KA / COMBINING DIAERESIS / HANGUL JONGSEONG KIYEOK" {
   // ÷ 0915 × 0308 ÷ 11A8 ÷
   let input = "\u{0915}\u{0308}\u{11A8}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5376,8 +8356,13 @@ test "UAX29/0596-iter: DEVANAGARI LETTER KA / COMBINING DIAERESIS / HANGUL JONGS
 test "UAX29/0597-iter: DEVANAGARI LETTER KA / HANGUL SYLLABLE GA" {
   // ÷ 0915 ÷ AC00 ÷
   let input = "\u{0915}\u{AC00}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5385,8 +8370,13 @@ test "UAX29/0597-iter: DEVANAGARI LETTER KA / HANGUL SYLLABLE GA" {
 test "UAX29/0598-iter: DEVANAGARI LETTER KA / COMBINING DIAERESIS / HANGUL SYLLABLE GA" {
   // ÷ 0915 × 0308 ÷ AC00 ÷
   let input = "\u{0915}\u{0308}\u{AC00}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5394,8 +8384,13 @@ test "UAX29/0598-iter: DEVANAGARI LETTER KA / COMBINING DIAERESIS / HANGUL SYLLA
 test "UAX29/0599-iter: DEVANAGARI LETTER KA / HANGUL SYLLABLE GAG" {
   // ÷ 0915 ÷ AC01 ÷
   let input = "\u{0915}\u{AC01}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5403,8 +8398,13 @@ test "UAX29/0599-iter: DEVANAGARI LETTER KA / HANGUL SYLLABLE GAG" {
 test "UAX29/0600-iter: DEVANAGARI LETTER KA / COMBINING DIAERESIS / HANGUL SYLLABLE GAG" {
   // ÷ 0915 × 0308 ÷ AC01 ÷
   let input = "\u{0915}\u{0308}\u{AC01}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5412,8 +8412,13 @@ test "UAX29/0600-iter: DEVANAGARI LETTER KA / COMBINING DIAERESIS / HANGUL SYLLA
 test "UAX29/0601-iter: DEVANAGARI LETTER KA / DEVANAGARI LETTER KA" {
   // ÷ 0915 ÷ 0915 ÷
   let input = "\u{0915}\u{0915}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5421,8 +8426,13 @@ test "UAX29/0601-iter: DEVANAGARI LETTER KA / DEVANAGARI LETTER KA" {
 test "UAX29/0602-iter: DEVANAGARI LETTER KA / COMBINING DIAERESIS / DEVANAGARI LETTER KA" {
   // ÷ 0915 × 0308 ÷ 0915 ÷
   let input = "\u{0915}\u{0308}\u{0915}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5430,8 +8440,13 @@ test "UAX29/0602-iter: DEVANAGARI LETTER KA / COMBINING DIAERESIS / DEVANAGARI L
 test "UAX29/0603-iter: DEVANAGARI LETTER KA / COPYRIGHT SIGN" {
   // ÷ 0915 ÷ 00A9 ÷
   let input = "\u{0915}\u{00A9}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5439,8 +8454,13 @@ test "UAX29/0603-iter: DEVANAGARI LETTER KA / COPYRIGHT SIGN" {
 test "UAX29/0604-iter: DEVANAGARI LETTER KA / COMBINING DIAERESIS / COPYRIGHT SIGN" {
   // ÷ 0915 × 0308 ÷ 00A9 ÷
   let input = "\u{0915}\u{0308}\u{00A9}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5448,8 +8468,13 @@ test "UAX29/0604-iter: DEVANAGARI LETTER KA / COMBINING DIAERESIS / COPYRIGHT SI
 test "UAX29/0605-iter: DEVANAGARI LETTER KA / SPACE" {
   // ÷ 0915 ÷ 0020 ÷
   let input = "\u{0915}\u{0020}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5457,8 +8482,13 @@ test "UAX29/0605-iter: DEVANAGARI LETTER KA / SPACE" {
 test "UAX29/0606-iter: DEVANAGARI LETTER KA / COMBINING DIAERESIS / SPACE" {
   // ÷ 0915 × 0308 ÷ 0020 ÷
   let input = "\u{0915}\u{0308}\u{0020}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5466,8 +8496,13 @@ test "UAX29/0606-iter: DEVANAGARI LETTER KA / COMBINING DIAERESIS / SPACE" {
 test "UAX29/0607-iter: DEVANAGARI LETTER KA / <reserved-0378>" {
   // ÷ 0915 ÷ 0378 ÷
   let input = "\u{0915}\u{0378}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5475,8 +8510,13 @@ test "UAX29/0607-iter: DEVANAGARI LETTER KA / <reserved-0378>" {
 test "UAX29/0608-iter: DEVANAGARI LETTER KA / COMBINING DIAERESIS / <reserved-0378>" {
   // ÷ 0915 × 0308 ÷ 0378 ÷
   let input = "\u{0915}\u{0308}\u{0378}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5484,8 +8524,13 @@ test "UAX29/0608-iter: DEVANAGARI LETTER KA / COMBINING DIAERESIS / <reserved-03
 test "UAX29/0609-iter: COPYRIGHT SIGN / <CARRIAGE RETURN" {
   // ÷ 00A9 ÷ 000D ÷
   let input = "\u{00A9}\u{000D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5493,8 +8538,13 @@ test "UAX29/0609-iter: COPYRIGHT SIGN / <CARRIAGE RETURN" {
 test "UAX29/0610-iter: COPYRIGHT SIGN / COMBINING DIAERESIS / <CARRIAGE RETURN" {
   // ÷ 00A9 × 0308 ÷ 000D ÷
   let input = "\u{00A9}\u{0308}\u{000D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5502,8 +8552,13 @@ test "UAX29/0610-iter: COPYRIGHT SIGN / COMBINING DIAERESIS / <CARRIAGE RETURN" 
 test "UAX29/0611-iter: COPYRIGHT SIGN / <LINE FEED" {
   // ÷ 00A9 ÷ 000A ÷
   let input = "\u{00A9}\u{000A}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5511,8 +8566,13 @@ test "UAX29/0611-iter: COPYRIGHT SIGN / <LINE FEED" {
 test "UAX29/0612-iter: COPYRIGHT SIGN / COMBINING DIAERESIS / <LINE FEED" {
   // ÷ 00A9 × 0308 ÷ 000A ÷
   let input = "\u{00A9}\u{0308}\u{000A}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5520,8 +8580,13 @@ test "UAX29/0612-iter: COPYRIGHT SIGN / COMBINING DIAERESIS / <LINE FEED" {
 test "UAX29/0613-iter: COPYRIGHT SIGN / <NULL>" {
   // ÷ 00A9 ÷ 0000 ÷
   let input = "\u{00A9}\u{0000}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5529,8 +8594,13 @@ test "UAX29/0613-iter: COPYRIGHT SIGN / <NULL>" {
 test "UAX29/0614-iter: COPYRIGHT SIGN / COMBINING DIAERESIS / <NULL>" {
   // ÷ 00A9 × 0308 ÷ 0000 ÷
   let input = "\u{00A9}\u{0308}\u{0000}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5538,8 +8608,13 @@ test "UAX29/0614-iter: COPYRIGHT SIGN / COMBINING DIAERESIS / <NULL>" {
 test "UAX29/0615-iter: COPYRIGHT SIGN / DEVANAGARI SIGN VIRAMA" {
   // ÷ 00A9 × 094D ÷
   let input = "\u{00A9}\u{094D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5547,8 +8622,13 @@ test "UAX29/0615-iter: COPYRIGHT SIGN / DEVANAGARI SIGN VIRAMA" {
 test "UAX29/0616-iter: COPYRIGHT SIGN / COMBINING DIAERESIS / DEVANAGARI SIGN VIRAMA" {
   // ÷ 00A9 × 0308 × 094D ÷
   let input = "\u{00A9}\u{0308}\u{094D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5556,8 +8636,13 @@ test "UAX29/0616-iter: COPYRIGHT SIGN / COMBINING DIAERESIS / DEVANAGARI SIGN VI
 test "UAX29/0617-iter: COPYRIGHT SIGN / COMBINING GRAVE ACCENT" {
   // ÷ 00A9 × 0300 ÷
   let input = "\u{00A9}\u{0300}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5565,8 +8650,13 @@ test "UAX29/0617-iter: COPYRIGHT SIGN / COMBINING GRAVE ACCENT" {
 test "UAX29/0618-iter: COPYRIGHT SIGN / COMBINING DIAERESIS / COMBINING GRAVE ACCENT" {
   // ÷ 00A9 × 0308 × 0300 ÷
   let input = "\u{00A9}\u{0308}\u{0300}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5574,8 +8664,13 @@ test "UAX29/0618-iter: COPYRIGHT SIGN / COMBINING DIAERESIS / COMBINING GRAVE AC
 test "UAX29/0619-iter: COPYRIGHT SIGN / ZERO WIDTH NON-JOINER" {
   // ÷ 00A9 × 200C ÷
   let input = "\u{00A9}\u{200C}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5583,8 +8678,13 @@ test "UAX29/0619-iter: COPYRIGHT SIGN / ZERO WIDTH NON-JOINER" {
 test "UAX29/0620-iter: COPYRIGHT SIGN / COMBINING DIAERESIS / ZERO WIDTH NON-JOINER" {
   // ÷ 00A9 × 0308 × 200C ÷
   let input = "\u{00A9}\u{0308}\u{200C}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5592,8 +8692,13 @@ test "UAX29/0620-iter: COPYRIGHT SIGN / COMBINING DIAERESIS / ZERO WIDTH NON-JOI
 test "UAX29/0621-iter: COPYRIGHT SIGN / ZERO WIDTH JOINER" {
   // ÷ 00A9 × 200D ÷
   let input = "\u{00A9}\u{200D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5601,8 +8706,13 @@ test "UAX29/0621-iter: COPYRIGHT SIGN / ZERO WIDTH JOINER" {
 test "UAX29/0622-iter: COPYRIGHT SIGN / COMBINING DIAERESIS / ZERO WIDTH JOINER" {
   // ÷ 00A9 × 0308 × 200D ÷
   let input = "\u{00A9}\u{0308}\u{200D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5610,8 +8720,13 @@ test "UAX29/0622-iter: COPYRIGHT SIGN / COMBINING DIAERESIS / ZERO WIDTH JOINER"
 test "UAX29/0623-iter: COPYRIGHT SIGN / REGIONAL INDICATOR SYMBOL L..." {
   // ÷ 00A9 ÷ 1F1E6 ÷
   let input = "\u{00A9}\u{1F1E6}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5619,8 +8734,13 @@ test "UAX29/0623-iter: COPYRIGHT SIGN / REGIONAL INDICATOR SYMBOL L..." {
 test "UAX29/0624-iter: COPYRIGHT SIGN / COMBINING DIAERESIS / REGIONAL INDICATOR SYMBOL L..." {
   // ÷ 00A9 × 0308 ÷ 1F1E6 ÷
   let input = "\u{00A9}\u{0308}\u{1F1E6}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5628,8 +8748,13 @@ test "UAX29/0624-iter: COPYRIGHT SIGN / COMBINING DIAERESIS / REGIONAL INDICATOR
 test "UAX29/0625-iter: COPYRIGHT SIGN / ARABIC END OF AYAH" {
   // ÷ 00A9 ÷ 06DD ÷
   let input = "\u{00A9}\u{06DD}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5637,8 +8762,13 @@ test "UAX29/0625-iter: COPYRIGHT SIGN / ARABIC END OF AYAH" {
 test "UAX29/0626-iter: COPYRIGHT SIGN / COMBINING DIAERESIS / ARABIC END OF AYAH" {
   // ÷ 00A9 × 0308 ÷ 06DD ÷
   let input = "\u{00A9}\u{0308}\u{06DD}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5646,8 +8776,13 @@ test "UAX29/0626-iter: COPYRIGHT SIGN / COMBINING DIAERESIS / ARABIC END OF AYAH
 test "UAX29/0627-iter: COPYRIGHT SIGN / DEVANAGARI SIGN VISARGA" {
   // ÷ 00A9 × 0903 ÷
   let input = "\u{00A9}\u{0903}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5655,8 +8790,13 @@ test "UAX29/0627-iter: COPYRIGHT SIGN / DEVANAGARI SIGN VISARGA" {
 test "UAX29/0628-iter: COPYRIGHT SIGN / COMBINING DIAERESIS / DEVANAGARI SIGN VISARGA" {
   // ÷ 00A9 × 0308 × 0903 ÷
   let input = "\u{00A9}\u{0308}\u{0903}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5664,8 +8804,13 @@ test "UAX29/0628-iter: COPYRIGHT SIGN / COMBINING DIAERESIS / DEVANAGARI SIGN VI
 test "UAX29/0629-iter: COPYRIGHT SIGN / HANGUL CHOSEONG KIYEOK" {
   // ÷ 00A9 ÷ 1100 ÷
   let input = "\u{00A9}\u{1100}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5673,8 +8818,13 @@ test "UAX29/0629-iter: COPYRIGHT SIGN / HANGUL CHOSEONG KIYEOK" {
 test "UAX29/0630-iter: COPYRIGHT SIGN / COMBINING DIAERESIS / HANGUL CHOSEONG KIYEOK" {
   // ÷ 00A9 × 0308 ÷ 1100 ÷
   let input = "\u{00A9}\u{0308}\u{1100}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5682,8 +8832,13 @@ test "UAX29/0630-iter: COPYRIGHT SIGN / COMBINING DIAERESIS / HANGUL CHOSEONG KI
 test "UAX29/0631-iter: COPYRIGHT SIGN / HANGUL JUNGSEONG FILLER" {
   // ÷ 00A9 ÷ 1160 ÷
   let input = "\u{00A9}\u{1160}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5691,8 +8846,13 @@ test "UAX29/0631-iter: COPYRIGHT SIGN / HANGUL JUNGSEONG FILLER" {
 test "UAX29/0632-iter: COPYRIGHT SIGN / COMBINING DIAERESIS / HANGUL JUNGSEONG FILLER" {
   // ÷ 00A9 × 0308 ÷ 1160 ÷
   let input = "\u{00A9}\u{0308}\u{1160}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5700,8 +8860,13 @@ test "UAX29/0632-iter: COPYRIGHT SIGN / COMBINING DIAERESIS / HANGUL JUNGSEONG F
 test "UAX29/0633-iter: COPYRIGHT SIGN / HANGUL JONGSEONG KIYEOK" {
   // ÷ 00A9 ÷ 11A8 ÷
   let input = "\u{00A9}\u{11A8}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5709,8 +8874,13 @@ test "UAX29/0633-iter: COPYRIGHT SIGN / HANGUL JONGSEONG KIYEOK" {
 test "UAX29/0634-iter: COPYRIGHT SIGN / COMBINING DIAERESIS / HANGUL JONGSEONG KIYEOK" {
   // ÷ 00A9 × 0308 ÷ 11A8 ÷
   let input = "\u{00A9}\u{0308}\u{11A8}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5718,8 +8888,13 @@ test "UAX29/0634-iter: COPYRIGHT SIGN / COMBINING DIAERESIS / HANGUL JONGSEONG K
 test "UAX29/0635-iter: COPYRIGHT SIGN / HANGUL SYLLABLE GA" {
   // ÷ 00A9 ÷ AC00 ÷
   let input = "\u{00A9}\u{AC00}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5727,8 +8902,13 @@ test "UAX29/0635-iter: COPYRIGHT SIGN / HANGUL SYLLABLE GA" {
 test "UAX29/0636-iter: COPYRIGHT SIGN / COMBINING DIAERESIS / HANGUL SYLLABLE GA" {
   // ÷ 00A9 × 0308 ÷ AC00 ÷
   let input = "\u{00A9}\u{0308}\u{AC00}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5736,8 +8916,13 @@ test "UAX29/0636-iter: COPYRIGHT SIGN / COMBINING DIAERESIS / HANGUL SYLLABLE GA
 test "UAX29/0637-iter: COPYRIGHT SIGN / HANGUL SYLLABLE GAG" {
   // ÷ 00A9 ÷ AC01 ÷
   let input = "\u{00A9}\u{AC01}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5745,8 +8930,13 @@ test "UAX29/0637-iter: COPYRIGHT SIGN / HANGUL SYLLABLE GAG" {
 test "UAX29/0638-iter: COPYRIGHT SIGN / COMBINING DIAERESIS / HANGUL SYLLABLE GAG" {
   // ÷ 00A9 × 0308 ÷ AC01 ÷
   let input = "\u{00A9}\u{0308}\u{AC01}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5754,8 +8944,13 @@ test "UAX29/0638-iter: COPYRIGHT SIGN / COMBINING DIAERESIS / HANGUL SYLLABLE GA
 test "UAX29/0639-iter: COPYRIGHT SIGN / DEVANAGARI LETTER KA" {
   // ÷ 00A9 ÷ 0915 ÷
   let input = "\u{00A9}\u{0915}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5763,8 +8958,13 @@ test "UAX29/0639-iter: COPYRIGHT SIGN / DEVANAGARI LETTER KA" {
 test "UAX29/0640-iter: COPYRIGHT SIGN / COMBINING DIAERESIS / DEVANAGARI LETTER KA" {
   // ÷ 00A9 × 0308 ÷ 0915 ÷
   let input = "\u{00A9}\u{0308}\u{0915}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5772,8 +8972,13 @@ test "UAX29/0640-iter: COPYRIGHT SIGN / COMBINING DIAERESIS / DEVANAGARI LETTER 
 test "UAX29/0641-iter: COPYRIGHT SIGN / COPYRIGHT SIGN" {
   // ÷ 00A9 ÷ 00A9 ÷
   let input = "\u{00A9}\u{00A9}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5781,8 +8986,13 @@ test "UAX29/0641-iter: COPYRIGHT SIGN / COPYRIGHT SIGN" {
 test "UAX29/0642-iter: COPYRIGHT SIGN / COMBINING DIAERESIS / COPYRIGHT SIGN" {
   // ÷ 00A9 × 0308 ÷ 00A9 ÷
   let input = "\u{00A9}\u{0308}\u{00A9}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5790,8 +9000,13 @@ test "UAX29/0642-iter: COPYRIGHT SIGN / COMBINING DIAERESIS / COPYRIGHT SIGN" {
 test "UAX29/0643-iter: COPYRIGHT SIGN / SPACE" {
   // ÷ 00A9 ÷ 0020 ÷
   let input = "\u{00A9}\u{0020}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5799,8 +9014,13 @@ test "UAX29/0643-iter: COPYRIGHT SIGN / SPACE" {
 test "UAX29/0644-iter: COPYRIGHT SIGN / COMBINING DIAERESIS / SPACE" {
   // ÷ 00A9 × 0308 ÷ 0020 ÷
   let input = "\u{00A9}\u{0308}\u{0020}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5808,8 +9028,13 @@ test "UAX29/0644-iter: COPYRIGHT SIGN / COMBINING DIAERESIS / SPACE" {
 test "UAX29/0645-iter: COPYRIGHT SIGN / <reserved-0378>" {
   // ÷ 00A9 ÷ 0378 ÷
   let input = "\u{00A9}\u{0378}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5817,8 +9042,13 @@ test "UAX29/0645-iter: COPYRIGHT SIGN / <reserved-0378>" {
 test "UAX29/0646-iter: COPYRIGHT SIGN / COMBINING DIAERESIS / <reserved-0378>" {
   // ÷ 00A9 × 0308 ÷ 0378 ÷
   let input = "\u{00A9}\u{0308}\u{0378}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5826,8 +9056,13 @@ test "UAX29/0646-iter: COPYRIGHT SIGN / COMBINING DIAERESIS / <reserved-0378>" {
 test "UAX29/0647-iter: SPACE / <CARRIAGE RETURN" {
   // ÷ 0020 ÷ 000D ÷
   let input = "\u{0020}\u{000D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5835,8 +9070,13 @@ test "UAX29/0647-iter: SPACE / <CARRIAGE RETURN" {
 test "UAX29/0648-iter: SPACE / COMBINING DIAERESIS / <CARRIAGE RETURN" {
   // ÷ 0020 × 0308 ÷ 000D ÷
   let input = "\u{0020}\u{0308}\u{000D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5844,8 +9084,13 @@ test "UAX29/0648-iter: SPACE / COMBINING DIAERESIS / <CARRIAGE RETURN" {
 test "UAX29/0649-iter: SPACE / <LINE FEED" {
   // ÷ 0020 ÷ 000A ÷
   let input = "\u{0020}\u{000A}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5853,8 +9098,13 @@ test "UAX29/0649-iter: SPACE / <LINE FEED" {
 test "UAX29/0650-iter: SPACE / COMBINING DIAERESIS / <LINE FEED" {
   // ÷ 0020 × 0308 ÷ 000A ÷
   let input = "\u{0020}\u{0308}\u{000A}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5862,8 +9112,13 @@ test "UAX29/0650-iter: SPACE / COMBINING DIAERESIS / <LINE FEED" {
 test "UAX29/0651-iter: SPACE / <NULL>" {
   // ÷ 0020 ÷ 0000 ÷
   let input = "\u{0020}\u{0000}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5871,8 +9126,13 @@ test "UAX29/0651-iter: SPACE / <NULL>" {
 test "UAX29/0652-iter: SPACE / COMBINING DIAERESIS / <NULL>" {
   // ÷ 0020 × 0308 ÷ 0000 ÷
   let input = "\u{0020}\u{0308}\u{0000}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5880,8 +9140,13 @@ test "UAX29/0652-iter: SPACE / COMBINING DIAERESIS / <NULL>" {
 test "UAX29/0653-iter: SPACE / DEVANAGARI SIGN VIRAMA" {
   // ÷ 0020 × 094D ÷
   let input = "\u{0020}\u{094D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5889,8 +9154,13 @@ test "UAX29/0653-iter: SPACE / DEVANAGARI SIGN VIRAMA" {
 test "UAX29/0654-iter: SPACE / COMBINING DIAERESIS / DEVANAGARI SIGN VIRAMA" {
   // ÷ 0020 × 0308 × 094D ÷
   let input = "\u{0020}\u{0308}\u{094D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5898,8 +9168,13 @@ test "UAX29/0654-iter: SPACE / COMBINING DIAERESIS / DEVANAGARI SIGN VIRAMA" {
 test "UAX29/0655-iter: SPACE / COMBINING GRAVE ACCENT" {
   // ÷ 0020 × 0300 ÷
   let input = "\u{0020}\u{0300}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5907,8 +9182,13 @@ test "UAX29/0655-iter: SPACE / COMBINING GRAVE ACCENT" {
 test "UAX29/0656-iter: SPACE / COMBINING DIAERESIS / COMBINING GRAVE ACCENT" {
   // ÷ 0020 × 0308 × 0300 ÷
   let input = "\u{0020}\u{0308}\u{0300}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5916,8 +9196,13 @@ test "UAX29/0656-iter: SPACE / COMBINING DIAERESIS / COMBINING GRAVE ACCENT" {
 test "UAX29/0657-iter: SPACE / ZERO WIDTH NON-JOINER" {
   // ÷ 0020 × 200C ÷
   let input = "\u{0020}\u{200C}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5925,8 +9210,13 @@ test "UAX29/0657-iter: SPACE / ZERO WIDTH NON-JOINER" {
 test "UAX29/0658-iter: SPACE / COMBINING DIAERESIS / ZERO WIDTH NON-JOINER" {
   // ÷ 0020 × 0308 × 200C ÷
   let input = "\u{0020}\u{0308}\u{200C}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5934,8 +9224,13 @@ test "UAX29/0658-iter: SPACE / COMBINING DIAERESIS / ZERO WIDTH NON-JOINER" {
 test "UAX29/0659-iter: SPACE / ZERO WIDTH JOINER" {
   // ÷ 0020 × 200D ÷
   let input = "\u{0020}\u{200D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5943,8 +9238,13 @@ test "UAX29/0659-iter: SPACE / ZERO WIDTH JOINER" {
 test "UAX29/0660-iter: SPACE / COMBINING DIAERESIS / ZERO WIDTH JOINER" {
   // ÷ 0020 × 0308 × 200D ÷
   let input = "\u{0020}\u{0308}\u{200D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5952,8 +9252,13 @@ test "UAX29/0660-iter: SPACE / COMBINING DIAERESIS / ZERO WIDTH JOINER" {
 test "UAX29/0661-iter: SPACE / REGIONAL INDICATOR SYMBOL L..." {
   // ÷ 0020 ÷ 1F1E6 ÷
   let input = "\u{0020}\u{1F1E6}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5961,8 +9266,13 @@ test "UAX29/0661-iter: SPACE / REGIONAL INDICATOR SYMBOL L..." {
 test "UAX29/0662-iter: SPACE / COMBINING DIAERESIS / REGIONAL INDICATOR SYMBOL L..." {
   // ÷ 0020 × 0308 ÷ 1F1E6 ÷
   let input = "\u{0020}\u{0308}\u{1F1E6}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5970,8 +9280,13 @@ test "UAX29/0662-iter: SPACE / COMBINING DIAERESIS / REGIONAL INDICATOR SYMBOL L
 test "UAX29/0663-iter: SPACE / ARABIC END OF AYAH" {
   // ÷ 0020 ÷ 06DD ÷
   let input = "\u{0020}\u{06DD}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5979,8 +9294,13 @@ test "UAX29/0663-iter: SPACE / ARABIC END OF AYAH" {
 test "UAX29/0664-iter: SPACE / COMBINING DIAERESIS / ARABIC END OF AYAH" {
   // ÷ 0020 × 0308 ÷ 06DD ÷
   let input = "\u{0020}\u{0308}\u{06DD}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5988,8 +9308,13 @@ test "UAX29/0664-iter: SPACE / COMBINING DIAERESIS / ARABIC END OF AYAH" {
 test "UAX29/0665-iter: SPACE / DEVANAGARI SIGN VISARGA" {
   // ÷ 0020 × 0903 ÷
   let input = "\u{0020}\u{0903}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -5997,8 +9322,13 @@ test "UAX29/0665-iter: SPACE / DEVANAGARI SIGN VISARGA" {
 test "UAX29/0666-iter: SPACE / COMBINING DIAERESIS / DEVANAGARI SIGN VISARGA" {
   // ÷ 0020 × 0308 × 0903 ÷
   let input = "\u{0020}\u{0308}\u{0903}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6006,8 +9336,13 @@ test "UAX29/0666-iter: SPACE / COMBINING DIAERESIS / DEVANAGARI SIGN VISARGA" {
 test "UAX29/0667-iter: SPACE / HANGUL CHOSEONG KIYEOK" {
   // ÷ 0020 ÷ 1100 ÷
   let input = "\u{0020}\u{1100}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6015,8 +9350,13 @@ test "UAX29/0667-iter: SPACE / HANGUL CHOSEONG KIYEOK" {
 test "UAX29/0668-iter: SPACE / COMBINING DIAERESIS / HANGUL CHOSEONG KIYEOK" {
   // ÷ 0020 × 0308 ÷ 1100 ÷
   let input = "\u{0020}\u{0308}\u{1100}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6024,8 +9364,13 @@ test "UAX29/0668-iter: SPACE / COMBINING DIAERESIS / HANGUL CHOSEONG KIYEOK" {
 test "UAX29/0669-iter: SPACE / HANGUL JUNGSEONG FILLER" {
   // ÷ 0020 ÷ 1160 ÷
   let input = "\u{0020}\u{1160}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6033,8 +9378,13 @@ test "UAX29/0669-iter: SPACE / HANGUL JUNGSEONG FILLER" {
 test "UAX29/0670-iter: SPACE / COMBINING DIAERESIS / HANGUL JUNGSEONG FILLER" {
   // ÷ 0020 × 0308 ÷ 1160 ÷
   let input = "\u{0020}\u{0308}\u{1160}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6042,8 +9392,13 @@ test "UAX29/0670-iter: SPACE / COMBINING DIAERESIS / HANGUL JUNGSEONG FILLER" {
 test "UAX29/0671-iter: SPACE / HANGUL JONGSEONG KIYEOK" {
   // ÷ 0020 ÷ 11A8 ÷
   let input = "\u{0020}\u{11A8}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6051,8 +9406,13 @@ test "UAX29/0671-iter: SPACE / HANGUL JONGSEONG KIYEOK" {
 test "UAX29/0672-iter: SPACE / COMBINING DIAERESIS / HANGUL JONGSEONG KIYEOK" {
   // ÷ 0020 × 0308 ÷ 11A8 ÷
   let input = "\u{0020}\u{0308}\u{11A8}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6060,8 +9420,13 @@ test "UAX29/0672-iter: SPACE / COMBINING DIAERESIS / HANGUL JONGSEONG KIYEOK" {
 test "UAX29/0673-iter: SPACE / HANGUL SYLLABLE GA" {
   // ÷ 0020 ÷ AC00 ÷
   let input = "\u{0020}\u{AC00}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6069,8 +9434,13 @@ test "UAX29/0673-iter: SPACE / HANGUL SYLLABLE GA" {
 test "UAX29/0674-iter: SPACE / COMBINING DIAERESIS / HANGUL SYLLABLE GA" {
   // ÷ 0020 × 0308 ÷ AC00 ÷
   let input = "\u{0020}\u{0308}\u{AC00}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6078,8 +9448,13 @@ test "UAX29/0674-iter: SPACE / COMBINING DIAERESIS / HANGUL SYLLABLE GA" {
 test "UAX29/0675-iter: SPACE / HANGUL SYLLABLE GAG" {
   // ÷ 0020 ÷ AC01 ÷
   let input = "\u{0020}\u{AC01}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6087,8 +9462,13 @@ test "UAX29/0675-iter: SPACE / HANGUL SYLLABLE GAG" {
 test "UAX29/0676-iter: SPACE / COMBINING DIAERESIS / HANGUL SYLLABLE GAG" {
   // ÷ 0020 × 0308 ÷ AC01 ÷
   let input = "\u{0020}\u{0308}\u{AC01}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6096,8 +9476,13 @@ test "UAX29/0676-iter: SPACE / COMBINING DIAERESIS / HANGUL SYLLABLE GAG" {
 test "UAX29/0677-iter: SPACE / DEVANAGARI LETTER KA" {
   // ÷ 0020 ÷ 0915 ÷
   let input = "\u{0020}\u{0915}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6105,8 +9490,13 @@ test "UAX29/0677-iter: SPACE / DEVANAGARI LETTER KA" {
 test "UAX29/0678-iter: SPACE / COMBINING DIAERESIS / DEVANAGARI LETTER KA" {
   // ÷ 0020 × 0308 ÷ 0915 ÷
   let input = "\u{0020}\u{0308}\u{0915}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6114,8 +9504,13 @@ test "UAX29/0678-iter: SPACE / COMBINING DIAERESIS / DEVANAGARI LETTER KA" {
 test "UAX29/0679-iter: SPACE / COPYRIGHT SIGN" {
   // ÷ 0020 ÷ 00A9 ÷
   let input = "\u{0020}\u{00A9}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6123,8 +9518,13 @@ test "UAX29/0679-iter: SPACE / COPYRIGHT SIGN" {
 test "UAX29/0680-iter: SPACE / COMBINING DIAERESIS / COPYRIGHT SIGN" {
   // ÷ 0020 × 0308 ÷ 00A9 ÷
   let input = "\u{0020}\u{0308}\u{00A9}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6132,8 +9532,13 @@ test "UAX29/0680-iter: SPACE / COMBINING DIAERESIS / COPYRIGHT SIGN" {
 test "UAX29/0681-iter: SPACE / SPACE" {
   // ÷ 0020 ÷ 0020 ÷
   let input = "\u{0020}\u{0020}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6141,8 +9546,13 @@ test "UAX29/0681-iter: SPACE / SPACE" {
 test "UAX29/0682-iter: SPACE / COMBINING DIAERESIS / SPACE" {
   // ÷ 0020 × 0308 ÷ 0020 ÷
   let input = "\u{0020}\u{0308}\u{0020}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6150,8 +9560,13 @@ test "UAX29/0682-iter: SPACE / COMBINING DIAERESIS / SPACE" {
 test "UAX29/0683-iter: SPACE / <reserved-0378>" {
   // ÷ 0020 ÷ 0378 ÷
   let input = "\u{0020}\u{0378}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6159,8 +9574,13 @@ test "UAX29/0683-iter: SPACE / <reserved-0378>" {
 test "UAX29/0684-iter: SPACE / COMBINING DIAERESIS / <reserved-0378>" {
   // ÷ 0020 × 0308 ÷ 0378 ÷
   let input = "\u{0020}\u{0308}\u{0378}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6168,8 +9588,13 @@ test "UAX29/0684-iter: SPACE / COMBINING DIAERESIS / <reserved-0378>" {
 test "UAX29/0685-iter: <reserved-0378> / <CARRIAGE RETURN" {
   // ÷ 0378 ÷ 000D ÷
   let input = "\u{0378}\u{000D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6177,8 +9602,13 @@ test "UAX29/0685-iter: <reserved-0378> / <CARRIAGE RETURN" {
 test "UAX29/0686-iter: <reserved-0378> / COMBINING DIAERESIS / <CARRIAGE RETURN" {
   // ÷ 0378 × 0308 ÷ 000D ÷
   let input = "\u{0378}\u{0308}\u{000D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6186,8 +9616,13 @@ test "UAX29/0686-iter: <reserved-0378> / COMBINING DIAERESIS / <CARRIAGE RETURN"
 test "UAX29/0687-iter: <reserved-0378> / <LINE FEED" {
   // ÷ 0378 ÷ 000A ÷
   let input = "\u{0378}\u{000A}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6195,8 +9630,13 @@ test "UAX29/0687-iter: <reserved-0378> / <LINE FEED" {
 test "UAX29/0688-iter: <reserved-0378> / COMBINING DIAERESIS / <LINE FEED" {
   // ÷ 0378 × 0308 ÷ 000A ÷
   let input = "\u{0378}\u{0308}\u{000A}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6204,8 +9644,13 @@ test "UAX29/0688-iter: <reserved-0378> / COMBINING DIAERESIS / <LINE FEED" {
 test "UAX29/0689-iter: <reserved-0378> / <NULL>" {
   // ÷ 0378 ÷ 0000 ÷
   let input = "\u{0378}\u{0000}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6213,8 +9658,13 @@ test "UAX29/0689-iter: <reserved-0378> / <NULL>" {
 test "UAX29/0690-iter: <reserved-0378> / COMBINING DIAERESIS / <NULL>" {
   // ÷ 0378 × 0308 ÷ 0000 ÷
   let input = "\u{0378}\u{0308}\u{0000}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6222,8 +9672,13 @@ test "UAX29/0690-iter: <reserved-0378> / COMBINING DIAERESIS / <NULL>" {
 test "UAX29/0691-iter: <reserved-0378> / DEVANAGARI SIGN VIRAMA" {
   // ÷ 0378 × 094D ÷
   let input = "\u{0378}\u{094D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6231,8 +9686,13 @@ test "UAX29/0691-iter: <reserved-0378> / DEVANAGARI SIGN VIRAMA" {
 test "UAX29/0692-iter: <reserved-0378> / COMBINING DIAERESIS / DEVANAGARI SIGN VIRAMA" {
   // ÷ 0378 × 0308 × 094D ÷
   let input = "\u{0378}\u{0308}\u{094D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6240,8 +9700,13 @@ test "UAX29/0692-iter: <reserved-0378> / COMBINING DIAERESIS / DEVANAGARI SIGN V
 test "UAX29/0693-iter: <reserved-0378> / COMBINING GRAVE ACCENT" {
   // ÷ 0378 × 0300 ÷
   let input = "\u{0378}\u{0300}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6249,8 +9714,13 @@ test "UAX29/0693-iter: <reserved-0378> / COMBINING GRAVE ACCENT" {
 test "UAX29/0694-iter: <reserved-0378> / COMBINING DIAERESIS / COMBINING GRAVE ACCENT" {
   // ÷ 0378 × 0308 × 0300 ÷
   let input = "\u{0378}\u{0308}\u{0300}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6258,8 +9728,13 @@ test "UAX29/0694-iter: <reserved-0378> / COMBINING DIAERESIS / COMBINING GRAVE A
 test "UAX29/0695-iter: <reserved-0378> / ZERO WIDTH NON-JOINER" {
   // ÷ 0378 × 200C ÷
   let input = "\u{0378}\u{200C}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6267,8 +9742,13 @@ test "UAX29/0695-iter: <reserved-0378> / ZERO WIDTH NON-JOINER" {
 test "UAX29/0696-iter: <reserved-0378> / COMBINING DIAERESIS / ZERO WIDTH NON-JOINER" {
   // ÷ 0378 × 0308 × 200C ÷
   let input = "\u{0378}\u{0308}\u{200C}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6276,8 +9756,13 @@ test "UAX29/0696-iter: <reserved-0378> / COMBINING DIAERESIS / ZERO WIDTH NON-JO
 test "UAX29/0697-iter: <reserved-0378> / ZERO WIDTH JOINER" {
   // ÷ 0378 × 200D ÷
   let input = "\u{0378}\u{200D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6285,8 +9770,13 @@ test "UAX29/0697-iter: <reserved-0378> / ZERO WIDTH JOINER" {
 test "UAX29/0698-iter: <reserved-0378> / COMBINING DIAERESIS / ZERO WIDTH JOINER" {
   // ÷ 0378 × 0308 × 200D ÷
   let input = "\u{0378}\u{0308}\u{200D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6294,8 +9784,13 @@ test "UAX29/0698-iter: <reserved-0378> / COMBINING DIAERESIS / ZERO WIDTH JOINER
 test "UAX29/0699-iter: <reserved-0378> / REGIONAL INDICATOR SYMBOL L..." {
   // ÷ 0378 ÷ 1F1E6 ÷
   let input = "\u{0378}\u{1F1E6}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6303,8 +9798,13 @@ test "UAX29/0699-iter: <reserved-0378> / REGIONAL INDICATOR SYMBOL L..." {
 test "UAX29/0700-iter: <reserved-0378> / COMBINING DIAERESIS / REGIONAL INDICATOR SYMBOL L..." {
   // ÷ 0378 × 0308 ÷ 1F1E6 ÷
   let input = "\u{0378}\u{0308}\u{1F1E6}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6312,8 +9812,13 @@ test "UAX29/0700-iter: <reserved-0378> / COMBINING DIAERESIS / REGIONAL INDICATO
 test "UAX29/0701-iter: <reserved-0378> / ARABIC END OF AYAH" {
   // ÷ 0378 ÷ 06DD ÷
   let input = "\u{0378}\u{06DD}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6321,8 +9826,13 @@ test "UAX29/0701-iter: <reserved-0378> / ARABIC END OF AYAH" {
 test "UAX29/0702-iter: <reserved-0378> / COMBINING DIAERESIS / ARABIC END OF AYAH" {
   // ÷ 0378 × 0308 ÷ 06DD ÷
   let input = "\u{0378}\u{0308}\u{06DD}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6330,8 +9840,13 @@ test "UAX29/0702-iter: <reserved-0378> / COMBINING DIAERESIS / ARABIC END OF AYA
 test "UAX29/0703-iter: <reserved-0378> / DEVANAGARI SIGN VISARGA" {
   // ÷ 0378 × 0903 ÷
   let input = "\u{0378}\u{0903}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6339,8 +9854,13 @@ test "UAX29/0703-iter: <reserved-0378> / DEVANAGARI SIGN VISARGA" {
 test "UAX29/0704-iter: <reserved-0378> / COMBINING DIAERESIS / DEVANAGARI SIGN VISARGA" {
   // ÷ 0378 × 0308 × 0903 ÷
   let input = "\u{0378}\u{0308}\u{0903}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6348,8 +9868,13 @@ test "UAX29/0704-iter: <reserved-0378> / COMBINING DIAERESIS / DEVANAGARI SIGN V
 test "UAX29/0705-iter: <reserved-0378> / HANGUL CHOSEONG KIYEOK" {
   // ÷ 0378 ÷ 1100 ÷
   let input = "\u{0378}\u{1100}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6357,8 +9882,13 @@ test "UAX29/0705-iter: <reserved-0378> / HANGUL CHOSEONG KIYEOK" {
 test "UAX29/0706-iter: <reserved-0378> / COMBINING DIAERESIS / HANGUL CHOSEONG KIYEOK" {
   // ÷ 0378 × 0308 ÷ 1100 ÷
   let input = "\u{0378}\u{0308}\u{1100}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6366,8 +9896,13 @@ test "UAX29/0706-iter: <reserved-0378> / COMBINING DIAERESIS / HANGUL CHOSEONG K
 test "UAX29/0707-iter: <reserved-0378> / HANGUL JUNGSEONG FILLER" {
   // ÷ 0378 ÷ 1160 ÷
   let input = "\u{0378}\u{1160}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6375,8 +9910,13 @@ test "UAX29/0707-iter: <reserved-0378> / HANGUL JUNGSEONG FILLER" {
 test "UAX29/0708-iter: <reserved-0378> / COMBINING DIAERESIS / HANGUL JUNGSEONG FILLER" {
   // ÷ 0378 × 0308 ÷ 1160 ÷
   let input = "\u{0378}\u{0308}\u{1160}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6384,8 +9924,13 @@ test "UAX29/0708-iter: <reserved-0378> / COMBINING DIAERESIS / HANGUL JUNGSEONG 
 test "UAX29/0709-iter: <reserved-0378> / HANGUL JONGSEONG KIYEOK" {
   // ÷ 0378 ÷ 11A8 ÷
   let input = "\u{0378}\u{11A8}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6393,8 +9938,13 @@ test "UAX29/0709-iter: <reserved-0378> / HANGUL JONGSEONG KIYEOK" {
 test "UAX29/0710-iter: <reserved-0378> / COMBINING DIAERESIS / HANGUL JONGSEONG KIYEOK" {
   // ÷ 0378 × 0308 ÷ 11A8 ÷
   let input = "\u{0378}\u{0308}\u{11A8}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6402,8 +9952,13 @@ test "UAX29/0710-iter: <reserved-0378> / COMBINING DIAERESIS / HANGUL JONGSEONG 
 test "UAX29/0711-iter: <reserved-0378> / HANGUL SYLLABLE GA" {
   // ÷ 0378 ÷ AC00 ÷
   let input = "\u{0378}\u{AC00}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6411,8 +9966,13 @@ test "UAX29/0711-iter: <reserved-0378> / HANGUL SYLLABLE GA" {
 test "UAX29/0712-iter: <reserved-0378> / COMBINING DIAERESIS / HANGUL SYLLABLE GA" {
   // ÷ 0378 × 0308 ÷ AC00 ÷
   let input = "\u{0378}\u{0308}\u{AC00}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6420,8 +9980,13 @@ test "UAX29/0712-iter: <reserved-0378> / COMBINING DIAERESIS / HANGUL SYLLABLE G
 test "UAX29/0713-iter: <reserved-0378> / HANGUL SYLLABLE GAG" {
   // ÷ 0378 ÷ AC01 ÷
   let input = "\u{0378}\u{AC01}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6429,8 +9994,13 @@ test "UAX29/0713-iter: <reserved-0378> / HANGUL SYLLABLE GAG" {
 test "UAX29/0714-iter: <reserved-0378> / COMBINING DIAERESIS / HANGUL SYLLABLE GAG" {
   // ÷ 0378 × 0308 ÷ AC01 ÷
   let input = "\u{0378}\u{0308}\u{AC01}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6438,8 +10008,13 @@ test "UAX29/0714-iter: <reserved-0378> / COMBINING DIAERESIS / HANGUL SYLLABLE G
 test "UAX29/0715-iter: <reserved-0378> / DEVANAGARI LETTER KA" {
   // ÷ 0378 ÷ 0915 ÷
   let input = "\u{0378}\u{0915}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6447,8 +10022,13 @@ test "UAX29/0715-iter: <reserved-0378> / DEVANAGARI LETTER KA" {
 test "UAX29/0716-iter: <reserved-0378> / COMBINING DIAERESIS / DEVANAGARI LETTER KA" {
   // ÷ 0378 × 0308 ÷ 0915 ÷
   let input = "\u{0378}\u{0308}\u{0915}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6456,8 +10036,13 @@ test "UAX29/0716-iter: <reserved-0378> / COMBINING DIAERESIS / DEVANAGARI LETTER
 test "UAX29/0717-iter: <reserved-0378> / COPYRIGHT SIGN" {
   // ÷ 0378 ÷ 00A9 ÷
   let input = "\u{0378}\u{00A9}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6465,8 +10050,13 @@ test "UAX29/0717-iter: <reserved-0378> / COPYRIGHT SIGN" {
 test "UAX29/0718-iter: <reserved-0378> / COMBINING DIAERESIS / COPYRIGHT SIGN" {
   // ÷ 0378 × 0308 ÷ 00A9 ÷
   let input = "\u{0378}\u{0308}\u{00A9}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6474,8 +10064,13 @@ test "UAX29/0718-iter: <reserved-0378> / COMBINING DIAERESIS / COPYRIGHT SIGN" {
 test "UAX29/0719-iter: <reserved-0378> / SPACE" {
   // ÷ 0378 ÷ 0020 ÷
   let input = "\u{0378}\u{0020}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6483,8 +10078,13 @@ test "UAX29/0719-iter: <reserved-0378> / SPACE" {
 test "UAX29/0720-iter: <reserved-0378> / COMBINING DIAERESIS / SPACE" {
   // ÷ 0378 × 0308 ÷ 0020 ÷
   let input = "\u{0378}\u{0308}\u{0020}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6492,8 +10092,13 @@ test "UAX29/0720-iter: <reserved-0378> / COMBINING DIAERESIS / SPACE" {
 test "UAX29/0721-iter: <reserved-0378> / <reserved-0378>" {
   // ÷ 0378 ÷ 0378 ÷
   let input = "\u{0378}\u{0378}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6501,8 +10106,13 @@ test "UAX29/0721-iter: <reserved-0378> / <reserved-0378>" {
 test "UAX29/0722-iter: <reserved-0378> / COMBINING DIAERESIS / <reserved-0378>" {
   // ÷ 0378 × 0308 ÷ 0378 ÷
   let input = "\u{0378}\u{0308}\u{0378}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6510,8 +10120,13 @@ test "UAX29/0722-iter: <reserved-0378> / COMBINING DIAERESIS / <reserved-0378>" 
 test "UAX29/0723-iter: <CARRIAGE RETURN / <LINE FEED / LATIN SMALL LETTER A / <LINE FEED / COMBINING DIAERESIS" {
   // ÷ 000D × 000A ÷ 0061 ÷ 000A ÷ 0308 ÷
   let input = "\u{000D}\u{000A}\u{0061}\u{000A}\u{0308}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6519,8 +10134,13 @@ test "UAX29/0723-iter: <CARRIAGE RETURN / <LINE FEED / LATIN SMALL LETTER A / <L
 test "UAX29/0724-iter: LATIN SMALL LETTER A / COMBINING DIAERESIS" {
   // ÷ 0061 × 0308 ÷
   let input = "\u{0061}\u{0308}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6528,8 +10148,13 @@ test "UAX29/0724-iter: LATIN SMALL LETTER A / COMBINING DIAERESIS" {
 test "UAX29/0725-iter: SPACE / ZERO WIDTH JOINER / ARABIC LETTER NOON" {
   // ÷ 0020 × 200D ÷ 0646 ÷
   let input = "\u{0020}\u{200D}\u{0646}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6537,8 +10162,13 @@ test "UAX29/0725-iter: SPACE / ZERO WIDTH JOINER / ARABIC LETTER NOON" {
 test "UAX29/0726-iter: ARABIC LETTER NOON / ZERO WIDTH JOINER / SPACE" {
   // ÷ 0646 × 200D ÷ 0020 ÷
   let input = "\u{0646}\u{200D}\u{0020}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6546,8 +10176,13 @@ test "UAX29/0726-iter: ARABIC LETTER NOON / ZERO WIDTH JOINER / SPACE" {
 test "UAX29/0727-iter: HANGUL CHOSEONG KIYEOK / HANGUL CHOSEONG KIYEOK" {
   // ÷ 1100 × 1100 ÷
   let input = "\u{1100}\u{1100}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6555,8 +10190,13 @@ test "UAX29/0727-iter: HANGUL CHOSEONG KIYEOK / HANGUL CHOSEONG KIYEOK" {
 test "UAX29/0728-iter: HANGUL SYLLABLE GA / HANGUL JONGSEONG KIYEOK / HANGUL CHOSEONG KIYEOK" {
   // ÷ AC00 × 11A8 ÷ 1100 ÷
   let input = "\u{AC00}\u{11A8}\u{1100}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6564,8 +10204,13 @@ test "UAX29/0728-iter: HANGUL SYLLABLE GA / HANGUL JONGSEONG KIYEOK / HANGUL CHO
 test "UAX29/0729-iter: HANGUL SYLLABLE GAG / HANGUL JONGSEONG KIYEOK / HANGUL CHOSEONG KIYEOK" {
   // ÷ AC01 × 11A8 ÷ 1100 ÷
   let input = "\u{AC01}\u{11A8}\u{1100}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6573,8 +10218,13 @@ test "UAX29/0729-iter: HANGUL SYLLABLE GAG / HANGUL JONGSEONG KIYEOK / HANGUL CH
 test "UAX29/0730-iter: REGIONAL INDICATOR SYMBOL L... / REGIONAL INDICATOR SYMBOL L... / REGIONAL INDICATOR SYMBOL L... / LATIN SMALL LETTER B" {
   // ÷ 1F1E6 × 1F1E7 ÷ 1F1E8 ÷ 0062 ÷
   let input = "\u{1F1E6}\u{1F1E7}\u{1F1E8}\u{0062}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6582,8 +10232,13 @@ test "UAX29/0730-iter: REGIONAL INDICATOR SYMBOL L... / REGIONAL INDICATOR SYMBO
 test "UAX29/0731-iter: LATIN SMALL LETTER A / REGIONAL INDICATOR SYMBOL L... / REGIONAL INDICATOR SYMBOL L... / REGIONAL INDICATOR SYMBOL L... / LATIN SMALL LETTER B" {
   // ÷ 0061 ÷ 1F1E6 × 1F1E7 ÷ 1F1E8 ÷ 0062 ÷
   let input = "\u{0061}\u{1F1E6}\u{1F1E7}\u{1F1E8}\u{0062}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6591,8 +10246,13 @@ test "UAX29/0731-iter: LATIN SMALL LETTER A / REGIONAL INDICATOR SYMBOL L... / R
 test "UAX29/0732-iter: LATIN SMALL LETTER A / REGIONAL INDICATOR SYMBOL L... / REGIONAL INDICATOR SYMBOL L... / ZERO WIDTH JOINER / REGIONAL INDICATOR SYMBOL L... / LATIN SMALL LETTER B" {
   // ÷ 0061 ÷ 1F1E6 × 1F1E7 × 200D ÷ 1F1E8 ÷ 0062 ÷
   let input = "\u{0061}\u{1F1E6}\u{1F1E7}\u{200D}\u{1F1E8}\u{0062}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6600,8 +10260,13 @@ test "UAX29/0732-iter: LATIN SMALL LETTER A / REGIONAL INDICATOR SYMBOL L... / R
 test "UAX29/0733-iter: LATIN SMALL LETTER A / REGIONAL INDICATOR SYMBOL L... / ZERO WIDTH JOINER / REGIONAL INDICATOR SYMBOL L... / REGIONAL INDICATOR SYMBOL L... / LATIN SMALL LETTER B" {
   // ÷ 0061 ÷ 1F1E6 × 200D ÷ 1F1E7 × 1F1E8 ÷ 0062 ÷
   let input = "\u{0061}\u{1F1E6}\u{200D}\u{1F1E7}\u{1F1E8}\u{0062}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6609,8 +10274,13 @@ test "UAX29/0733-iter: LATIN SMALL LETTER A / REGIONAL INDICATOR SYMBOL L... / Z
 test "UAX29/0734-iter: LATIN SMALL LETTER A / REGIONAL INDICATOR SYMBOL L... / REGIONAL INDICATOR SYMBOL L... / REGIONAL INDICATOR SYMBOL L... / REGIONAL INDICATOR SYMBOL L... / LATIN SMALL LETTER B" {
   // ÷ 0061 ÷ 1F1E6 × 1F1E7 ÷ 1F1E8 × 1F1E9 ÷ 0062 ÷
   let input = "\u{0061}\u{1F1E6}\u{1F1E7}\u{1F1E8}\u{1F1E9}\u{0062}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6618,8 +10288,13 @@ test "UAX29/0734-iter: LATIN SMALL LETTER A / REGIONAL INDICATOR SYMBOL L... / R
 test "UAX29/0735-iter: LATIN SMALL LETTER A / ZERO WIDTH JOINER" {
   // ÷ 0061 × 200D ÷
   let input = "\u{0061}\u{200D}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6627,8 +10302,13 @@ test "UAX29/0735-iter: LATIN SMALL LETTER A / ZERO WIDTH JOINER" {
 test "UAX29/0736-iter: LATIN SMALL LETTER A / COMBINING DIAERESIS / LATIN SMALL LETTER B" {
   // ÷ 0061 × 0308 ÷ 0062 ÷
   let input = "\u{0061}\u{0308}\u{0062}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6636,8 +10316,13 @@ test "UAX29/0736-iter: LATIN SMALL LETTER A / COMBINING DIAERESIS / LATIN SMALL 
 test "UAX29/0737-iter: LATIN SMALL LETTER A / DEVANAGARI SIGN VISARGA / LATIN SMALL LETTER B" {
   // ÷ 0061 × 0903 ÷ 0062 ÷
   let input = "\u{0061}\u{0903}\u{0062}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6645,8 +10330,13 @@ test "UAX29/0737-iter: LATIN SMALL LETTER A / DEVANAGARI SIGN VISARGA / LATIN SM
 test "UAX29/0738-iter: LATIN SMALL LETTER A / ARABIC NUMBER SIGN / LATIN SMALL LETTER B" {
   // ÷ 0061 ÷ 0600 × 0062 ÷
   let input = "\u{0061}\u{0600}\u{0062}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6654,8 +10344,13 @@ test "UAX29/0738-iter: LATIN SMALL LETTER A / ARABIC NUMBER SIGN / LATIN SMALL L
 test "UAX29/0739-iter: BABY / EMOJI MODIFIER FITZPATRICK ... / BABY" {
   // ÷ 1F476 × 1F3FF ÷ 1F476 ÷
   let input = "\u{1F476}\u{1F3FF}\u{1F476}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6663,8 +10358,13 @@ test "UAX29/0739-iter: BABY / EMOJI MODIFIER FITZPATRICK ... / BABY" {
 test "UAX29/0740-iter: LATIN SMALL LETTER A / EMOJI MODIFIER FITZPATRICK ... / BABY" {
   // ÷ 0061 × 1F3FF ÷ 1F476 ÷
   let input = "\u{0061}\u{1F3FF}\u{1F476}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6672,8 +10372,13 @@ test "UAX29/0740-iter: LATIN SMALL LETTER A / EMOJI MODIFIER FITZPATRICK ... / B
 test "UAX29/0741-iter: LATIN SMALL LETTER A / EMOJI MODIFIER FITZPATRICK ... / BABY / ZERO WIDTH JOINER / OCTAGONAL SIGN" {
   // ÷ 0061 × 1F3FF ÷ 1F476 × 200D × 1F6D1 ÷
   let input = "\u{0061}\u{1F3FF}\u{1F476}\u{200D}\u{1F6D1}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6681,8 +10386,13 @@ test "UAX29/0741-iter: LATIN SMALL LETTER A / EMOJI MODIFIER FITZPATRICK ... / B
 test "UAX29/0742-iter: BABY / EMOJI MODIFIER FITZPATRICK ... / COMBINING DIAERESIS / ZERO WIDTH JOINER / BABY / EMOJI MODIFIER FITZPATRICK ..." {
   // ÷ 1F476 × 1F3FF × 0308 × 200D × 1F476 × 1F3FF ÷
   let input = "\u{1F476}\u{1F3FF}\u{0308}\u{200D}\u{1F476}\u{1F3FF}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6690,8 +10400,13 @@ test "UAX29/0742-iter: BABY / EMOJI MODIFIER FITZPATRICK ... / COMBINING DIAERES
 test "UAX29/0743-iter: OCTAGONAL SIGN / ZERO WIDTH JOINER / OCTAGONAL SIGN" {
   // ÷ 1F6D1 × 200D × 1F6D1 ÷
   let input = "\u{1F6D1}\u{200D}\u{1F6D1}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6699,8 +10414,13 @@ test "UAX29/0743-iter: OCTAGONAL SIGN / ZERO WIDTH JOINER / OCTAGONAL SIGN" {
 test "UAX29/0744-iter: LATIN SMALL LETTER A / ZERO WIDTH JOINER / OCTAGONAL SIGN" {
   // ÷ 0061 × 200D ÷ 1F6D1 ÷
   let input = "\u{0061}\u{200D}\u{1F6D1}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6708,8 +10428,13 @@ test "UAX29/0744-iter: LATIN SMALL LETTER A / ZERO WIDTH JOINER / OCTAGONAL SIGN
 test "UAX29/0745-iter: UPPER BLADE SCISSORS / ZERO WIDTH JOINER / UPPER BLADE SCISSORS" {
   // ÷ 2701 × 200D ÷ 2701 ÷
   let input = "\u{2701}\u{200D}\u{2701}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6717,8 +10442,13 @@ test "UAX29/0745-iter: UPPER BLADE SCISSORS / ZERO WIDTH JOINER / UPPER BLADE SC
 test "UAX29/0746-iter: LATIN SMALL LETTER A / ZERO WIDTH JOINER / UPPER BLADE SCISSORS" {
   // ÷ 0061 × 200D ÷ 2701 ÷
   let input = "\u{0061}\u{200D}\u{2701}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6726,8 +10456,13 @@ test "UAX29/0746-iter: LATIN SMALL LETTER A / ZERO WIDTH JOINER / UPPER BLADE SC
 test "UAX29/0747-iter: DEVANAGARI LETTER KA / DEVANAGARI LETTER TA" {
   // ÷ 0915 ÷ 0924 ÷
   let input = "\u{0915}\u{0924}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6735,8 +10470,13 @@ test "UAX29/0747-iter: DEVANAGARI LETTER KA / DEVANAGARI LETTER TA" {
 test "UAX29/0748-iter: DEVANAGARI LETTER KA / DEVANAGARI SIGN VIRAMA / DEVANAGARI LETTER TA" {
   // ÷ 0915 × 094D × 0924 ÷
   let input = "\u{0915}\u{094D}\u{0924}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6744,8 +10484,13 @@ test "UAX29/0748-iter: DEVANAGARI LETTER KA / DEVANAGARI SIGN VIRAMA / DEVANAGAR
 test "UAX29/0749-iter: DEVANAGARI LETTER KA / DEVANAGARI SIGN VIRAMA / DEVANAGARI SIGN VIRAMA / DEVANAGARI LETTER TA" {
   // ÷ 0915 × 094D × 094D × 0924 ÷
   let input = "\u{0915}\u{094D}\u{094D}\u{0924}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6753,8 +10498,13 @@ test "UAX29/0749-iter: DEVANAGARI LETTER KA / DEVANAGARI SIGN VIRAMA / DEVANAGAR
 test "UAX29/0750-iter: DEVANAGARI LETTER KA / DEVANAGARI SIGN VIRAMA / ZERO WIDTH JOINER / DEVANAGARI LETTER TA" {
   // ÷ 0915 × 094D × 200D × 0924 ÷
   let input = "\u{0915}\u{094D}\u{200D}\u{0924}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6762,8 +10512,13 @@ test "UAX29/0750-iter: DEVANAGARI LETTER KA / DEVANAGARI SIGN VIRAMA / ZERO WIDT
 test "UAX29/0751-iter: DEVANAGARI LETTER KA / DEVANAGARI SIGN NUKTA / ZERO WIDTH JOINER / DEVANAGARI SIGN VIRAMA / DEVANAGARI LETTER TA" {
   // ÷ 0915 × 093C × 200D × 094D × 0924 ÷
   let input = "\u{0915}\u{093C}\u{200D}\u{094D}\u{0924}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6771,8 +10526,13 @@ test "UAX29/0751-iter: DEVANAGARI LETTER KA / DEVANAGARI SIGN NUKTA / ZERO WIDTH
 test "UAX29/0752-iter: DEVANAGARI LETTER KA / DEVANAGARI SIGN NUKTA / DEVANAGARI SIGN VIRAMA / ZERO WIDTH JOINER / DEVANAGARI LETTER TA" {
   // ÷ 0915 × 093C × 094D × 200D × 0924 ÷
   let input = "\u{0915}\u{093C}\u{094D}\u{200D}\u{0924}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6780,8 +10540,13 @@ test "UAX29/0752-iter: DEVANAGARI LETTER KA / DEVANAGARI SIGN NUKTA / DEVANAGARI
 test "UAX29/0753-iter: DEVANAGARI LETTER KA / DEVANAGARI SIGN VIRAMA / DEVANAGARI LETTER TA / DEVANAGARI SIGN VIRAMA / DEVANAGARI LETTER YA" {
   // ÷ 0915 × 094D × 0924 × 094D × 092F ÷
   let input = "\u{0915}\u{094D}\u{0924}\u{094D}\u{092F}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6789,8 +10554,13 @@ test "UAX29/0753-iter: DEVANAGARI LETTER KA / DEVANAGARI SIGN VIRAMA / DEVANAGAR
 test "UAX29/0754-iter: DEVANAGARI LETTER KA / DEVANAGARI SIGN VIRAMA / LATIN SMALL LETTER A" {
   // ÷ 0915 × 094D ÷ 0061 ÷
   let input = "\u{0915}\u{094D}\u{0061}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6798,8 +10568,13 @@ test "UAX29/0754-iter: DEVANAGARI LETTER KA / DEVANAGARI SIGN VIRAMA / LATIN SMA
 test "UAX29/0755-iter: LATIN SMALL LETTER A / DEVANAGARI SIGN VIRAMA / DEVANAGARI LETTER TA" {
   // ÷ 0061 × 094D ÷ 0924 ÷
   let input = "\u{0061}\u{094D}\u{0924}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6807,8 +10582,13 @@ test "UAX29/0755-iter: LATIN SMALL LETTER A / DEVANAGARI SIGN VIRAMA / DEVANAGAR
 test "UAX29/0756-iter: QUESTION MARK / DEVANAGARI SIGN VIRAMA / DEVANAGARI LETTER TA" {
   // ÷ 003F × 094D ÷ 0924 ÷
   let input = "\u{003F}\u{094D}\u{0924}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6816,8 +10596,13 @@ test "UAX29/0756-iter: QUESTION MARK / DEVANAGARI SIGN VIRAMA / DEVANAGARI LETTE
 test "UAX29/0757-iter: DEVANAGARI LETTER KA / DEVANAGARI SIGN VIRAMA / DEVANAGARI SIGN VIRAMA / DEVANAGARI LETTER TA" {
   // ÷ 0915 × 094D × 094D × 0924 ÷
   let input = "\u{0915}\u{094D}\u{094D}\u{0924}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6825,8 +10610,13 @@ test "UAX29/0757-iter: DEVANAGARI LETTER KA / DEVANAGARI SIGN VIRAMA / DEVANAGAR
 test "UAX29/0758-iter: GUJARATI LETTER SA / GUJARATI SIGN SHADDA / GUJARATI SIGN VIRAMA / GUJARATI LETTER SA / GUJARATI SIGN SHADDA" {
   // ÷ 0AB8 × 0AFB × 0ACD × 0AB8 × 0AFB ÷
   let input = "\u{0AB8}\u{0AFB}\u{0ACD}\u{0AB8}\u{0AFB}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6834,8 +10624,13 @@ test "UAX29/0758-iter: GUJARATI LETTER SA / GUJARATI SIGN SHADDA / GUJARATI SIGN
 test "UAX29/0759-iter: MYANMAR LETTER MA / MYANMAR SIGN VIRAMA / MYANMAR LETTER BHA / MYANMAR VOWEL SIGN AA / MYANMAR SIGN DOT BELOW" {
   // ÷ 1019 × 1039 × 1018 ÷ 102C × 1037 ÷
   let input = "\u{1019}\u{1039}\u{1018}\u{102C}\u{1037}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6843,8 +10638,13 @@ test "UAX29/0759-iter: MYANMAR LETTER MA / MYANMAR SIGN VIRAMA / MYANMAR LETTER 
 test "UAX29/0760-iter: MYANMAR LETTER NGA / MYANMAR SIGN ASAT / MYANMAR SIGN VIRAMA / MYANMAR LETTER THA / MYANMAR SIGN VIRAMA / MYANMAR LETTER THA" {
   // ÷ 1004 × 103A × 1039 × 1011 × 1039 × 1011 ÷
   let input = "\u{1004}\u{103A}\u{1039}\u{1011}\u{1039}\u{1011}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6852,8 +10652,13 @@ test "UAX29/0760-iter: MYANMAR LETTER NGA / MYANMAR SIGN ASAT / MYANMAR SIGN VIR
 test "UAX29/0761-iter: BALINESE LETTER OKARA TEDUNG / BALINESE SIGN ULU CANDRA / BALINESE LETTER SA / BALINESE ADEG ADEG / BALINESE LETTER WA / BALINESE LETTER SA / BALINESE ADEG ADEG / BALINESE LETTER TA / BALINESE ADEG ADEG / BALINESE LETTER YA / BALINESE LETTER SA / BALINESE ADEG ADEG / BALINESE LETTER TA / BALINESE VOWEL SIGN SUKU" {
   // ÷ 1B12 × 1B01 ÷ 1B32 × 1B44 × 1B2F ÷ 1B32 × 1B44 × 1B22 × 1B44 × 1B2C ÷ 1B32 × 1B44 × 1B22 × 1B38 ÷
   let input = "\u{1B12}\u{1B01}\u{1B32}\u{1B44}\u{1B2F}\u{1B32}\u{1B44}\u{1B22}\u{1B44}\u{1B2C}\u{1B32}\u{1B44}\u{1B22}\u{1B38}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6861,8 +10666,13 @@ test "UAX29/0761-iter: BALINESE LETTER OKARA TEDUNG / BALINESE SIGN ULU CANDRA /
 test "UAX29/0762-iter: KHMER LETTER SA / KHMER SIGN COENG / KHMER LETTER TA / KHMER SIGN COENG / KHMER LETTER RO / KHMER VOWEL SIGN II" {
   // ÷ 179F × 17D2 × 178F × 17D2 × 179A × 17B8 ÷
   let input = "\u{179F}\u{17D2}\u{178F}\u{17D2}\u{179A}\u{17B8}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6870,8 +10680,13 @@ test "UAX29/0762-iter: KHMER LETTER SA / KHMER SIGN COENG / KHMER LETTER TA / KH
 test "UAX29/0763-iter: BALINESE LETTER NA / BALINESE LETTER NGA / BALINESE ADEG ADEG / BALINESE LETTER KA" {
   // ÷ 1B26 ÷ 1B17 × 1B44 × 1B13 ÷
   let input = "\u{1B26}\u{1B17}\u{1B44}\u{1B13}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6879,8 +10694,13 @@ test "UAX29/0763-iter: BALINESE LETTER NA / BALINESE LETTER NGA / BALINESE ADEG 
 test "UAX29/0764-iter: BALINESE LETTER PA / BALINESE LETTER KA / BALINESE ADEG ADEG / BALINESE LETTER RA REPA / BALINESE LETTER RA REPA / BALINESE SIGN BISAH" {
   // ÷ 1B27 ÷ 1B13 × 1B44 × 1B0B ÷ 1B0B × 1B04 ÷
   let input = "\u{1B27}\u{1B13}\u{1B44}\u{1B0B}\u{1B0B}\u{1B04}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6888,8 +10708,13 @@ test "UAX29/0764-iter: BALINESE LETTER PA / BALINESE LETTER KA / BALINESE ADEG A
 test "UAX29/0765-iter: KHMER LETTER PHA / KHMER SIGN COENG / KHMER INDEPENDENT VOWEL QE / KHMER LETTER MO" {
   // ÷ 1795 × 17D2 × 17AF ÷ 1798 ÷
   let input = "\u{1795}\u{17D2}\u{17AF}\u{1798}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }
 
@@ -6897,7 +10722,12 @@ test "UAX29/0765-iter: KHMER LETTER PHA / KHMER SIGN COENG / KHMER INDEPENDENT V
 test "UAX29/0766-iter: KHMER LETTER HA / KHMER SIGN COENG / KHMER INDEPENDENT VOWEL RY / KHMER LETTER TO / KHMER SIGN SAMYOK SANNYA / KHMER LETTER YO" {
   // ÷ 17A0 × 17D2 × 17AB ÷ 1791 × 17D0 ÷ 1799 ÷
   let input = "\u{17A0}\u{17D2}\u{17AB}\u{1791}\u{17D0}\u{1799}"
-  let from_iter = grapheme_iter(input).map(fn(v) { v.to_owned() }).collect()
-  let from_view = graphemes(input).iter().map(fn(v) { v.to_owned() }).collect()
+  let from_iter = @grapheme.grapheme_iter(input)
+    .map(fn(v) { v.to_owned() })
+    .collect()
+  let from_view = @grapheme.graphemes(input)
+    .iter()
+    .map(fn(v) { v.to_owned() })
+    .collect()
   assert_true(from_iter == from_view)
 }

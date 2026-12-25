@@ -1,6 +1,7 @@
 ///|
 /// Unicode UAX #29 Grapheme Cluster Break (GCB) category.
 /// Assigned to each code point and used for grapheme cluster boundary determination.
+#derive(Eq)
 priv enum GCBCategory {
   Other
   CR
@@ -18,7 +19,7 @@ priv enum GCBCategory {
   LVT // Hangul LVT Syllable
   Extended_Pictographic
   InCB_Consonant
-} derive(Eq)
+}
 
 ///|
 /// Returns the GCB category for a code point using two-stage table lookup.
@@ -29,7 +30,7 @@ priv enum GCBCategory {
 ///   E0000-E001F, E0080-E00FF, E01F0-E0FFF: Control
 ///   E0020-E007F, E0100-E01EF: Extend
 /// Planes 3-13 and 15-16 are all Other.
-fn gcb_category(cp : Int) -> GCBCategory {
+fn gcb_category(cp : Int32) -> GCBCategory {
   if cp <= 0x02FFFF {
     // Plane 0-2: two-stage table lookup
     let block_idx = gcb_stage1[cp >> 8]
@@ -72,7 +73,7 @@ fn gcb_category(cp : Int) -> GCBCategory {
 ///|
 /// Returns whether the code point is InCB=Linker.
 /// Uses packed Bytes table (3 bytes per codepoint, big-endian, binary search).
-fn is_incb_linker(cp : Int) -> Bool {
+fn is_incb_linker(cp : Int32) -> Bool {
   let entry_size = 3
   let count = incb_linker_packed.length() / entry_size
   let mut lo = 0
@@ -97,7 +98,7 @@ fn is_incb_linker(cp : Int) -> Bool {
 ///|
 /// Returns whether the code point is InCB=Extend.
 /// Uses packed Bytes table (6 bytes per range: start 3B + end 3B, big-endian, binary search).
-fn is_incb_extend(cp : Int) -> Bool {
+fn is_incb_extend(cp : Int32) -> Bool {
   let entry_size = 6
   let count = incb_extend_packed.length() / entry_size
   let mut lo = 0

@@ -41,7 +41,7 @@ test "Plane 14: England subdivision flag is a single cluster" {
   // cluster into seven pieces — this test fails fast in that regression.
   // (DR-0005 — Plane 14 Extend-before-Control ordering)
   let input = "\u{1F3F4}\u{E0067}\u{E0062}\u{E0065}\u{E006E}\u{E0067}\u{E007F}"
-  let g = graphemes(input)
+  let g = @grapheme.graphemes(input)
   assert_eq(g.length(), 1)
   assert_eq(g[0].to_owned(), input)
 }
@@ -56,7 +56,7 @@ test "Plane 14: Scotland subdivision flag is a single cluster" {
   // happening to fire for the specific tag letters used in 'gbeng'.
   // (DR-0005 — Plane 14 Extend-before-Control ordering)
   let input = "\u{1F3F4}\u{E0073}\u{E0063}\u{E0074}\u{E007F}"
-  let g = graphemes(input)
+  let g = @grapheme.graphemes(input)
   assert_eq(g.length(), 1)
   assert_eq(g[0].to_owned(), input)
 }
@@ -73,7 +73,7 @@ test "Plane 14: lone LANGUAGE TAG U+E0001 is its own cluster" {
   // above.
   // (DR-0005 — Plane 14 Extend-before-Control ordering)
   let input = "\u{E0001}"
-  let g = graphemes(input)
+  let g = @grapheme.graphemes(input)
   assert_eq(g.length(), 1)
   assert_eq(g[0].to_owned(), input)
 }
@@ -91,7 +91,7 @@ test "Plane 14 sanity: VS16 + skin tone after emoji is a single cluster" {
   // genuine Plane 14 cases below.
   // (DR-0005 — Plane 14 Extend-before-Control ordering, regression guard)
   let input = "\u{1F600}\u{FE0F}\u{1F3FB}"
-  let g = graphemes(input)
+  let g = @grapheme.graphemes(input)
   assert_eq(g.length(), 1)
   assert_eq(g[0].to_owned(), input)
 }
@@ -107,7 +107,7 @@ test "Plane 14: VS17 (U+E0100) sticks to the preceding emoji" {
   // both Extend windows, not just the lower one.
   // (DR-0005 — Plane 14 Extend-before-Control ordering)
   let input = "\u{1F600}\u{E0100}"
-  let g = graphemes(input)
+  let g = @grapheme.graphemes(input)
   assert_eq(g.length(), 1)
   assert_eq(g[0].to_owned(), input)
 }
@@ -125,7 +125,7 @@ test "Plane 14 lower boundary: U+E001F is Control and breaks from emoji" {
   // mis-classification that turned the whole tag range into Control.
   // (DR-0005 — Plane 14 Extend-before-Control ordering, lower boundary)
   let input = "\u{1F3F4}\u{E001F}"
-  let g = graphemes(input)
+  let g = @grapheme.graphemes(input)
   assert_eq(g.length(), 2)
   assert_eq(g[0].to_owned(), "\u{1F3F4}")
   assert_eq(g[1].to_owned(), "\u{E001F}")
@@ -144,7 +144,7 @@ test "Plane 14 upper boundary: U+E01F0 is Control and breaks from emoji" {
   // window are nailed down.
   // (DR-0005 — Plane 14 Extend-before-Control ordering, upper boundary)
   let input = "\u{1F600}\u{E01F0}"
-  let g = graphemes(input)
+  let g = @grapheme.graphemes(input)
   assert_eq(g.length(), 2)
   assert_eq(g[0].to_owned(), "\u{1F600}")
   assert_eq(g[1].to_owned(), "\u{E01F0}")
